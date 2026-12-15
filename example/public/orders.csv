@@ -1,0 +1,6 @@
+shop,status,cents
+north,paid,300
+north,cancelled,70
+south,paid,90
+north,paid,25
+east,pending,15

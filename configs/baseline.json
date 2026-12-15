@@ -1,0 +1,18 @@
+{
+  "status": "draft",
+  "course_notice": null,
+  "model": null,
+  "provider": null,
+  "agent": null,
+  "agent_version": null,
+  "reasoning": null,
+  "system_prompt_sha256": null,
+  "tools": null,
+  "network": false,
+  "plugins": [],
+  "time_limit_s": null,
+  "max_steps": null,
+  "token_limit": null,
+  "environment_digest": null,
+  "repeats": 1
+}

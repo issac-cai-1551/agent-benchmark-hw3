@@ -1,0 +1,9 @@
+{
+  "id": "example",
+  "version": 1,
+  "author": "demo",
+  "reviewer": "peer",
+  "category": "data",
+  "capability": "按业务状态过滤并汇总",
+  "source": "原创合成数据"
+}

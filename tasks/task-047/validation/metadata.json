@@ -1,0 +1,33 @@
+{
+  "id": "task-047",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "在同一配置项多次被写入时只撤销临时批次，保留长期设置、显式同值与继承关系",
+  "source": "原创合成校园预约站点配置与工单，允许本组用于课程评测、复现及提交，无第三方数据。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [
+    "D2",
+    "D5"
+  ],
+  "domain": "configuration_management",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "同键写入及继承相互制约。需追溯原始设置和长期工单，同步稀疏覆盖表与生效视图。"
+}

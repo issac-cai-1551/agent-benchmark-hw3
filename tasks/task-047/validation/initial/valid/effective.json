@@ -1,0 +1,1 @@
+{"E": {"slot_minutes": 20, "reminders": false, "max_active": 3}, "D": {"slot_minutes": 30, "reminders": true, "max_active": 4}, "C": {"slot_minutes": 45, "reminders": true, "max_active": 3}, "B": {"slot_minutes": 30, "reminders": false, "max_active": 3}, "A": {"slot_minutes": 45, "reminders": true, "max_active": 2}}

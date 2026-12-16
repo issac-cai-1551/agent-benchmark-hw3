@@ -62,6 +62,32 @@ def config(folder):
     return tomllib.loads((folder / "task.toml").read_text("utf-8-sig"))["task"]
 
 
+DIMENSIONS = ("requirement_reasoning", "impact_scope", "constraint_complexity",
+              "state_management", "artifact_consistency")
+
+
+def difficulty(meta):
+    scores = meta.get("difficulty_scores")
+    require(isinstance(scores, dict) and set(scores) == set(DIMENSIONS),
+            "Provide all five difficulty_scores")
+    require(all(type(v) is int and 0 <= v <= 2 for v in scores.values()),
+            "Difficulty scores must be integers 0, 1 or 2")
+    total = sum(scores.values())
+    level = "easy" if total <= 3 else "medium" if total <= 7 else "hard"
+    require(meta.get("difficulty") == level, f"Score {total}/10 requires difficulty={level}")
+    return level, total
+
+
+def check_baseline(cfg):
+    baseline = read(ROOT / "configs/baseline.json")
+    for key, expected in baseline.items():
+        require(key in cfg and type(cfg[key]) is type(expected) and cfg[key] == expected,
+                "Baseline mismatch: " + key)
+    for key in ("provider", "environment_digest", "token_limit"):
+        require(cfg.get(key) is not None and cfg[key] != "", "Missing " + key)
+    require(type(cfg.get("network")) is bool, "Record actual network access as true/false")
+
+
 def check(folder):
     name = folder.name
     require(not folder.is_symlink() and not any(p.is_symlink() for p in folder.rglob("*")),
@@ -78,6 +104,11 @@ def check(folder):
         require(name == "example", "Formal tasks require multiple stages")
         check_step(folder, folder, folder / "validation")
         return
+    level, score = difficulty(meta)
+    print(name, level, str(score) + "/10")
+    spec = tomllib.loads((folder / "task.toml").read_text("utf-8-sig"))
+    require(spec.get("multi_step_reward_strategy") == "final" and
+            all("min_reward" not in x for x in spec["steps"]), "Use final reward without early stopping")
     expected = direction(name)
     require(not expected or meta["category"] == expected, f"{name} belongs to {expected}")
     require(len(steps) >= 2 and re.fullmatch("D[1-7]", meta["category"]), "Check stages and category")
@@ -139,6 +170,8 @@ def init_run(name, run, trial=None):
     out = run_dir(name, run)
     version = config(task(name))["version"]
     cfg = read(ROOT / "configs/baseline.json")
+    cfg.update(status="draft", provider=None, network=None, token_limit=None,
+               environment_digest=None, repeats=1)
     record = dict(task_id=name, task_version=version, run_id=run, runner="custom",
                   status=None, reward=None, primary=False, task_commit="",
                   duration_sec=None, input_tokens=None, output_tokens=None,
@@ -147,7 +180,6 @@ def init_run(name, run, trial=None):
     if names:
         record["stages"] = [dict(name=k, status=None, reward=None,
                                  snapshot_path=f"{k}/snapshot.json") for k in names]
-        cfg["context_mode"] = None
         cfg["budgets"] = read(task(name) / "validation/metadata.json")["budgets"]
         for entry in tomllib.loads((task(name) / "task.toml").read_text())["steps"]:
             cfg["budgets"][entry["name"]]["timeout_sec"] = entry["agent"]["timeout_sec"]
@@ -184,6 +216,9 @@ def validate(folder):
             "Invalid results directory")
     r = read(folder / "result.json")
     cfg = read(folder / "config.json")
+    # Retrospective protocol annotations cannot overwrite observed settings.
+    if (folder / "protocol.json").is_file():
+        cfg = read(folder / "protocol.json") | cfg
     require(r["task_id"] == name and r["run_id"] == folder.name, "Wrong task/run ID")
     require(r["runner"].strip() and re.fullmatch("[0-9a-f]{7,64}", r["task_commit"]),
             "Missing runner or task commit")
@@ -198,8 +233,7 @@ def validate(folder):
         require(status in VALID and r["task_version"] == config(task(name))["version"],
                 "Primary must be valid and current")
         require(cfg.get("status") == "frozen", "Freeze baseline before primary runs")
-        for key in read(ROOT / "configs/baseline.json"):
-            require(cfg.get(key) is not None and cfg[key] != "", "Incomplete baseline: " + key)
+        check_baseline(cfg)
     for k in ["agent", "agent_version", "model"]:
         require(isinstance(cfg[k], str) and cfg[k].strip(), "Missing " + k)
     for k in ("duration_sec", "input_tokens", "output_tokens"):
@@ -243,6 +277,7 @@ def summary(name=None):
     groups = defaultdict(Counter)
     total = Counter()
     transitions = defaultdict(Counter)
+    levels = defaultdict(lambda: defaultdict(Counter))
     for f in sorted(root.glob("*" if name else "*/*")):
         if not f.is_dir():
             continue
@@ -253,12 +288,19 @@ def summary(name=None):
             primary.add(r["task_id"])
             groups[digest][r["status"]] += 1
             if r.get("stages"):
+                meta = read(task(r["task_id"]) / "validation/metadata.json")
+                level, _ = difficulty(meta)
+                levels[digest][level][r["status"]] += 1
                 transitions[digest][r["stages"][0]["status"] + "->" + r["status"]] += 1
     require(not name or total, "No runs for " + str(name))
     print("runs", sum(total.values()), dict(total), "primary", len(primary))
     for key, counts in groups.items():
         n = sum(counts.values())
         print("initial->final", dict(transitions[key]))
+        for level in ("easy", "medium", "hard"):
+            bucket = levels[key][level]
+            if bucket:
+                print(level, "PASS", str(bucket["PASS"]) + "/" + str(sum(bucket.values())))
         print(key[:12], dict(counts), f"PASS {counts['PASS']}/{n} = {counts['PASS']/n:.1%}")
 
 

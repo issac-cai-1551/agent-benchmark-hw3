@@ -1,0 +1,17 @@
+{
+  "baseline_version": "1.0",
+  "agent_class": "DefaultAgent",
+  "prompt_file": "mini.yaml",
+  "temperature": null,
+  "top_p": null,
+  "skills": [],
+  "mcp": [],
+  "cross_task_memory": false,
+  "human_intervention": false,
+  "preserve_workspace": true,
+  "verifier_feedback": false,
+  "continue_on_task_failure": true,
+  "minimum_stages": 2,
+  "minimum_valid_runs": 1,
+  "final_reward_strategy": "final"
+}

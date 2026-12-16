@@ -53,7 +53,8 @@ class Workflow(unittest.TestCase):
         out = bench.run_dir(self.name, "run-001")
         with self.assertRaises(ValueError):
             bench.validate(out)
-        cfg = {k: "test" for k in bench.read(out / "config.json")}
+        cfg = bench.read(out / "config.json")
+        cfg.update(provider="test", network=False, token_limit=1000, environment_digest="test")
         cfg["status"] = "frozen"
         bench.save(out / "config.json", cfg)
         r = bench.read(out / "result.json")

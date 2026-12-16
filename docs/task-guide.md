@@ -63,6 +63,10 @@ results/task-002/run-001/
 - 题面提供可判断的目标和约束依据，禁止提前泄露后续变化。各步参考解从当前目录执行。评分只依赖当前工作区及本步 tests/。通过退出 0，答案错误退出 1，评分异常退出 2。诊断走 stdout，stderr 视作异常。非 Python 实现可用 Python 入口调起。
 - valid 和 wrong 为相对初始资源的完整交付文件，不要求重复存放初始输入。推荐用遗漏旧规则或漏改一份产物作为错误样例。Git 占位 .gitkeep 可在加入材料后移除。
 
+### 难度标注
+
+按 [统一基线及五维难度量表](baseline.md) 填写 difficulty_scores 的五项整数分数，difficulty 取 easy（0–3）、medium（4–7）、hard（8–10）。正式运行前标注，分布由各方向自定。domain 和 secondary_categories 可补充领域与辅助标签。
+
 ## 3. 自测、运行、提交
 
 ```bash

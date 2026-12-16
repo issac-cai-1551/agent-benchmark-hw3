@@ -12,5 +12,18 @@
     "revision": {
       "max_steps": 35
     }
-  }
+  },
+  "secondary_categories": [
+    "D3"
+  ],
+  "domain": "conference_management",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 1,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "首次基线运行后补标。教室改场经参会名单传递到配送汇总，保留上午场次及未受影响的安排。待交叉复核。"
 }

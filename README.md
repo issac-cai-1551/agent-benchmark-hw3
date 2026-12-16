@@ -15,14 +15,14 @@ python3 bench.py summary
 
 **先读 [统一提交规范 v1](docs/task-guide.md)**。正式题目至少两个阶段，首道 [D5 会场改场](tasks/task-029/) 已占用 029。旧 example 只演示单阶段评分，不作为提交模板。新题用 python3 bench.py new D1 2 创建，编号以进度表为准。
 
-每位组员维护自己的 tasks/task-NNN/ 与 results/task-NNN/run-NNN/，提交 PR 交叉审核。运行方式自选，按题设置预算。正式基线的公共条件由组会确定。
+每位组员维护自己的 tasks/task-NNN/ 与 results/task-NNN/run-NNN/，提交 PR 交叉审核。运行方式自选，按题设置预算。正式运行前阅读 [基线与三级难度规范](docs/baseline.md)，每个方向自主安排难度分布。
 
 | 工作 | 入口 |
 |---|---|
 | 编写任务和测试 | [出题指南](docs/task-guide.md) |
 | 使用自己的方式运行并记录 | [运行与提交指南](docs/results.md) |
 | 可选的容器复测 | [Harbor 指南](docs/harbor.md) |
-| 统一实验条件 | [配置草稿](configs/baseline.json) |
+| 统一实验条件 | [公共配置 v1.0](configs/baseline.json) |
 | 分工与交付 | [贡献表](CONTRIBUTIONS.md) · [报告提纲](report/outline.md) |
 
-维护者使用 python3 bench.py check 检查示例和全部正式题，python3 -m unittest discover -s tests 运行工具测试，python3 bench.py summary 按配置汇总。课程模型和正式预算尚未确定。
+维护者使用 python3 bench.py check 检查示例和全部正式题，python3 -m unittest discover -s tests 运行工具测试，python3 bench.py summary 按配置汇总。组内基线采用 mini-swe-agent v2.4.6 和 deepseek-v4.1-flash-1214 high，课程通知优先。

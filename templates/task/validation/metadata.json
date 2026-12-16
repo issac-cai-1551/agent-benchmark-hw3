@@ -12,5 +12,15 @@
     "revision": {
       "max_steps": null
     }
+  },
+  "secondary_categories": [],
+  "domain": "",
+  "difficulty": "",
+  "difficulty_scores": {
+    "requirement_reasoning": null,
+    "impact_scope": null,
+    "constraint_complexity": null,
+    "state_management": null,
+    "artifact_consistency": null
   }
 }

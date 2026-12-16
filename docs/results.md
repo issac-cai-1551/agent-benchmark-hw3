@@ -28,7 +28,7 @@
 
 ## 多阶段记录
 
-init-result 为每个阶段建立目录，同时生成 result.json 的 stages 和 config.json 的 budgets。按实际运行核对每个阶段的 timeout_sec 和 max_steps，另记网络、依赖环境、工具和 Token 限制。context_mode 填 resume（延续会话）、replay（回放历史）或 fresh（新会话并重发先前题面）。三者都保留工作目录。
+init-result 为每个阶段建立目录，同时生成 result.json 的 stages 和 config.json 的 budgets。按实际运行核对每个阶段的 timeout_sec 和 max_steps，另记网络、依赖环境、工具和 Token 限制。[统一基线](baseline.md) 的 context_mode 固定为 replay（回放历史）。仅补充实验可用 resume（延续会话）或 fresh（新会话并重发先前题面）。三者都保留工作目录。
 
 每阶段填写 name、status、reward、snapshot_path。默认将产物复制到对应阶段目录，在 snapshot.json 写明相对路径、SHA-256 与缺失文件，或提供可访问的脱敏归档索引。无产物时明确记录原因。trace 和 verifier 需要能按阶段定位。不完整的环境异常记录用对应错误状态并附异常证据，不得标为主记录。
 

@@ -1,0 +1,6 @@
+"instance_id","asset_id","start_sec","end_sec"
+"A","studio_take","0","60"
+"B","guest_profile","60","90"
+"C","studio_take","90","140"
+"E","station_ident","140","150"
+"D","field_notes","150","190"

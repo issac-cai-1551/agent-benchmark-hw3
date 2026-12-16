@@ -1,0 +1,8 @@
+room,building,capacity
+N1,North,6
+N2,North,5
+S1,South,5
+S2,South,5
+W1,West,8
+W2,West,7
+E1,East,8

@@ -1,0 +1,14 @@
+{
+  "North": {
+    "veg": 2,
+    "regular": 3
+  },
+  "South": {
+    "veg": 0,
+    "regular": 2
+  },
+  "West": {
+    "veg": 1,
+    "regular": 0
+  }
+}

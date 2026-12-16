@@ -1,0 +1,7 @@
+session,slot,room,attendees
+A,09:00,N1,6
+B,09:00,S1,5
+C,14:00,N1,6
+D,14:00,S1,2
+E,14:00,W1,1
+F,14:00,S2,2

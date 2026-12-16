@@ -1,0 +1,2 @@
+initial 0 {"schedule.csv": true, "passes.csv": true, "signs.csv": true, "meals.json": true, "program.csv": true, "rooms.csv": true, "roster.csv": true}
+revision 0 {"schedule.csv": true, "passes.csv": true, "signs.csv": true, "meals.json": true, "program.csv": true, "rooms.csv": true, "roster.csv": true}

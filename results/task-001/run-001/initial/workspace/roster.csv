@@ -1,0 +1,14 @@
+person,am,pm,meal,state
+p01,A,C,veg,ok
+p02,B,C,regular,ok
+p03,A,D,none,ok
+p04,B,E,veg,ok
+p05,A,C,regular,ok
+p06,B,C,veg,ok
+p07,A,F,regular,ok
+p08,A,C,none,ok
+p09,B,C,regular,ok
+p10,B,D,veg,cancelled
+p11,A,D,regular,ok
+p12,B,F,none,ok
+p13,A,C,veg,cancelled

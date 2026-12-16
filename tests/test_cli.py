@@ -24,6 +24,20 @@ class Workflow(unittest.TestCase):
     def test_empty_summary(self):
         bench.summary()
 
+    def test_numbering(self):
+        for i in range(1, 8):
+            for j in range(1, 8):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    bench.create(f"D{i}", j)
+                folder = bench.task(f"task-{(i-1)*7+j:03d}")
+                self.assertEqual(bench.read(folder / "validation/metadata.json")["category"], f"D{i}")
+        for args in [("D0", 1), ("D7", 8), ("D1", 0)]:
+            with self.assertRaises(ValueError):
+                bench.create(*args)
+        self.assertEqual(bench.direction("task-050"), "")
+        with self.assertRaises(FileExistsError):
+            bench.create("029")
+
     def test_template(self):
         bench.create("001")
         folder = bench.task(self.name)

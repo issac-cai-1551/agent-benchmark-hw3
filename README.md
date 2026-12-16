@@ -13,7 +13,7 @@ python3 bench.py check
 python3 bench.py summary
 ```
 
-**先读 [统一提交规范 v1](docs/task-guide.md)**。正式题目至少两个阶段，首道 [D5 会场改场](tasks/task-001/) 已占用 001。旧 example 只演示单阶段评分，不作为提交模板。新题用 python3 bench.py new 002 创建，编号以进度表为准。
+**先读 [统一提交规范 v1](docs/task-guide.md)**。正式题目至少两个阶段，首道 [D5 会场改场](tasks/task-029/) 已占用 029。旧 example 只演示单阶段评分，不作为提交模板。新题用 python3 bench.py new D1 2 创建，编号以进度表为准。
 
 每位组员维护自己的 tasks/task-NNN/ 与 results/task-NNN/run-NNN/，提交 PR 交叉审核。运行方式自选，按题设置预算。正式基线的公共条件由组会确定。
 

@@ -2,17 +2,30 @@
 
 每位组员提交两部分，一道题一个 tasks/task-NNN，每次尝试一个 results/task-NNN/run-NNN。只提交自己负责的目录，不用合并 CSV。协调人负责进度表及最终汇总。可用自己的 Runner，Harbor 可选。
 
-[第一道双阶段题](../tasks/task-001/) · [结果填写](results.md) · [Harbor 复测](harbor.md)
+[第一道双阶段题](../tasks/task-029/) · [结果填写](results.md) · [Harbor 复测](harbor.md)
 
 ## 1. 先认领题号
 
-从 [进度表](../reviews/tracker.csv) 选空号并向协调人登记。001 已用于 D5，以下用 002 举例。安装 Python 3.11+。
+编号公式为 (i − 1) × 7 + j。i 为主方向编号，j 为方向内序号，均从 1 到 7。题号用三位数字，辅助标签不影响编号。每个方向由负责人分配本方向的序号，同一方向多人协作时先核对 [进度表](../reviews/tracker.csv)。任务、分支、结果目录均使用同一编号。run-001 在各题内独立编号。
+
+| 方向 | 题号 |
+|---|---|
+| D1 新增约束 | 001–007 |
+| D2 约束替换 | 008–014 |
+| D3 局部例外 | 015–021 |
+| D4 隐式约束 | 022–028 |
+| D5 跨产物传播 | 029–035 |
+| D6 冲突优先级 | 036–042 |
+| D7 选择性撤销 | 043–049 |
+| 小组补题 | 050 |
+
+推荐用 python3 bench.py new D5 2 生成 task-030。兼容直接输入三位编号。050 由小组协调后用 new 050 创建并手填实际类别。旧 D5 样题已从 001 迁到 029，旧分支先同步 main 再出题。以下以 D1 第二题为例。安装 Python 3.11+。
 
 ```bash
 git switch main
 git pull --ff-only
 git switch -c task/002
-python3 bench.py new 002
+python3 bench.py new D1 2
 ```
 
 ## 2. 提交以下目录

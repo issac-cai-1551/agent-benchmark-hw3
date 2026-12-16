@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import bench
 
-TASK = bench.ROOT / "tasks/task-001"
+TASK = bench.ROOT / "tasks/task-029"
 
 
 class Dynamic(unittest.TestCase):
@@ -30,8 +30,8 @@ class Dynamic(unittest.TestCase):
 
     def test_stages(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(bench, "RESULTS", Path(tmp)):
-            bench.init_run("task-001", "test")
-            d = Path(tmp) / "task-001/test"
+            bench.init_run("task-029", "test")
+            d = Path(tmp) / "task-029/test"
             r = bench.read(d / "result.json")
             cfg = bench.read(d / "config.json")
             cfg.update(agent="test", agent_version="test", model="test", context_mode="resume")

@@ -37,12 +37,24 @@ def task(name):
     return ROOT / "tasks" / name
 
 
-def create(number):
+def direction(name):
+    task(name)
+    n = int(name[-3:])
+    return f"D{(n - 1) // 7 + 1}" if n <= 49 else ""
+
+
+def create(number, index=None):
+    if index is not None:
+        require(re.fullmatch("D[1-7]", number) and 1 <= index <= 7, "Use new D1..D7 1..7")
+        number = f"{(int(number[1]) - 1) * 7 + index:03d}"
     dst = task("task-" + number)
+    require(not (RESULTS / dst.name).exists(), "Results already exist for this ID")
     shutil.copytree(ROOT / "templates/task", dst)
     for file in ["task.toml", "validation/metadata.json"]:
         p = dst / file
         p.write_text(p.read_text("utf-8").replace("task-000", dst.name), "utf-8")
+    p = dst / "validation/metadata.json"
+    save(p, read(p) | {"category": direction(dst.name)})
     print("Draft created:", dst)
 
 
@@ -66,6 +78,8 @@ def check(folder):
         require(name == "example", "Formal tasks require multiple stages")
         check_step(folder, folder, folder / "validation")
         return
+    expected = direction(name)
+    require(not expected or meta["category"] == expected, f"{name} belongs to {expected}")
     require(len(steps) >= 2 and re.fullmatch("D[1-7]", meta["category"]), "Check stages and category")
     with tempfile.TemporaryDirectory() as tmp:
         shared = Path(tmp) / "work"
@@ -255,13 +269,15 @@ def main():
         p = sub.add_parser(cmd)
         if cmd != "summary":
             p.add_argument("target", nargs="?" if cmd == "check" else None)
+        if cmd == "new":
+            p.add_argument("index", type=int, nargs="?", help="within direction, e.g. new D5 2")
         if cmd in ("init-result", "import-harbor"):
             p.add_argument("run")
         if cmd == "import-harbor":
             p.add_argument("trial")
     args = parser.parse_args()
     if args.action == "new":
-        create(args.target)
+        create(args.target, args.index)
     elif args.action == "check":
         if args.target:
             check(task(args.target))

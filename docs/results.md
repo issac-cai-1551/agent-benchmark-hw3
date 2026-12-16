@@ -2,8 +2,8 @@
 
 1. 从已提交的题目版本开始。在隔离环境的干净工作区只复制 environment/workspace/ 的内容，按 task.toml 顺序逐步发送 steps/阶段名/instruction.md 全文，首次交付前不得提供后续指令。不要将仓库、参考解、验收器、历史轨迹或密钥暴露给 Agent。
 2. 使用自己的调度工具，按组内约定执行。保存任务输入、工具调用与返回、最终输出、用量和运行异常。每阶段结束时先冻结产物并在副本上评分，不向 Agent 泄露答案或评分。下一阶段继续使用原工作区，即使前阶段答错也继续。每阶段，在独立可控环境中以交付工作区为当前目录，用 python3 -I 加可信 steps/阶段名/tests/verify.py 的绝对路径评分。记录标准输出、标准错误和退出码。即使没有输出也要记录退出码。stderr 非空或进程崩溃按异常处理。
-3. 运行 python3 bench.py init-result task-001 run-001。每次尝试用不同编号，禁止覆盖。使用 Harbor 可改用 [导入命令](harbor.md)。
-4. 在 results/task-001/run-001/ 完成下表内容。用 python3 bench.py check-result task-001 验证全部尝试。
+3. 运行 python3 bench.py init-result task-029 run-001。每次尝试用不同编号，禁止覆盖。使用 Harbor 可改用 [导入命令](harbor.md)。
+4. 在 results/task-029/run-001/ 完成下表内容。用 python3 bench.py check-result task-029 验证全部尝试。
 
 | 文件 | 内容 |
 |---|---|

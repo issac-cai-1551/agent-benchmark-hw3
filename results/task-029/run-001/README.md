@@ -1,4 +1,4 @@
-# task-001 · 首次正式基线
+# task-029 · 首次正式基线
 
 采用组内暂定配置。仅冻结本次运行参数，未锁定全组设置。mini-swe-agent v2.4.6 的 DefaultAgent 与 DockerEnvironment 通过百炼调用 deepseek-v4.1-flash-1214。请求传入 enable_thinking=true 和 reasoning_effort=high，返回模型名与推理用量，未回显强度。
 
@@ -16,11 +16,13 @@
 在仓库根目录使用 Python 3.12、Docker、mini-swe-agent==2.4.6、litellm==1.110.2。由本地环境提供 BAILIAN_API_KEY 和 BAILIAN_BASE_URL（兼容模式 v1 地址）。新编号默认不纳入主记录。
 
 ```bash
-docker build -t hw3-task001:v1 tasks/task-001/environment
-python3 bench.py init-result task-001 run-002
-LITELLM_LOCAL_MODEL_COST_MAP=True python3 scripts/run_task001.py run-002
-python3 bench.py check-result task-001
+docker build -t hw3-task029:v1 tasks/task-029/environment
+python3 bench.py init-result task-029 run-002
+LITELLM_LOCAL_MODEL_COST_MAP=True python3 scripts/run_task029.py run-002
+python3 bench.py check-result task-029
 python3 bench.py summary
 ```
 
 原始轨迹写入本地 runs/。脚本针对本题，不处理服务异常的自动归档，运行中断时须保留记录并人工分类。
+
+编号迁移说明：此记录及任务自检来自原 task-001。按 task_commit 检出时请使用 tasks/task-001。现编号 task-029，保留原题面、评分器、轨迹和快照，未重新调用模型。

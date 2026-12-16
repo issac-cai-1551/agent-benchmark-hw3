@@ -6,8 +6,8 @@ from minisweagent.environments.docker import DockerEnvironment
 from minisweagent.models.litellm_model import LitellmModel
 
 root=Path.cwd()
-task=root/'tasks/task-001'
-dest=root/'results/task-001'/sys.argv[1]
+task=root/'tasks/task-029'
+dest=root/'results/task-029'/sys.argv[1]
 if not (dest/'result.json').is_file() or (dest/'trace.jsonl').exists():
     raise SystemExit('Initialize a fresh run first')
 if minisweagent.__version__ != '2.4.6':
@@ -26,7 +26,7 @@ def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 cfg=read(dest/'config.json')
 result=read(dest/'result.json')
-image='hw3-task001:v1'
+image='hw3-task029:v1'
 cfg.update(agent='mini-swe-agent',agent_version='2.4.6',agent_commit='a83fcae82d2a08f0ee0c688f9d137b3566c097f8',model=name,provider='Bailian',reasoning='high',enable_thinking=True,tools=['bash'],network=False,context_mode='replay',token_limit='provider default',environment_digest=subprocess.check_output(['docker','image','inspect',image,'--format','{{.Id}}'],text=True).strip(),system_prompt_sha256=hashlib.sha256(base['agent']['system_template'].encode()).hexdigest(),template_sha256=sha(raw),litellm=importlib.metadata.version('litellm'),course_notice='provisional group baseline')
 save(dest/'config.json',cfg)
 result.update(task_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),runner='mini-docker',input_tokens=0,output_tokens=0,duration_sec=0)

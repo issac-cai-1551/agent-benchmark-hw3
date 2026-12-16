@@ -1,0 +1,61 @@
+{
+  "task_id": "task-049",
+  "task_version": "1.0.0",
+  "run_id": "run-001",
+  "runner": "mini-docker-deepseek",
+  "status": "PASS",
+  "reward": 1,
+  "primary": true,
+  "task_commit": "fdfebd978e9b1b1bb4bc51387f1e879b52421e1e",
+  "duration_sec": 111.527,
+  "input_tokens": 279309,
+  "output_tokens": 30599,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "initial",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "initial/snapshot.json",
+      "replay_messages": 0,
+      "replay_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "instruction_sha256": "412b8d1e3373df5594399c59f481b75e6e4efb6d5a5603e24f0965aacc48afd9",
+      "input_tokens": 16765,
+      "output_tokens": 5611,
+      "duration_sec": 22.92,
+      "calls": 4,
+      "exit_status": "Submitted"
+    },
+    {
+      "name": "revision",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "revision/snapshot.json",
+      "replay_messages": 7,
+      "replay_sha256": "2baea773292a8343004060e34e3e119adb5e1e71e5f35fb5cb56d8838e6346fa",
+      "instruction_sha256": "e6c37fba4b4cc311330cbbbb7968ff633aebef6a8400443a5bbe85100196473e",
+      "input_tokens": 120857,
+      "output_tokens": 14308,
+      "duration_sec": 49.888,
+      "calls": 6,
+      "exit_status": "Submitted"
+    },
+    {
+      "name": "rollback",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "rollback/snapshot.json",
+      "replay_messages": 18,
+      "replay_sha256": "542b8c55f2a24684cecd5b94fcb296787032651d92535e550a801985d0c8b834",
+      "instruction_sha256": "6c5c49c9019da42b4fdff0270be35cfd91dcb4081c6d4527e8ebecd59169e5aa",
+      "input_tokens": 141687,
+      "output_tokens": 10680,
+      "duration_sec": 38.719,
+      "calls": 4,
+      "exit_status": "Submitted"
+    }
+  ],
+  "started_at": "2026-12-16T16:08:02.218757+00:00",
+  "finished_at": "2026-12-16T16:09:55.480496+00:00"
+}

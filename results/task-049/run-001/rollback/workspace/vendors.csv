@@ -1,0 +1,9 @@
+vendor_id,original_stall,power,water,roof
+A,S01,1,0,1
+B,S02,1,0,1
+C,S03,0,0,1
+D,S04,0,1,0
+E,S05,1,0,0
+F,S06,1,0,0
+G,S07,0,0,1
+H,S08,0,1,0

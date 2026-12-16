@@ -1,0 +1,13 @@
+service_id,account_id,points,status
+S01,U01,20,approved
+S02,U03,50,approved
+S03,U02,12,approved
+S04,U05,30,pending
+S05,U04,9,approved
+S06,U08,38,approved
+S07,U01,50,rejected
+S08,U06,25,approved
+S09,U02,10,approved
+S10,U07,20,pending
+S11,U08,12,approved
+S12,U06,18,rejected

@@ -1,0 +1,33 @@
+{
+  "id": "task-046",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "撤销指定批次的志愿服务赠分，保留已入账奖励与兑换，核对冲销关联和逐户余额",
+  "source": "原创合成志愿服务台账与活动通知，允许小组用于课程评测、复现及提交，无个人或第三方数据。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [
+    "D3",
+    "D5"
+  ],
+  "domain": "volunteer_rewards",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 2,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "区分原始交易与冲销交易，按发放时点锁定季度奖励，同时保持流水与余额一致。"
+}

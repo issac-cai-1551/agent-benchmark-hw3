@@ -1,0 +1,10 @@
+{
+  "root": "workspace",
+  "files": {
+    "defaults.json": "a69d67a5783caf80115365c8bb00f9b37e3e8b7ce8dd67e55859e380787cf1e9",
+    "effective.json": "6849928802c9b8156e0fa224d808e65162815650086f5d5441030518f376daac",
+    "overrides.json": "8fc03f0800ca293b4fabfffc30941e93549e8b5b182055df592c5dc6c8b886de",
+    "sites.json": "acc9175bec694a5caa82143ef99c810f8edac5e6b2f4ab17bee16a1cd72d90ed"
+  },
+  "missing": []
+}

@@ -8,10 +8,8 @@
   "reasoning": null,
   "system_prompt_sha256": null,
   "tools": null,
-  "network": false,
+  "network": null,
   "plugins": [],
-  "time_limit_s": null,
-  "max_steps": null,
   "token_limit": null,
   "environment_digest": null,
   "repeats": 1

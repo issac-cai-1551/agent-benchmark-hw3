@@ -59,26 +59,56 @@ def check(folder):
             "Check task name and version")
     meta = read(folder / "validation/metadata.json")
     require(meta["id"] == name and all(meta[k].strip() for k in
-            "author reviewer category capability source".split()), "Incomplete metadata")
+            "author category capability source".split()), "Incomplete metadata")
     require(meta["author"].strip() != meta["reviewer"].strip(), "Independent reviewer required")
-    for f in ["instruction.md", "environment/Dockerfile", "solution/solve.sh",
+    steps = stages(folder)
+    if not steps:
+        require(name == "example", "Formal tasks require multiple stages")
+        check_step(folder, folder, folder / "validation")
+        return
+    require(len(steps) >= 2 and re.fullmatch("D[1-7]", meta["category"]), "Check stages and category")
+    with tempfile.TemporaryDirectory() as tmp:
+        shared = Path(tmp) / "work"
+        shutil.copytree(folder / "environment/workspace", shared)
+        for step in steps:
+            limit = meta["budgets"][step]["max_steps"]
+            require(limit == "unlimited" or (type(limit) is int and limit > 0), "Set max_steps")
+            check_step(folder, folder / "steps" / step, folder / "validation" / step, shared)
+
+
+def stages(folder):
+    entries = tomllib.loads((folder / "task.toml").read_text("utf-8-sig")).get("steps", [])
+    names = [v["name"] for v in entries]
+    require(all(v["agent"]["timeout_sec"] > 0 for v in entries), "Set stage timeouts")
+    require(len(names) == len(set(names)) and all(re.fullmatch("[a-z][a-z0-9_-]*", x)
+            for x in names), "Invalid stage names")
+    return names
+
+
+def check_step(folder, stage, fixtures, shared=None):
+    name = stage.name
+    require((folder / "environment/Dockerfile").is_file(), "Missing Dockerfile")
+    for f in ["instruction.md", "solution/solve.sh",
               "tests/test.sh", "solution/solve.py", "tests/verify.py"]:
-        data = (folder / f).read_text("utf-8-sig").strip()
+        data = (stage / f).read_text("utf-8-sig").strip()
         require(data and "TODO" not in data, "Complete " + f)
     for case, expected in [("reference", 0), ("valid", 0), ("wrong", 1), ("empty", 1)]:
         with tempfile.TemporaryDirectory() as d:
-            work = Path(d) / "work"
-            shutil.copytree(folder / "environment/workspace", work)
+            if shared and case == "reference":
+                work = shared
+            else:
+                work = Path(d) / "work"
+                shutil.copytree(folder / "environment/workspace", work)
 
             def run(script):
-                return subprocess.run([sys.executable, "-I", str(folder / script)],
+                return subprocess.run([sys.executable, "-I", str(stage / script)],
                                       cwd=work, timeout=60, capture_output=True)
 
             if case == "reference":
                 solve = run("solution/solve.py")
                 require(solve.returncode == 0, repr(solve.stderr))
             elif case != "empty":
-                shutil.copytree(folder / "validation" / case, work, dirs_exist_ok=True)
+                shutil.copytree(fixtures / case, work, dirs_exist_ok=True)
             result = run("tests/verify.py")
             require(result.returncode == expected and not result.stderr,
                     f"{name} {case} rc={result.returncode} {result.stderr!r}")
@@ -99,6 +129,14 @@ def init_run(name, run, trial=None):
                   status=None, reward=None, primary=False, task_commit="",
                   duration_sec=None, input_tokens=None, output_tokens=None,
                   trace_path="trace.jsonl", score_path="verifier.txt")
+    names = stages(task(name))
+    if names:
+        record["stages"] = [dict(name=k, status=None, reward=None,
+                                 snapshot_path=f"{k}/snapshot.json") for k in names]
+        cfg["context_mode"] = None
+        cfg["budgets"] = read(task(name) / "validation/metadata.json")["budgets"]
+        for entry in tomllib.loads((task(name) / "task.toml").read_text())["steps"]:
+            cfg["budgets"][entry["name"]]["timeout_sec"] = entry["agent"]["timeout_sec"]
     if trial:
         raw = read(Path(trial) / "result.json")
         require(raw["task_name"].split("/")[-1] == name, "Trial task mismatch")
@@ -106,12 +144,20 @@ def init_run(name, run, trial=None):
         cfg.update(agent=info["name"], agent_version=info["version"],
                    model=(info.get("model_info") or {}).get("name"))
         record["runner"] = "harbor"
+        if names:
+            for part, src in zip(record["stages"], raw.get("step_results") or []):
+                require(part["name"] == src["step_name"], "Wrong stage order")
+                value = ((src.get("verifier_result") or {}).get("rewards") or {}).get("reward")
+                if not src.get("exception_info") and value in (0, 1):
+                    part.update(status="PASS" if value else "FAIL", reward=value)
         reward = ((raw.get("verifier_result") or {}).get("rewards") or {}).get("reward")
         if not raw.get("exception_info") and reward in (0, 1):
             record.update(status="PASS" if reward else "FAIL", reward=reward)
         for key in ("input_tokens", "output_tokens"):
             record[key] = (raw.get("agent_result") or {}).get("n_" + key)
     out.mkdir(parents=True, exist_ok=False)
+    for k in names:
+        (out / k).mkdir()
     save(out / "config.json", cfg)
     save(out / "result.json", record)
     print(out, "Fill actual settings, review status and attach sanitized evidence.")
@@ -150,7 +196,27 @@ def validate(folder):
         p = (folder / r[k]).resolve()
         require(p.is_relative_to(folder.resolve()) and p.is_file() and p.stat().st_size,
                 "Missing or external evidence: " + k)
-    digest = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()
+    names = stages(task(name))
+    if names and status in VALID:
+        parts = r["stages"]
+        require([x["name"] for x in parts] == names, "Missing or unordered stages")
+        require(cfg["context_mode"] in {"resume", "replay", "fresh"}, "Set context_mode")
+        for part in parts:
+            k = part["name"]
+            require(part["status"] in VALID and type(part["reward"]) in (int, float)
+                    and VALID[part["status"]] == part["reward"], "Bad stage reward")
+            snap = (folder / part["snapshot_path"]).resolve()
+            require(snap.is_relative_to((folder / k).resolve()) and snap.is_file()
+                    and snap.stat().st_size, "Missing stage evidence: " + k)
+            budget = cfg["budgets"][k]
+            for field in ("max_steps", "timeout_sec"):
+                value = budget[field]
+                require(value == "unlimited" or (type(value) in (int, float)
+                        and math.isfinite(value) and value > 0), "Invalid budget")
+        require(parts[-1]["status"] == status, "Use final stage status")
+    common = {k: cfg.get(k) for k in ("agent", "agent_version", "provider", "model",
+              "reasoning", "system_prompt_sha256", "plugins", "context_mode")}
+    digest = hashlib.sha256(json.dumps(common, sort_keys=True).encode()).hexdigest()
     return r, digest
 
 
@@ -162,6 +228,7 @@ def summary(name=None):
     primary = set()
     groups = defaultdict(Counter)
     total = Counter()
+    transitions = defaultdict(Counter)
     for f in sorted(root.glob("*" if name else "*/*")):
         if not f.is_dir():
             continue
@@ -171,10 +238,13 @@ def summary(name=None):
             require(r["task_id"] not in primary, "Duplicate primary: " + r["task_id"])
             primary.add(r["task_id"])
             groups[digest][r["status"]] += 1
+            if r.get("stages"):
+                transitions[digest][r["stages"][0]["status"] + "->" + r["status"]] += 1
     require(not name or total, "No runs for " + str(name))
     print("runs", sum(total.values()), dict(total), "primary", len(primary))
     for key, counts in groups.items():
         n = sum(counts.values())
+        print("initial->final", dict(transitions[key]))
         print(key[:12], dict(counts), f"PASS {counts['PASS']}/{n} = {counts['PASS']/n:.1%}")
 
 

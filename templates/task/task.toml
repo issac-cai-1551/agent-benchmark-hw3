@@ -1,14 +1,15 @@
 schema_version = "1.4"
-
+multi_step_reward_strategy = "final"
 [task]
 name = "hw3/task-000"
 version = "1.0.0"
-
-[agent]
-timeout_sec = 1200.0
-
-[verifier]
-timeout_sec = 60.0
-
 [environment]
 network_mode = "public"
+[[steps]]
+name = "initial"
+[steps.agent]
+timeout_sec = 900.0
+[[steps]]
+name = "revision"
+[steps.agent]
+timeout_sec = 600.0

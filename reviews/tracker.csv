@@ -1,5 +1,5 @@
 id,author,reviewer,category,version,status,review_commit,issue,revision,retest_run
-task-001,,,,,open,,,,
+task-001,lcdmiku,,D5,1.0.0,draft,,,,
 task-002,,,,,open,,,,
 task-003,,,,,open,,,,
 task-004,,,,,open,,,,

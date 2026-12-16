@@ -1,1 +1,16 @@
-{"id":"task-000","author":"","reviewer":"","category":"","capability":"","source":""}
+{
+  "id": "task-000",
+  "author": "",
+  "reviewer": "",
+  "category": "",
+  "capability": "",
+  "source": "",
+  "budgets": {
+    "initial": {
+      "max_steps": null
+    },
+    "revision": {
+      "max_steps": null
+    }
+  }
+}

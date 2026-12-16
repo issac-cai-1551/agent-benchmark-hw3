@@ -1,0 +1,46 @@
+{
+  "harbor": "0.25.0",
+  "purpose": "fixture validation only",
+  "checks": [
+    {
+      "agent": "oracle",
+      "trial_id": "7701699b-f6be-478b-a615-2d3781acbe31",
+      "task_checksum": "35afda618f1e0c8a45f031f3f680319080b3a2c1d19cc23bba239fd37f97a323",
+      "started_at": "2026-12-16T08:18:57.410137Z",
+      "finished_at": "2026-12-16T08:19:09.437714Z",
+      "raw_sha256": "34dac1c5d05a8240bf7eeeb044a3de1c695816d3ba8381271398be91d88e3d70",
+      "steps": [
+        {
+          "name": "initial",
+          "reward": 1.0,
+          "exception": null
+        },
+        {
+          "name": "revision",
+          "reward": 1.0,
+          "exception": null
+        }
+      ]
+    },
+    {
+      "agent": "nop",
+      "trial_id": "ef269f1b-9ef2-41fe-a4c4-632b192e49c7",
+      "task_checksum": "35afda618f1e0c8a45f031f3f680319080b3a2c1d19cc23bba239fd37f97a323",
+      "started_at": "2026-12-16T08:19:15.001988Z",
+      "finished_at": "2026-12-16T08:19:24.057041Z",
+      "raw_sha256": "2d825b734a9bf872855de23a5d08949d8b79987207e5cdcceaf24dd0e6848efb",
+      "steps": [
+        {
+          "name": "initial",
+          "reward": 0.0,
+          "exception": null
+        },
+        {
+          "name": "revision",
+          "reward": 0.0,
+          "exception": null
+        }
+      ]
+    }
+  ]
+}

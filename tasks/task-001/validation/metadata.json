@@ -1,0 +1,16 @@
+{
+  "id": "task-001",
+  "author": "lcdmiku",
+  "reviewer": "",
+  "category": "D5",
+  "capability": "临时改场后的人员路由、楼宇指引与配送汇总",
+  "source": "原创合成会议数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 35
+    }
+  }
+}

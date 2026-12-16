@@ -13,27 +13,9 @@ python3 bench.py check
 python3 bench.py summary
 ```
 
-先看 [门店月结示例](example/)，再在 [进度表](reviews/tracker.csv) 协调题号。示例不计入正式题库。以 001 为例，以下命令分阶段执行。
+**先读 [统一提交规范 v1](docs/task-guide.md)**。正式题目至少两个阶段，首道 [D5 会场改场](tasks/task-001/) 已占用 001。旧 example 只演示单阶段评分，不作为提交模板。新题用 python3 bench.py new 002 创建，编号以进度表为准。
 
-```bash
-git switch -c task/001
-python3 bench.py new 001
-# 按出题指南完成题目
-python3 bench.py check task-001
-git add tasks/task-001
-git commit -m "Add task 001"
-git rev-parse HEAD
-# 用上述提交的题目自行运行 Agent，保留真实证据
-python3 bench.py init-result task-001 run-001
-# 按记录指南填写两个 JSON 并放入脱敏轨迹和评分日志
-python3 bench.py check-result task-001
-git add results/task-001
-git diff --cached --stat
-git commit -m "Record task 001 baseline"
-git push -u origin task/001
-```
-
-提交 PR，由另一位组员复核。每人先做一道样题，讨论后批量开发。普通成员只需提交 tasks/题号 和 results/题号 两个目录，公共进度表由协调人维护。
+每位组员维护自己的 tasks/task-NNN/ 与 results/task-NNN/run-NNN/，提交 PR 交叉审核。运行方式自选，按题设置预算。正式基线的公共条件由组会确定。
 
 | 工作 | 入口 |
 |---|---|

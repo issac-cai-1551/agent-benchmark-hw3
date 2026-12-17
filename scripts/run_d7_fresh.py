@@ -1,4 +1,4 @@
-"""D7 supplementary fresh sessions. Use python -I -X utf8 scripts/run_d7_fresh.py 043 run-002."""
+"""D7 fresh sessions: python -I -X utf8 scripts/run_d7_fresh.py 043 run-003 [--current-only]."""
 import importlib.util
 import os
 import re
@@ -30,6 +30,8 @@ def stage_run(b, dest, stage, cfg, template, env, model, previous, key):
     name = stage["name"]
     budget = cfg["budgets"][name]
     current = (b.TASK / "steps" / name / "instruction.md").read_text("utf-8")
+    if not cfg["resend_prior_instructions"]:
+        b.require(not previous, "Unexpected prior instructions")
     prompt = compose(previous, current)
     agent = DefaultAgent(model, env, **(template["agent"] | dict(step_limit=budget["max_steps"],
                          cost_limit=0, wall_time_limit_seconds=budget["timeout_sec"])))
@@ -62,10 +64,11 @@ def stage_run(b, dest, stage, cfg, template, env, model, previous, key):
         status = "FAIL"
     stage.update(status=status, reward=int(status == "PASS"))
     print(name, status, "calls:", agent.n_calls, "seconds:", stage["duration_sec"], flush=True)
-    previous.append(current)
+    if cfg["resend_prior_instructions"]:
+        previous.append(current)
 
 
-def run(number, run_id, key):
+def run(number, run_id, key, *, current_only=False):
     import minisweagent
     from minisweagent.environments.docker import DockerEnvironment
     from minisweagent.models.litellm_model import LitellmModel
@@ -123,10 +126,13 @@ def run(number, run_id, key):
                    command_timeout_sec=30, api_timeout_sec=90, max_query_attempts=2,
                    cpu_memory_limits="Docker Desktop defaults", cost_limit=0, inputs=files)
         require(cfg == baseline and record["task_version"] == original["task_version"], "Baseline drift")
-        cfg.update(context_mode="fresh", resend_prior_instructions=True, replay_assistant_and_tools=False)
+        cfg.update(context_mode="fresh", resend_prior_instructions=not current_only, replay_assistant_and_tools=False)
+        if current_only:
+            cfg["context_variant"] = "current_only"
         b.save(dest / "config.json", cfg)
         record.update(task_commit=original["task_commit"], runner_commit=command("git", "rev-parse", "HEAD"),
-                      runner="mini-docker-deepseek-fresh", primary=False, paired_run="run-001",
+                      runner="mini-docker-deepseek-current-only" if current_only else "mini-docker-deepseek-fresh",
+                      primary=False, paired_run="run-001",
                       started_at=datetime.now(timezone.utc).isoformat())
         b.save(dest / "result.json", record)
         previous, completed = [], []
@@ -154,7 +160,8 @@ def run(number, run_id, key):
 
 
 if __name__ == "__main__":
-    if (not sys.flags.isolated or len(sys.argv) != 3 or not re.fullmatch(r"04[3-9]", sys.argv[1])
+    if (not sys.flags.isolated or len(sys.argv) < 3 or sys.argv[3:] not in ([], ["--current-only"])
+            or not re.fullmatch(r"04[3-9]", sys.argv[1])
             or not re.fullmatch(r"run-[0-9]{3}", sys.argv[2])):
         raise SystemExit(__doc__)
     secret = os.environ.pop("DEEPSEEK_API_KEY", None)
@@ -170,4 +177,4 @@ if __name__ == "__main__":
         os.environ.update(MSWEA_GLOBAL_CONFIG_DIR=isolated, MSWEA_SILENT_STARTUP="1",
                           PYTHON_DOTENV_DISABLED="1", LITELLM_LOCAL_MODEL_COST_MAP="True",
                           MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT="2")
-        run(sys.argv[1], sys.argv[2], secret)
+        run(sys.argv[1], sys.argv[2], secret, current_only=bool(sys.argv[3:]))

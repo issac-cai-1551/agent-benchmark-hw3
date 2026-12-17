@@ -1,0 +1,30 @@
+{
+  "id": "task-043",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "按作品 ID 撤下临时推广标题，同时保留同一行中已经生效的摄影署名勘误",
+  "source": "原创合成的数字展览作品、署名和展厅资料，均为虚构，授权小组用于课程评测、复现及提交。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [],
+  "domain": "digital_exhibition",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 0,
+    "impact_scope": 0,
+    "constraint_complexity": 0,
+    "state_management": 2,
+    "artifact_consistency": 0
+  },
+  "difficulty_note": "通知直接指定恢复范围，修改局限在单件作品的字段内，各项规则独立。需选择性恢复原题名并保留新署名，只交付一份图录。"
+}

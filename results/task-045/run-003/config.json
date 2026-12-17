@@ -1,0 +1,74 @@
+{
+  "agent": "mini-swe-agent",
+  "agent_version": "2.4.6",
+  "model": "deepseek-v4.1-flash-1214",
+  "reasoning": "high",
+  "enable_thinking": true,
+  "system_prompt_sha256": "6fb54145bbb1724ce77430ff3852887acbd4a5cce10c86cd8dfbf4c7d55f1091",
+  "template_sha256": "b539a8965f5bf41dd0f32daafa5d2db22581923d13812fa378fd09569b9d6b0c",
+  "tools": [
+    "bash"
+  ],
+  "plugins": [],
+  "context_mode": "fresh",
+  "baseline_version": "1.0",
+  "agent_class": "DefaultAgent",
+  "prompt_file": "mini.yaml",
+  "temperature": null,
+  "top_p": null,
+  "skills": [],
+  "mcp": [],
+  "cross_task_memory": false,
+  "human_intervention": false,
+  "preserve_workspace": true,
+  "verifier_feedback": false,
+  "continue_on_task_failure": true,
+  "minimum_stages": 2,
+  "minimum_valid_runs": 1,
+  "final_reward_strategy": "final",
+  "status": "frozen",
+  "provider": "DeepSeek",
+  "network": false,
+  "token_limit": "provider default",
+  "environment_digest": "sha256:993f020482c5a731a94c705f1ff545342c9495fe708a2ae3d37754844979ec04",
+  "repeats": 1,
+  "budgets": {
+    "initial": {
+      "max_steps": 24,
+      "timeout_sec": 480.0
+    },
+    "revision": {
+      "max_steps": 24,
+      "timeout_sec": 480.0
+    },
+    "rollback": {
+      "max_steps": 24,
+      "timeout_sec": 480.0
+    }
+  },
+  "endpoint": "https://api.deepseek.com",
+  "request_model": "deepseek-flash",
+  "request_extra_body": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high"
+  },
+  "model_mapping": "https://api-docs.deepseek.com/updates/ (2026-12-14)",
+  "image": "hw3-task045:1.0.0",
+  "litellm": "1.110.2",
+  "python": "3.13.9",
+  "agent_commit": "a83fcae82d2a08f0ee0c688f9d137b3566c097f8",
+  "container_python": "Python 3.12.16",
+  "command_timeout_sec": 30,
+  "api_timeout_sec": 90,
+  "max_query_attempts": 2,
+  "cpu_memory_limits": "Docker Desktop defaults",
+  "cost_limit": 0,
+  "inputs": {
+    "registrations.csv": "82b37f5f7fea242618bf95d31b382c764ce4a4d1730b66bac95183d98b5df14f"
+  },
+  "resend_prior_instructions": false,
+  "replay_assistant_and_tools": false,
+  "context_variant": "current_only"
+}

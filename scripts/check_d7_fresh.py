@@ -1,4 +1,4 @@
-"""Offline audit and stage-level export. Run from the repo with Python 3.11+."""
+"""Offline audit and stage-level export. Add --three to include current-only, --export for CSV."""
 import csv
 import hashlib
 import json
@@ -42,6 +42,7 @@ def validate_one(task, folder, prompts, base_users):
     record = read(folder / "result.json")
     cfg = read(folder / "config.json")
     fresh = cfg["context_mode"] == "fresh"
+    current_only = cfg.get("context_variant") == "current_only"
     assert record["task_id"] == task.name and record["run_id"] == folder.name
     assert record["primary"] is not fresh and cfg["status"] == "frozen"
     assert [s["name"] for s in record["stages"]] == list(STAGES)
@@ -83,7 +84,11 @@ def validate_one(task, folder, prompts, base_users):
         assert s["replay_sha256"] == sha(json.dumps(history, sort_keys=True, ensure_ascii=False).encode())
         assert s["instruction_sha256"] == sha(prompts[i].encode())
         assert prompts[i] in msgs[1]["content"]
-        if fresh:
+        if current_only:
+            assert fresh and not history and s["resent_instructions"] == 0
+            assert s["prompt_sha256"] == s["instruction_sha256"]
+            assert (msgs[0], msgs[1]["content"]) == base_users[i]
+        elif fresh:
             assert not history and s["resent_instructions"] == i
             old = [f"【此前已发布的题面 {j}】\n{t}" for j, t in enumerate(prompts[:i], 1)]
             task_input = "\n".join([*old, "【本阶段题面】\n" + prompts[i]]) if i else prompts[i]
@@ -108,7 +113,8 @@ def validate_one(task, folder, prompts, base_users):
         missed = sum(u["prompt_cache_miss_tokens"] for u in usage)
         assert cached + missed == sum(u["prompt_tokens"] for u in usage) == s["input_tokens"]
         assert sum(u["completion_tokens"] for u in usage) == s["output_tokens"]
-        result.append(dict(task=task.name, stage=name, context=cfg["context_mode"], run=folder.name,
+        result.append(dict(task=task.name, stage=name, context=cfg.get("context_variant", cfg["context_mode"]),
+                           run=folder.name,
                            status=status, reward=s["reward"], calls=len(calls), seconds=s["duration_sec"],
                            replay_messages=s["replay_messages"],
                            resent_instructions=s.get("resent_instructions", 0),
@@ -125,7 +131,7 @@ OUTPUTS = {
 }
 
 
-def pair(n):
+def pair(n, three=False):
     task = ROOT / "tasks" / f"task-{n:03}"
     parent = ROOT / "results" / task.name
     a, b = parent / "run-001", parent / "run-002"
@@ -140,22 +146,45 @@ def pair(n):
     users = []
     first = validate_one(task, a, prompts, users)
     second = validate_one(task, b, prompts, users)
-    for s, x, y in zip(STAGES, first, second):
-        outputs = [(a / s / "workspace" / k, b / s / "workspace" / k) for k in OUTPUTS[n]]
-        for row in (x, y):
-            row["pair_same_bytes"] = all(p.is_file() and q.is_file() and p.read_bytes() == q.read_bytes()
-                                         for p, q in outputs)
-            row["pair_same_content"] = all(p.is_file() and q.is_file() and normalized(p) == normalized(q)
-                                           for p, q in outputs)
-        print(task.name, s, x["status"], y["status"], x["total_tokens"], y["total_tokens"],
-              "equal:", x["pair_same_content"], flush=True)
-    return first + second
+    runs = [(a, first), (b, second)]
+    if three:
+        c = parent / "run-003"
+        assert read(c / "config.json") == cfg | dict(context_mode="fresh", context_variant="current_only",
+                                                     resend_prior_instructions=False, replay_assistant_and_tools=False)
+        rc = read(c / "result.json")
+        assert rc["paired_run"] == ra["run_id"]
+        assert all(ra[k] == rc[k] for k in ("task_id", "task_version", "task_commit"))
+        runs.append((c, validate_one(task, c, prompts, users)))
+    for i, s in enumerate(STAGES):
+        for folder, rows in runs:
+            if three:
+                stage = read(folder / "result.json")["stages"][i]
+                grade = lines(folder / "verifier.txt")[i]
+                rows[i]["exit_status"] = stage["exit_status"]
+                rows[i]["artifact_pass"] = grade["exit_code"] == 0
+                usage = [e["usage"] for e in lines(folder / "trace.jsonl") if e["stage"] == s and e.get("model")]
+                reasoning = [u.get("completion_tokens_details", {}).get("reasoning_tokens") for u in usage]
+                rows[i]["reasoning_tokens"] = sum(reasoning) if None not in reasoning else None
+            ref = folder if three else b
+            outputs = [(a / s / "workspace" / k, ref / s / "workspace" / k) for k in OUTPUTS[n]]
+            rows[i]["pair_same_bytes"] = all(p.is_file() and q.is_file() and p.read_bytes() == q.read_bytes()
+                                             for p, q in outputs)
+            try:
+                same = all(p.is_file() and q.is_file() and normalized(p) == normalized(q) for p, q in outputs)
+            except (ValueError, UnicodeError, csv.Error):
+                same = False
+            rows[i]["pair_same_content"] = same
+        print(task.name, s, *(rows[i]["status"] for _, rows in runs), flush=True)
+    return [row for _, rows in runs for row in rows]
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so that all assertions are checked")
-    all_rows = [row for n in OUTPUTS for row in pair(n)]
+    three = "--three" in sys.argv
+    if three:
+        REPORT = ROOT / "report/d7-current-only"
+    all_rows = [row for n in OUTPUTS for row in pair(n, three)]
     if "--export" in sys.argv:
         REPORT.mkdir(parents=True, exist_ok=True)
         with (REPORT / "stages.csv").open("w", encoding="utf-8-sig", newline="") as out:

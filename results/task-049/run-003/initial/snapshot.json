@@ -1,0 +1,11 @@
+{
+  "root": "workspace",
+  "files": {
+    "allocation.csv": "fecb4f253631c7c59eb247427f8be36d26f828ccf46ecf7d7327034da3dd5b10",
+    "costs.csv": "ed4613f5fe1369c137d7cf2c1746d8543b9896f9ba2cc8973ea54036196743a9",
+    "stalls.csv": "2ee15651f53ff99c52d01a854477348dcaa40b7a9724943d1ef000cb1f23bbe4",
+    "summary.json": "2b33f9f88e02d443954e0051c6396ae5a13a67f548ab0dd5a016c2e4e5e6c063",
+    "vendors.csv": "7c0619d7566699653ce8ab258dd54c9f50344a7a1086b6ad230d835917c5d019"
+  },
+  "missing": []
+}

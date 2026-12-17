@@ -1,0 +1,10 @@
+{
+  "root": "workspace",
+  "files": {
+    "accounts.csv": "690fbd35e31b6978ce17268a9eae30d1ff89ca360763898793d8163ae328f9a2",
+    "balances.json": "8074d39c1987c0a41d94c8840fff6267a72b85b2482f9ec5ddb534ec1de0059b",
+    "ledger.csv": "982c13fd681c23363aaa4da715c36ae2db859266ddfad4e008a341225bba0db1",
+    "services.csv": "9cc8eeb718c368026e29738e577a8bec77cf45a50fecc9e40f7e5383aa1b9b9f"
+  },
+  "missing": []
+}

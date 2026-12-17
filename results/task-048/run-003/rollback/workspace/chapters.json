@@ -1,0 +1,89 @@
+{
+  "total_sec": 190,
+  "chapters": [
+    {
+      "chapter_id": "K01",
+      "title": "\u5f00\u573a",
+      "instance_id": "A",
+      "offset_sec": 0,
+      "at_sec": 0
+    },
+    {
+      "chapter_id": "K02",
+      "title": "\u65e7\u6821\u820d\u7684\u58f0\u97f3",
+      "instance_id": "A",
+      "offset_sec": 20,
+      "at_sec": 20
+    },
+    {
+      "chapter_id": "N01",
+      "title": "\u8001\u6559\u5ba4\u7684\u56de\u58f0",
+      "instance_id": "A",
+      "offset_sec": 48,
+      "at_sec": 48
+    },
+    {
+      "chapter_id": "K03",
+      "title": "\u5609\u5bbe\u767b\u573a",
+      "instance_id": "B",
+      "offset_sec": 0,
+      "at_sec": 60
+    },
+    {
+      "chapter_id": "K04",
+      "title": "\u5609\u5bbe\u5bc4\u8bed",
+      "instance_id": "B",
+      "offset_sec": 29,
+      "at_sec": 89
+    },
+    {
+      "chapter_id": "K05",
+      "title": "\u8bbf\u8c08\u5f00\u59cb",
+      "instance_id": "C",
+      "offset_sec": 0,
+      "at_sec": 90
+    },
+    {
+      "chapter_id": "N02",
+      "title": "\u7b2c\u4e00\u6b21\u5916\u5f55",
+      "instance_id": "C",
+      "offset_sec": 20,
+      "at_sec": 110
+    },
+    {
+      "chapter_id": "K06",
+      "title": "\u5f55\u97f3\u8bbe\u5907\u7684\u9009\u62e9",
+      "instance_id": "C",
+      "offset_sec": 43,
+      "at_sec": 133
+    },
+    {
+      "chapter_id": "N03",
+      "title": "\u6821\u56ed\u7535\u53f0\u53e3\u64ad",
+      "instance_id": "E",
+      "offset_sec": 0,
+      "at_sec": 140
+    },
+    {
+      "chapter_id": "N04",
+      "title": "\u5916\u666f\u624b\u8bb0",
+      "instance_id": "D",
+      "offset_sec": 0,
+      "at_sec": 150
+    },
+    {
+      "chapter_id": "K07",
+      "title": "\u96e8\u5929\u91c7\u6837",
+      "instance_id": "D",
+      "offset_sec": 9,
+      "at_sec": 159
+    },
+    {
+      "chapter_id": "K08",
+      "title": "\u7247\u5c3e\u81f4\u8c22",
+      "instance_id": "D",
+      "offset_sec": 39,
+      "at_sec": 189
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 """D7 fresh sessions: python -I -X utf8 scripts/run_d7_fresh.py 043 run-003 [--current-only]."""
 import importlib.util
+import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -68,7 +70,40 @@ def stage_run(b, dest, stage, cfg, template, env, model, previous, key):
         previous.append(current)
 
 
-def run(number, run_id, key, *, current_only=False):
+def restore_revision_048(b, dest, env):
+    """Restore the interrupted run from verified files and reviewed local edits, with no API calls."""
+    trace = (dest / "trace.jsonl").read_bytes()
+    b.require(b.sha(trace) == "448b22709283270a1ce7699019df144323e9860d213545cc0da43b5efc8c6a71",
+              "Unexpected trace or already resumed")
+    events = [json.loads(line) for line in trace.splitlines()]
+    for name in ("initial", "revision"):
+        folder = dest / name
+        saved = b.read(folder / "snapshot.json")["files"]
+        actual = {p.name: b.sha(p.read_bytes()) for p in (folder / "workspace").iterdir()}
+        b.require(actual == saved and set(saved) == {"timeline.csv", "chapters.json", "clips.csv", "markers.csv"},
+                  "Checkpoint mismatch")
+    cid = env.container_id
+    for file in ("timeline.csv", "chapters.json"):
+        b.command("docker", "cp", str(dest / "initial/workspace" / file), cid + ":/work/" + file)
+    # These three commands previously generated both /work and /tmp/republish.{py,out}.
+    # Only execute this pinned trace inside the clean, offline container.
+    for line in (21, 25, 27):
+        call = events[line - 1]["message"]["tool_calls"][0]
+        cmd = json.loads(call["function"]["arguments"])["command"]
+        proc = subprocess.run(["docker", "exec", "-i", cid, "bash", "-s"], input=cmd.encode(),
+                              capture_output=True, check=True, timeout=30)
+        expected = json.loads(events[line]["message"]["content"])["output"]
+        b.require(proc.stdout.decode().replace("\r\n", "\n").strip() == expected.replace("\r\n", "\n").strip()
+                  and not proc.stderr, "Reconstructed tool output mismatch")
+    b.require(sorted(b.command("docker", "exec", cid, "ls", "-A", "/work").splitlines()) == sorted(saved),
+              "Unexpected files")
+    for file, digest in saved.items():
+        b.require(b.command("docker", "exec", cid, "sha256sum", file).split()[0] == digest,
+                  "Restored revision mismatch")
+    print("Revision workspace matches all four hashes", flush=True)
+
+
+def run(number, run_id, key, *, current_only=False, resume_048=False):
     import minisweagent
     from minisweagent.environments.docker import DockerEnvironment
     from minisweagent.models.litellm_model import LitellmModel
@@ -82,7 +117,13 @@ def run(number, run_id, key, *, current_only=False):
     ref = ROOT / "results" / task_id / "run-001"
     dest = ref.parent / run_id
     require, command = b.require, b.command
-    require(not dest.exists(), "Attempt already exists")
+    if resume_048:
+        require((number, run_id, current_only) == ("048", "run-003", True), "Unsupported checkpoint")
+        partial = b.read(dest / "result.json")
+        require([s["status"] for s in partial["stages"]] == ["PASS", "PASS", None]
+                and not any((dest / "rollback").iterdir()), "Not at the revision checkpoint")
+    else:
+        require(not dest.exists(), "Attempt already exists")
     baseline = b.read(ref / "config.json")
     original = b.read(ref / "result.json")
     require(original["primary"] and baseline["context_mode"] == "replay", "Missing paired baseline")
@@ -114,8 +155,9 @@ def run(number, run_id, key, *, current_only=False):
         for name, digest in files.items():
             require(command("docker", "exec", env.container_id, "sha256sum", name).split()[0] == digest,
                     "Wrong input data")
-        command(sys.executable, "-I", "-X", "utf8", "bench.py", "init-result", task_id, run_id)
-        cfg = b.read(dest / "config.json")
+        if not resume_048:
+            command(sys.executable, "-I", "-X", "utf8", "bench.py", "init-result", task_id, run_id)
+        cfg = baseline.copy() if resume_048 else b.read(dest / "config.json")
         record = b.read(dest / "result.json")
         cfg.update(provider="DeepSeek", endpoint=b.API, request_model=b.ALIAS, request_extra_body=body,
                    model_mapping="https://api-docs.deepseek.com/updates/ (2026-12-14)",
@@ -129,14 +171,23 @@ def run(number, run_id, key, *, current_only=False):
         cfg.update(context_mode="fresh", resend_prior_instructions=not current_only, replay_assistant_and_tools=False)
         if current_only:
             cfg["context_variant"] = "current_only"
-        b.save(dest / "config.json", cfg)
-        record.update(task_commit=original["task_commit"], runner_commit=command("git", "rev-parse", "HEAD"),
-                      runner="mini-docker-deepseek-current-only" if current_only else "mini-docker-deepseek-fresh",
-                      primary=False, paired_run="run-001",
-                      started_at=datetime.now(timezone.utc).isoformat())
+        if resume_048:
+            require(cfg == b.read(dest / "config.json") and record["task_commit"] == original["task_commit"],
+                    "Checkpoint settings changed")
+            restore_revision_048(b, dest, env)
+            record["resume"] = dict(stage="rollback", reason="user pause", checkpoint="revision/snapshot.json",
+                                    resumed_at=datetime.now(timezone.utc).isoformat(),
+                                    runner_commit=command("git", "rev-parse", "HEAD"),
+                                    discarded_partial_stage_usage="unavailable; excluded from totals")
+        else:
+            b.save(dest / "config.json", cfg)
+            record.update(task_commit=original["task_commit"], runner_commit=command("git", "rev-parse", "HEAD"),
+                          runner="mini-docker-deepseek-current-only" if current_only else "mini-docker-deepseek-fresh",
+                          primary=False, paired_run="run-001",
+                          started_at=datetime.now(timezone.utc).isoformat())
         b.save(dest / "result.json", record)
-        previous, completed = [], []
-        for stage in record["stages"]:
+        previous, completed = [], record["stages"][:2] if resume_048 else []
+        for stage in record["stages"][len(completed):]:
             completed.append(stage)
             try:
                 stage_run(b, dest, stage, cfg, template, env, model, previous, key)
@@ -160,7 +211,8 @@ def run(number, run_id, key, *, current_only=False):
 
 
 if __name__ == "__main__":
-    if (not sys.flags.isolated or len(sys.argv) < 3 or sys.argv[3:] not in ([], ["--current-only"])
+    if (not sys.flags.isolated or len(sys.argv) < 3
+            or sys.argv[3:] not in ([], ["--current-only"], ["--current-only", "--resume-048"])
             or not re.fullmatch(r"04[3-9]", sys.argv[1])
             or not re.fullmatch(r"run-[0-9]{3}", sys.argv[2])):
         raise SystemExit(__doc__)
@@ -177,4 +229,4 @@ if __name__ == "__main__":
         os.environ.update(MSWEA_GLOBAL_CONFIG_DIR=isolated, MSWEA_SILENT_STARTUP="1",
                           PYTHON_DOTENV_DISABLED="1", LITELLM_LOCAL_MODEL_COST_MAP="True",
                           MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT="2")
-        run(sys.argv[1], sys.argv[2], secret, current_only=bool(sys.argv[3:]))
+        run(sys.argv[1], sys.argv[2], secret, current_only=bool(sys.argv[3:]), resume_048="--resume-048" in sys.argv)

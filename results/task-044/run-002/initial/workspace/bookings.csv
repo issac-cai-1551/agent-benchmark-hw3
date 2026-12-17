@@ -1,0 +1,17 @@
+booking_id,name,session,status
+U01,陈墨,下午场,confirmed
+U02,林澄,下午场,confirmed
+U03,周宁,晚场,confirmed
+U04,何知夏,晚场,confirmed
+U05,江远,晚场,confirmed
+U06,吴青,下午场,confirmed
+U07,张溪,晚场,confirmed
+U08,梁欣,下午场,confirmed
+U09,易航,下午场,confirmed
+U10,周宁,晚场,confirmed
+U11,齐月,下午场,confirmed
+U12,赵文,晚场,confirmed
+U13,宋言,下午场,waitlisted
+U14,叶松,晚场,waitlisted
+U15,胡满,晚场,cancelled
+U16,高玉,下午场,cancelled

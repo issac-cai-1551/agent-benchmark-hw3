@@ -1,0 +1,89 @@
+{
+  "total_sec": 190,
+  "chapters": [
+    {
+      "chapter_id": "K01",
+      "title": "开场",
+      "instance_id": "A",
+      "offset_sec": 0,
+      "at_sec": 0
+    },
+    {
+      "chapter_id": "K02",
+      "title": "旧校舍的声音",
+      "instance_id": "A",
+      "offset_sec": 20,
+      "at_sec": 20
+    },
+    {
+      "chapter_id": "N01",
+      "title": "老教室的回声",
+      "instance_id": "A",
+      "offset_sec": 48,
+      "at_sec": 48
+    },
+    {
+      "chapter_id": "K03",
+      "title": "嘉宾登场",
+      "instance_id": "B",
+      "offset_sec": 0,
+      "at_sec": 60
+    },
+    {
+      "chapter_id": "K04",
+      "title": "嘉宾寄语",
+      "instance_id": "B",
+      "offset_sec": 29,
+      "at_sec": 89
+    },
+    {
+      "chapter_id": "K05",
+      "title": "访谈开始",
+      "instance_id": "C",
+      "offset_sec": 0,
+      "at_sec": 90
+    },
+    {
+      "chapter_id": "N02",
+      "title": "第一次外录",
+      "instance_id": "C",
+      "offset_sec": 20,
+      "at_sec": 110
+    },
+    {
+      "chapter_id": "K06",
+      "title": "录音设备的选择",
+      "instance_id": "C",
+      "offset_sec": 43,
+      "at_sec": 133
+    },
+    {
+      "chapter_id": "N03",
+      "title": "校园电台口播",
+      "instance_id": "E",
+      "offset_sec": 0,
+      "at_sec": 140
+    },
+    {
+      "chapter_id": "N04",
+      "title": "外景手记",
+      "instance_id": "D",
+      "offset_sec": 0,
+      "at_sec": 150
+    },
+    {
+      "chapter_id": "K07",
+      "title": "雨天采样",
+      "instance_id": "D",
+      "offset_sec": 9,
+      "at_sec": 159
+    },
+    {
+      "chapter_id": "K08",
+      "title": "片尾致谢",
+      "instance_id": "D",
+      "offset_sec": 39,
+      "at_sec": 189
+    }
+  ]
+}

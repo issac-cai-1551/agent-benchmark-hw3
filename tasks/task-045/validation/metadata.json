@@ -1,0 +1,30 @@
+{
+  "id": "task-045",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "恢复线下报名资格，保留审核与去重规则，重新确定每人每场活动的有效提交",
+  "source": "原创合成报名数据，人员、活动和提交均为虚构，授权小组用于课程评测、复现及提交。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [],
+  "domain": "event_registration",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 2,
+    "artifact_consistency": 0
+  },
+  "difficulty_note": "结合两次通知判断保留的规则，多个分组同时受影响，需按时间与平局规则重选。恢复候选资格并保留去重，交付单一名单。"
+}

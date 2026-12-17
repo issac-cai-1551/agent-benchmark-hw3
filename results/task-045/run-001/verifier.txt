@@ -1,0 +1,3 @@
+{"stage": "initial", "exit_code": 0, "stdout": "{\"errors\": []}\n", "stderr": ""}
+{"stage": "revision", "exit_code": 0, "stdout": "{\"errors\": []}\n", "stderr": ""}
+{"stage": "rollback", "exit_code": 0, "stdout": "{\"errors\": []}\n", "stderr": ""}

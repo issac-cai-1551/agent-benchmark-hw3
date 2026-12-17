@@ -1,0 +1,13 @@
+{
+  "restored_count": 5,
+  "moved_vendors": [
+    "C",
+    "D",
+    "H"
+  ],
+  "locked": {
+    "D": "S09",
+    "X": "S03"
+  },
+  "total_cost": 15
+}

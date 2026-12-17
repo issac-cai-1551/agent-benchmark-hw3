@@ -1,0 +1,3 @@
+{"stage": "initial", "exit_code": 0, "stdout": "{\"errors\": [], \"wrong_works\": {\"public\": 0}}\n", "stderr": ""}
+{"stage": "revision", "exit_code": 0, "stdout": "{\"errors\": [], \"wrong_works\": {\"both\": 0, \"title_only\": 0, \"credit_only\": 0, \"untouched\": 0}}\n", "stderr": ""}
+{"stage": "rollback", "exit_code": 0, "stdout": "{\"errors\": [], \"wrong_works\": {\"both\": 0, \"title_only\": 0, \"credit_only\": 0, \"untouched\": 0}}\n", "stderr": ""}

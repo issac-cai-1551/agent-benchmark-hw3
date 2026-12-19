@@ -1,1 +1,1 @@
-["engine/fleet.py", "ops/state.json", "ops/recovery.json", "ops/access.csv"]
+["engine/fleet.py", "ops/state.json", "ops/access.csv", "ops/recovery.json", "audit/incident.jsonl"]

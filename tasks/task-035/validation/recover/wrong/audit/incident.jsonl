@@ -1,0 +1,2 @@
+{"batch": "incident", "changed": ["east", "edge", "north", "south", "west"]}
+{"batch": "restore-1", "changed": ["east", "west"]}

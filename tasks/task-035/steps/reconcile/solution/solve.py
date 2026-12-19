@@ -23,3 +23,7 @@ with open("ops/access.csv","w") as f:
     w=csv.writer(f,lineterminator=chr(10))
     w.writerow(["tenant","role","action"])
     w.writerows(sorted((t,r,a) for t,x in s.items() for a,roles in x["actions"].items() for r in roles))
+
+
+Path("engine/runtime.py").write_text('import json\nfrom engine.evaluator import PolicyEvaluator\n\n\ndef allowed(tenant, role, action):\n    with open("ops/state.json") as f:\n        state = json.load(f)\n    if tenant not in state:\n        return False\n    actions = state[tenant]["actions"]\n    if action in actions:\n        return role in actions[action]\n    return PolicyEvaluator().can_access("prod", role, action)\n')
+Path("audit/incident.jsonl").write_text(json.dumps(dict(batch="incident",changed=sorted(s)))+chr(10))

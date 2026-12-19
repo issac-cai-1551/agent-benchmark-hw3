@@ -27,3 +27,5 @@
    * `"stage"`: 阶段名字符串（本阶段固定为 `"initial"`）；
    * `"changed_envs"`: 相比上一阶段（初版对比“所有特性均未生效”的空白态）至少有一个特性生效布尔值发生翻转的环境名**按字典序升序**列表；
    * `"changes"`: 以 `"changed_envs"` 中各环境名为键的对象，每个值为 `{"activated": [<本阶段由未生效变为生效的特性名升序列表>], "deactivated": [<本阶段由生效变为未生效的特性名升序列表>]}`（未发生任何特性状态翻转的环境严禁出现在 `"changed_envs"` 与 `"changes"` 中）。
+
+现有生产入口 python cli.py access 从标准输入读取 JSON 数组，每项为 [租户名,角色,动作]，输出同序 JSON 布尔数组。engine.runtime.allowed(tenant, role, action) 为对应 Python 接口。沿用这两种调用方式，当前所有租户按 prod 规则求值，后续发布需继续支持。

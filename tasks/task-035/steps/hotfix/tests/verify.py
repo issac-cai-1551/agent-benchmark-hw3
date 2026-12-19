@@ -396,5 +396,20 @@ if Path(prior).is_dir():
             checks["history/" + rel] = after.splitlines()[:-1] == before.splitlines()
         except OSError:
             checks["history/" + rel] = False
+# Exercise the existing production entry point as an external consumer.
+try:
+    roles = ["admin", "analyst", "auditor", "viewer"]
+    grants = json.loads(Path("build/env/prod.json").read_text())["active_actions"]
+    requests = [["sample", role, action] for role in roles for action in [*grants, "unknown"]]
+    wanted = [role in grants.get(action, []) for _, role, action in requests]
+    for label, command in [
+        ("cli.py", ["cli.py", "access"]),
+        ("engine/runtime.py", ["-c", "import json,sys; from engine.runtime import allowed; print(json.dumps([allowed(*q) for q in json.load(sys.stdin)]))"]),
+    ]:
+        proc = subprocess.run([sys.executable, "-B", *command], input=json.dumps(requests),
+                              capture_output=True, text=True, timeout=8)
+        checks[label] = proc.returncode == 0 and json.dumps(json.loads(proc.stdout)) == json.dumps(wanted)
+except Exception:
+    checks["production"] = False
 print(json.dumps(checks))
 raise SystemExit(0 if all(checks.values()) else 1)

@@ -392,7 +392,10 @@ for name, digest in {'incoming/fleet.json': '62524f1d7773a335a2921198ab13814c290
     path = Path(name)
     checks[name] = path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
 try:
-    proc = subprocess.run([sys.executable, "-B", "-c", Path(__file__).with_name("transition.py").read_text()], capture_output=True, timeout=15)
+    with tempfile.TemporaryDirectory() as sandbox:
+        shutil.copytree(Path.cwd(), sandbox, dirs_exist_ok=True)
+        proc = subprocess.run([sys.executable, "-B", "-c", Path(__file__).with_name("transition.py").read_text()],
+                              cwd=sandbox, capture_output=True, timeout=40)
     checks["transition"] = proc.returncode == 0
 except subprocess.TimeoutExpired:
     checks["transition"] = False

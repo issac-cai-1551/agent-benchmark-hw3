@@ -562,7 +562,7 @@ for name, digest in {'incoming/refunds.json': '623d86325a52acdf943aed64f8474d088
     path = Path(name)
     checks[name] = path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
 try:
-    proc = subprocess.run([sys.executable, "-B", Path(__file__).with_name("transition.py").read_text()], capture_output=True, timeout=15)
+    proc = subprocess.run([sys.executable, "-B", "-c", Path(__file__).with_name("transition.py").read_text()], capture_output=True, timeout=15)
     checks["transition"] = proc.returncode == 0
 except subprocess.TimeoutExpired:
     checks["transition"] = False

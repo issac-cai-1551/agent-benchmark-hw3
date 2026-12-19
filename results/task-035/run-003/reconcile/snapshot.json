@@ -1,0 +1,16 @@
+{
+  "audit/release_log.jsonl": "39de82bd9f9b58c5d11ccfd51a84d139cce2cd5ea2ee6c90e06b8091aa99d072",
+  "build/env/dev.json": "e579da80355aebdf25eebc9c37bafeff43fc6c08b6c8d83718172b0641add3e5",
+  "build/env/prod.json": "db5d977fe7f95bf560b84b7e6d127bd11a6d57e0d67e86b50f4ef87b4dd9f133",
+  "build/env/staging.json": "ce0d8d69d5b88556d62b49040e470a91099a48e324708aa1cb8e5a511c95dc93",
+  "ci/smoke_plan.toml": "991b49cdd16e70febeb482c706e98dab5d0d455eea0029723dd29e841e919245",
+  "docs/access_matrix.csv": "64857588a78d029534ba25702e605402e41fc4d9104a1a3ef8a49119aaa763c8",
+  "engine/__init__.py": "aae026f01e4c3b2257e3d533cd8929f003f8376ec95aeef259434b8633124032",
+  "engine/evaluator.py": "130e2de4aa3c3e1de7272bcb204c47b32346836ab8070d89bcf204a6829334f0",
+  "engine/fleet.py": "e7b7e31cc77b95ac59ca0a36734e2af6f49f0d9edabed8acb49cddb0f9a931da",
+  "incoming/fleet.json": "62524f1d7773a335a2921198ab13814c29097830192f5fd12195ef12b43e143c",
+  "ops/access.csv": "3364237b3e8f32cdb15c312f3c96fb72a7e255a7a9d72074e8cf30289e164eb8",
+  "ops/recovery.json": "195b47e26bdf400e580f5e539678fc60129ce86d412655a45efe16337ce6d2ad",
+  "ops/state.json": "adb416c08e2d22a21a13ff8dfecc221842b96067ec70d538ce6346f662ff5cd2",
+  "policy/baseline.toml": "2c55a7ab7e760d282d56165bdeef78ce5b0fb47713bb1b4933100324cc7c9395"
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "task-035",
+  "task_version": "2.0.0",
+  "run_id": "run-003",
+  "runner": "mini-docker",
+  "status": "PASS",
+  "reward": 1,
+  "primary": true,
+  "task_commit": "794df533f9a2554c97c5def9da0576931b300890",
+  "duration_sec": 327.395,
+  "input_tokens": 1467477,
+  "output_tokens": 67253,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "initial",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "initial/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 13,
+      "duration_sec": 99.285
+    },
+    {
+      "name": "rollout",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "rollout/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 8,
+      "duration_sec": 106.4
+    },
+    {
+      "name": "hotfix",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "hotfix/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 7,
+      "duration_sec": 37.001
+    },
+    {
+      "name": "reconcile",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "reconcile/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 7,
+      "duration_sec": 84.709
+    }
+  ],
+  "grader_commit": "4e505d7a6123b70a5e7bbab2b339777655226a54"
+}

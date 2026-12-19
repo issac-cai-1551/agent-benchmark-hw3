@@ -1,0 +1,1 @@
+{"tenants":{"east":true,"west":false,"edge":true,"north":false,"south":false},"receipts":[["east",9,"hotfix"],["west",5,"rollout"],["east",7,"rollout"],["edge",2,"rollout"],["west",5,"rollout"],["south",8,"hotfix"]]}

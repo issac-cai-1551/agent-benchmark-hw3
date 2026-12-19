@@ -31,9 +31,9 @@ task-029,lcdmiku,,D5,1.0.0,tested,,,,
 task-030,lcdmiku,,D5,1.1.0,tested,,健康检查误判,v1.1.0，见 reviews/D5.md,run-002
 task-031,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
 task-032,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
-task-033,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
-task-034,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
-task-035,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
+task-033,lcdmiku,,D5,2.0.0,tested,,OpenAPI 类型漏检与旧客户端重试,见 reviews/D5-v2.md,run-003
+task-034,lcdmiku,,D5,2.0.0,tested,,迁移历史改写漏检与封账退款,见 reviews/D5-v2.md,run-003
+task-035,lcdmiku,,D5,2.0.0,tested,,组合禁用漏检与部分发布,见 reviews/D5-v2.md,run-003
 task-036,,,D6,,open,,,,
 task-037,,,D6,,open,,,,
 task-038,,,D6,,open,,,,

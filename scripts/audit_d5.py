@@ -31,6 +31,12 @@ def audit(folder):
     trace = [json.loads(line) for line in (folder / result["trace_path"]).read_text().splitlines()]
     for key, total in [("prompt_tokens", "input_tokens"), ("completion_tokens", "output_tokens")]:
         require(sum((x.get("usage") or {}).get(key, 0) for x in trace) == result[total], key)
+    logged = {}
+    for line in (folder / result["score_path"]).read_text().splitlines():
+        name, code, checks = line.split(" ", 2)
+        require(name not in logged, "duplicate verifier entry")
+        logged[name] = (int(code), json.loads(checks))
+    require(list(logged) == [s["name"] for s in result["stages"]], "stage order")
     previous = ""
     for stage in result["stages"]:
         name = stage["name"]
@@ -48,6 +54,7 @@ def audit(folder):
             proc = grade(step, tmp, previous)
             previous = str(work.resolve())
             require(proc.returncode in (0, 1) and not proc.stderr, proc.stderr)
+            require((proc.returncode, json.loads(proc.stdout)) == logged[name], "check mismatch: " + name)
             if stage["status"] != "TIMEOUT":
                 require(1 - proc.returncode == stage["reward"], "grade mismatch")
             print(task.name, name, stage["status"], len(responses), flush=True)

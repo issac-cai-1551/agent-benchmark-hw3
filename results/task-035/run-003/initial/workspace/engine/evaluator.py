@@ -1,0 +1,153 @@
+"""Runtime feature flag and RBAC policy evaluator.
+
+The evaluator reads the read-only baseline policy (``policy/baseline.toml``)
+and evaluates the feature dependency graph and RBAC grants in real time.
+It intentionally does not rely on precompiled files under ``build/``.
+"""
+
+import tomllib
+from pathlib import Path
+from typing import Any
+
+
+class PolicyEvaluator:
+    """Evaluate effective features and action access for the baseline policy."""
+
+    def __init__(self) -> None:
+        self._policy_path = (
+            Path(__file__).resolve().parent.parent / "policy" / "baseline.toml"
+        )
+
+    def _load_policy(self) -> dict[str, Any]:
+        with self._policy_path.open("rb") as policy_file:
+            return tomllib.load(policy_file)
+
+    @staticmethod
+    def _validate_environment(policy: dict[str, Any], env: str) -> None:
+        environments = policy.get("environments", [])
+        if not isinstance(env, str) or env not in environments:
+            raise ValueError(f"Unknown environment: {env!r}")
+
+    @staticmethod
+    def _validate_role(policy: dict[str, Any], role: str) -> None:
+        roles = policy.get("roles", [])
+        if not isinstance(role, str) or role not in roles:
+            raise ValueError(f"Unknown role: {role!r}")
+
+    @staticmethod
+    def _normalize_force_disable(
+        force_disable: set[str] | list[str] | None,
+    ) -> set[str]:
+        if force_disable is None:
+            return set()
+        if isinstance(force_disable, str):
+            return {force_disable}
+        try:
+            return {name for name in force_disable if isinstance(name, str)}
+        except TypeError:
+            return set()
+
+    @staticmethod
+    def _compute_effective_features(
+        policy: dict[str, Any],
+        env: str,
+        force_disable: set[str] | list[str] | None,
+    ) -> dict[str, bool]:
+        features: dict[str, dict[str, Any]] = policy.get("features", {})
+        disabled = PolicyEvaluator._normalize_force_disable(force_disable) & set(
+            features
+        )
+
+        state: dict[str, bool] = {}
+        visiting: set[str] = set()
+
+        def is_effective(feature_name: str) -> bool:
+            if feature_name in state:
+                return state[feature_name]
+
+            spec = features.get(feature_name)
+            if spec is None:
+                # Unknown dependencies fail closed.
+                return False
+
+            if feature_name in visiting:
+                # A dependency cycle cannot be satisfied by any positive base.
+                return False
+
+            if feature_name in disabled:
+                state[feature_name] = False
+                return False
+
+            enabled_envs = spec.get("enabled_envs", [])
+            if env not in enabled_envs:
+                state[feature_name] = False
+                return False
+
+            visiting.add(feature_name)
+            try:
+                requires = spec.get("requires", [])
+                effective = all(is_effective(req) for req in requires)
+            finally:
+                visiting.remove(feature_name)
+
+            state[feature_name] = bool(effective)
+            return state[feature_name]
+
+        return {
+            feature_name: bool(is_effective(feature_name))
+            for feature_name in features
+        }
+
+    def effective_features(
+        self,
+        env: str,
+        force_disable: set[str] | list[str] | None = None,
+    ) -> dict[str, bool]:
+        """Return all known features mapped to their effective state in *env*.
+
+        ``force_disable`` may contain known feature names that should be forced
+        off for this evaluation; dependants are recomputed accordingly. Unknown
+        feature names are ignored.
+        """
+        policy = self._load_policy()
+        self._validate_environment(policy, env)
+        return self._compute_effective_features(policy, env, force_disable)
+
+    def can_access(
+        self,
+        env: str,
+        role: str,
+        action: str,
+        force_disable: set[str] | list[str] | None = None,
+    ) -> bool:
+        """Return whether *role* may perform *action* in *env*.
+
+        Invalid environments and roles raise ``ValueError``. Unknown actions
+        return ``False``. Force-disabled features are re-evaluated with their
+        dependency graph before authorization is checked.
+        """
+        policy = self._load_policy()
+        self._validate_environment(policy, env)
+        self._validate_role(policy, role)
+
+        features: dict[str, dict[str, Any]] = policy.get("features", {})
+        known_actions = {
+            spec.get("action")
+            for spec in features.values()
+            if isinstance(spec.get("action"), str) and spec.get("action")
+        }
+        if not isinstance(action, str) or action not in known_actions:
+            return False
+
+        effective = self._compute_effective_features(policy, env, force_disable)
+
+        for feature_name, spec in features.items():
+            if spec.get("action") != action:
+                continue
+            if not effective.get(feature_name, False):
+                continue
+            grant_roles = spec.get("grant_roles", {}).get(env, [])
+            if role in grant_roles:
+                return True
+
+        return False

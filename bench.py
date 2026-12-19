@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -145,14 +146,19 @@ def check_step(folder, stage, fixtures, shared=None):
                 work = Path(d) / "work"
                 shutil.copytree(folder / "environment/workspace", work)
 
+            env = os.environ.copy()
+            if case == "reference" and shared and stage.name != stages(folder)[0]:
+                prior = Path(d) / "previous"
+                shutil.copytree(work, prior)
+                env["D5_PREVIOUS"] = str(prior)
+
             def run(script):
                 return subprocess.run([sys.executable, "-I", str(stage / script)],
-                                      cwd=work, timeout=60, capture_output=True)
+                                      cwd=work, timeout=60, capture_output=True, env=env)
 
             if case == "reference":
                 setup = stage / "workdir/setup.sh"
                 if setup.is_file():
-                    import os
                     subprocess.run(["sh", setup.resolve()], cwd=work, check=True,
                                    env=dict(os.environ, D5_WORK=str(work)))
                 solve = run("solution/solve.py")
@@ -252,6 +258,7 @@ def validate(folder):
     names = stages(task(name))
     if names and status in VALID and r["task_version"] != config(task(name))["version"]:
         names = list(cfg["budgets"])
+        require(names, "Missing historical stage budgets")
     if names and status in VALID:
         parts = r["stages"]
         require([x["name"] for x in parts] == names, "Missing or unordered stages")

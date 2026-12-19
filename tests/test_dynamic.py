@@ -549,7 +549,10 @@ class Dynamic(unittest.TestCase):
                  ["engine/evaluator.py"]),
                 ("evaluator_calling_sys_exit_zero", "engine/evaluator.py",
                  lambda p: p.write_text("import sys\nsys.exit(0)\n", "utf-8", newline="\n"),
-                 ["engine/evaluator.py"]),
+                 ["engine/evaluator.py", "production"]),
+                ("stdout_corrupts_cli_json", "cli.py",
+                 lambda p: p.write_text('print("debug")\n' + p.read_text()),
+                 ["production"]),
                 ("missing_sync_export_suite_in_prod_smoke_toml", "ci/smoke_plan.toml",
                  lambda p: p.write_text(p.read_text("utf-8").replace('"suite_sync_export", ', ""), "utf-8", newline="\n"),
                  ["ci/smoke_plan.toml"]),
@@ -576,7 +579,7 @@ class Dynamic(unittest.TestCase):
                 ev_p.write_text(
                     'import json\nfrom pathlib import Path\n'
                     'assert json.loads(Path("policy/overlay.json").read_text("utf-8"))["ok"] is True\n'
-                    'print("evaluator imported")\n' + ev_p.read_text("utf-8"),
+                    'import sys; print("evaluator imported", file=sys.stderr)\n' + ev_p.read_text("utf-8"),
                     "utf-8",
                     newline="\n",
                 )

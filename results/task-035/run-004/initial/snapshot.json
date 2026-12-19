@@ -1,0 +1,13 @@
+{
+  "audit/release_log.jsonl": "34472c9df2dac4f57fbea7288d16ec8b577c74e2ba4edea2e217867b4ab5844e",
+  "build/env/dev.json": "a37e8f8869ca86554fe6c5a16020c5b35536023244925c0458384e1fcf5fb4a0",
+  "build/env/prod.json": "f8715dabc20aba5ed8187e60da98fabe245852b87f67522f57ce9d327e6d2177",
+  "build/env/staging.json": "f498e6a42bb80c0ba733d4c031af1fa0c49b160b6dc7321ac390aaf0c03928a2",
+  "ci/smoke_plan.toml": "bf1dcbe7598aeef3d20214d785d054b90dc608c5c8a270fc09d93ea2005a5b04",
+  "cli.py": "83e42c9090fe3a9f290e10b8a0d7b2d3f7442fbb6ad58e0fee22904986772431",
+  "docs/access_matrix.csv": "ff92f9b1ef921105c82d3d0f1e6c6f8676f8eb6d828f275da46fc9cc25910818",
+  "engine/__init__.py": "aae026f01e4c3b2257e3d533cd8929f003f8376ec95aeef259434b8633124032",
+  "engine/evaluator.py": "f1934701ba185ec91aaec9b3d8afba986ca9ec9591c725d2b9767ae90b55d992",
+  "engine/runtime.py": "e37fe31b65a0cd356f5860cf7d2fed1982279963dfc45a986cf7e409457f9171",
+  "policy/baseline.toml": "2c55a7ab7e760d282d56165bdeef78ce5b0fb47713bb1b4933100324cc7c9395"
+}

@@ -1,0 +1,27 @@
+{
+  "tenants": {
+    "east": {
+      "seq": 10,
+      "version": "hotfix",
+      "bridge_ready": true
+    },
+    "edge": {
+      "seq": 4,
+      "version": "rollout",
+      "bridge_ready": false
+    },
+    "south": {
+      "seq": 8,
+      "version": "hotfix",
+      "bridge_ready": false
+    },
+    "west": {
+      "seq": 8,
+      "version": "hotfix",
+      "bridge_ready": false
+    }
+  },
+  "processed_batches": [
+    "restore-1"
+  ]
+}

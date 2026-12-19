@@ -1,0 +1,62 @@
+[
+  {
+    "task": "hw3/task-035",
+    "agent": "nop",
+    "trial_id": "000cffe6-11b7-4f77-9393-501eb000612b",
+    "started_at": "2026-12-19T09:05:44.760764Z",
+    "task_checksum": "1f400e3e41bef9846829ee6bb4e63bad070e569c2edf9ced256d02a9a67b8f0b",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "rollout",
+        "reward": 0.0
+      },
+      {
+        "name": "hotfix",
+        "reward": 0.0
+      },
+      {
+        "name": "reconcile",
+        "reward": 0.0
+      },
+      {
+        "name": "recover",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "7e792be9fb60f8c7e4dafbcc0d6d7d7b346b1a3fe31363617a0553c3ad2d6c20"
+  },
+  {
+    "task": "hw3/task-035",
+    "agent": "oracle",
+    "trial_id": "7460725f-4227-4cb3-bac0-3abca5de956b",
+    "started_at": "2026-12-19T09:05:21.805264Z",
+    "task_checksum": "1f400e3e41bef9846829ee6bb4e63bad070e569c2edf9ced256d02a9a67b8f0b",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "rollout",
+        "reward": 1.0
+      },
+      {
+        "name": "hotfix",
+        "reward": 1.0
+      },
+      {
+        "name": "reconcile",
+        "reward": 1.0
+      },
+      {
+        "name": "recover",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "8cfc2b6220b45ecc3c34f9157df18c2f695d50ea1ea1b3356034652b8b52272a"
+  }
+]

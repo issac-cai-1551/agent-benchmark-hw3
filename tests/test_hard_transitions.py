@@ -62,3 +62,33 @@ class HardTransitions(unittest.TestCase):
     def test_premature_fallback(self):
         self.probe(35, "reconcile", "hotfix", "engine/fleet.py",
                    'if plan=="none"', 'if plan in ("none","apply_hotfix")', "transition")
+
+    def test_legacy_records_retain_fields(self):
+        self.probe(33, "compat", "revision", "client/partner.py",
+                   "rows.extend(part['items'])",
+                   "rows.extend(dict(id=x['id']) for x in part['items'])", "transition")
+
+    def test_refund_isolation_by_order(self):
+        self.probe(34, "close", "revision", "billing/close.py",
+                   "n = used.get(oid,0)", "n = sum(used.values())", "transition")
+
+    def test_receipt_order(self):
+        self.probe(35, "reconcile", "hotfix", "engine/fleet.py",
+                   "sorted(receipts,key=lambda r:r[1])", "reversed(receipts)", "transition")
+
+    def test_runtime_ignoring_incident(self):
+        self.probe(35, "reconcile", "hotfix", "engine/runtime.py",
+                   "return role in actions[action]",
+                   'return PolicyEvaluator().can_access("prod", role, action)', "transition")
+
+    def test_late_receipt_after_noop(self):
+        self.probe(35, "recover", "reconcile", "ops/latest.json",
+                   '"edge": [4,', '"edge": [2,', "transition")
+
+    def test_replayed_batch_appends_log(self):
+        self.probe(35, "recover", "reconcile", "engine/restore.py",
+                   "if any(", "if False and any(", "transition")
+
+    def test_historical_log_reformatted(self):
+        self.probe(35, "recover", "reconcile", "audit/incident.jsonl",
+                   '"batch":', '"batch" :', "history/audit/incident.jsonl")

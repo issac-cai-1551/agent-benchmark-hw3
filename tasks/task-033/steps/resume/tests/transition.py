@@ -129,3 +129,20 @@ replay("gap.json",[thirteen,eleven,eleven],[])
 replay("fill.json",[nine,nine],[nine,ten,eleven])
 replay("finish.json",[twelve, nine],[twelve,thirteen])
 replay("changes.json",None,[])
+
+# Distinguish event identity from object identity and from payload equality.
+fourteen = event(14,1008,"Done","high","closed")
+fifteen = event(15,1008,"Done","high","open")
+sixteen = event(16,1008,"Reopened","high","open")
+seventeen = [17, sixteen[1].copy()]
+for change in (fourteen, fifteen, sixteen, seventeen):
+    replay(f"update-{change[0]}.json", [change], [change])
+
+# Simulate a lost acknowledgement again, keeping all auxiliary storage intact.
+# Direct consumer write, as in setup.sh. The producer has never seen 18.
+eighteen = event(18,1009,"External commit")
+with sqlite3.connect(db_path) as db:
+    db.execute("insert into tickets(id,title,priority,status) values(:id,:title,:priority,:status)", eighteen[1])
+    db.execute("insert into notifications(seq,ticket_id) values(18,?)", (eighteen[1]["id"],))
+assert json.load(open("downstream/checkpoint.json")) == {"seq":17}
+replay("retry.json", [eighteen], [eighteen])

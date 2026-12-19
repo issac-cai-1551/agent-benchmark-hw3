@@ -73,3 +73,21 @@ load('changes.json',[['f1',1,105,0,'c2'],['f2',2,105,0,'c1'],['f3',3,105,0,'f4']
     [('f1',105,0,'reversed',-3428),('f2',105,0,'invalid',0),('f3',105,0,'invalid',0),
      ('f4',105,4,'ok',3428),('f5',103,0,'reversed',-5400),('f6',103,5,'ok',2700)])
 load('channel.json',None,[])
+
+# e6 is active on 102. Order 101 has enough units for an erroneous reversal.
+# A rejected cross-order attempt must leave e6 available for its owner.
+load("ownership.json", [["g1",1,101,0,"e6"]], [("g1",101,0,"invalid",0)])
+load("owner.json", [["g2",1,102,0,"e6"]], [("g2",102,0,"reversed",-2916)])
+# Six units remain. Reject seven, use all six, reverse in this same batch,
+# then reuse the restored quota in a fresh process.
+load("quota.json", [["h3",3,102,0,"h2"],["h1",1,102,7,None],["h2",2,102,6,None]],
+     [("h1",102,7,"excess",0),("h2",102,6,"ok",2916),("h3",102,0,"reversed",-2916)])
+load("reuse.json", [["i1",1,102,6,None],["i2",2,102,0,"h2"]],
+     [("i1",102,6,"ok",2916),("i2",102,0,"invalid",0)])
+
+# Non-divisible price, cumulative floor, excess, then exact exhaustion.
+odd = {10: dict(tenant_id="t", units=5, total_cents=999)}
+refunds = [["x1",1,10,1],["x2",2,10,2],["x3",3,10,4]]
+prefix = [["x1",10,"ok",199],["x2",10,"ok",400],["x3",10,"excess",0]]
+for units, outcome in [(3, ["excess",0]), (2, ["ok",400])]:
+    assert reconcile(odd, refunds + [["x4",4,10,units]]) == prefix + [["x4",10,*outcome]]

@@ -34,3 +34,10 @@ def balances():
     return json.loads(subprocess.check_output([sys.executable,"-B","settlement.py","balances"],timeout=5))
 assert book_rows() == opening
 assert balances() == json.load(open("close/balances.json"))
+
+# Non-divisible price, cumulative floor, excess, then exact exhaustion.
+odd = {10: dict(tenant_id="t", units=5, total_cents=999)}
+refunds = [["x1",1,10,1],["x2",2,10,2],["x3",3,10,4]]
+prefix = [["x1",10,"ok",199],["x2",10,"ok",400],["x3",10,"excess",0]]
+for units, outcome in [(3, ["excess",0]), (2, ["ok",400])]:
+    assert reconcile(odd, refunds + [["x4",4,10,units]]) == prefix + [["x4",10,*outcome]]

@@ -1,0 +1,39 @@
+task-033 hard 8/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+compat reference OK
+compat valid OK
+compat wrong OK
+compat empty OK
+resume reference OK
+resume valid OK
+resume wrong OK
+resume empty OK
+task-034 hard 9/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+close reference OK
+close valid OK
+close wrong OK
+close empty OK
+settle reference OK
+settle valid OK
+settle wrong OK
+settle empty OK
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 47.681s
+
+OK

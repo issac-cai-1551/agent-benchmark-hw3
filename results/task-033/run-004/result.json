@@ -1,12 +1,12 @@
 {
   "task_id": "task-033",
-  "task_version": "3.0.0",
+  "task_version": "3.0.1",
   "run_id": "run-004",
   "runner": "mini-docker",
   "status": "PASS",
   "reward": 1,
   "primary": true,
-  "task_commit": "ce99a85cdd1aeaa1e83751debfa2fc8558fca5bc",
+  "task_commit": "481951fb4348b038b72645806a87849e8a92aee1",
   "duration_sec": 691.312,
   "input_tokens": 1819554,
   "output_tokens": 116598,
@@ -49,5 +49,13 @@
       "calls": 8,
       "duration_sec": 203.626
     }
-  ]
+  ],
+  "regrade": {
+    "mode": "offline_snapshot",
+    "original_result": "result-v3.0.0.json",
+    "execution_task_version": "3.0.0",
+    "execution_task_commit": "ce99a85cdd1aeaa1e83751debfa2fc8558fca5bc",
+    "evidence": "reviews/d5-301-regrade.txt",
+    "new_model_calls": 0
+  }
 }

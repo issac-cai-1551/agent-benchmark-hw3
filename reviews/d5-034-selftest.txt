@@ -1,0 +1,10 @@
+L57 change b5 False [('b1', 'ok', 8568), ('b2', 'excess', 0), ('b3', 'reversed', -3428), ('b4', 'invalid', 0), ('b5', 'invalid', 0), ('b6', 'invalid', 0), ('b7', 'invalid', 0), ('b8', 'invalid', 0), ('b9', 'reversed', -2570), ('b10', 'ok', 2570)]
+L57 assertion 1
+L57 change b5 True [('b1', 'ok', 8568), ('b2', 'excess', 0), ('b3', 'reversed', -3428), ('b4', 'invalid', 0), ('b5', 'reversed', -8568), ('b6', 'invalid', 0), ('b7', 'invalid', 0), ('b8', 'invalid', 0), ('b9', 'reversed', -2570), ('b10', 'ok', 2570)]
+L57 assertion 0
+selftest 23 1 Traceback (most recent call last):
+selftest 27 0
+selftest 39 1 Traceback (most recent call last):
+[['x1', 10, 'ok', 199], ['x2', 10, 'ok', 400], ['x3', 10, 'excess', 0], ['x4', 10, 'excess', 0]]
+[['x1', 10, 'ok', 199], ['x2', 10, 'ok', 400], ['x3', 10, 'excess', 0], ['x4', 10, 'ok', 400]]
+selftest 43 0

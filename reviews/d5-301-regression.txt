@@ -1,0 +1,10 @@
+033 compat replay x2: checkpoint 5 -> 8, new notifications [7, 8]
+task-033 original PASS
+task-033 ignore-ack REJECT transition
+task-033 ignore-priority-only REJECT transition
+task-033 skip-all REJECT transition
+task-034 original PASS
+task-034 prior-only REJECT transition
+task-034 cross-order REJECT transition
+task-034 wrong-rejection REJECT transition
+task-034 unsorted REJECT transition

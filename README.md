@@ -20,6 +20,7 @@ python3 bench.py summary
 | 工作 | 入口 |
 |---|---|
 | 编写任务和测试 | [出题指南](docs/task-guide.md) |
+| 交叉审核与返修 | [审核流程](docs/peer-review.md) · [逐题审核表](templates/peer-review.md) |
 | 使用自己的方式运行并记录 | [运行与提交指南](docs/results.md) |
 | 可选的容器复测 | [Harbor 指南](docs/harbor.md) |
 | D5 题目与正式实验 | [冻结清单及复现步骤](reviews/D5-freeze.md) |

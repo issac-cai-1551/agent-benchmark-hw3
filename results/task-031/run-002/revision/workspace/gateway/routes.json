@@ -1,0 +1,22 @@
+{
+  "routes": [
+    {
+      "service": "auth",
+      "prefix": "/auth",
+      "upstream": "http://10.0.1.11:8081",
+      "timeout_sec": 7
+    },
+    {
+      "service": "catalog",
+      "prefix": "/catalog",
+      "upstream": "http://10.0.1.12:8082",
+      "timeout_sec": 12
+    },
+    {
+      "service": "order",
+      "prefix": "/orders",
+      "upstream": "http://10.0.1.13:8083",
+      "timeout_sec": 28
+    }
+  ]
+}

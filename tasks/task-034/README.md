@@ -1,6 +1,6 @@
 # D5 · 多租户账单 SQLite 增量迁移与数据链路穿透
 
-出题人 lcdmiku。待组员复核与正式模型测试。本页及 validation/ 仅供出题与审核使用。
+出题人 lcdmiku。已完成基线测试，待组员交叉复核。本页及 validation/ 仅供出题与审核使用。
 
 [第一阶段](steps/initial/instruction.md) → [阶梯折扣与辖区税改通知](steps/revision/instruction.md)
 

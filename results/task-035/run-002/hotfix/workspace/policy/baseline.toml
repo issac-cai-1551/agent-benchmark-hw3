@@ -1,0 +1,32 @@
+# Multi-environment feature & RBAC baseline policy (read-only reference)
+
+environments = ["dev", "staging", "prod"]
+roles = ["viewer", "analyst", "auditor", "admin"]
+
+[features.core_dashboard]
+requires = []
+smoke_suite = "suite_dashboard"
+enabled_envs = ["dev", "staging", "prod"]
+action = "view_dashboard"
+grant_roles = { dev = ["viewer", "analyst", "auditor", "admin"], staging = ["viewer", "analyst", "auditor", "admin"], prod = ["viewer", "analyst", "auditor", "admin"] }
+
+[features.sync_export]
+requires = ["core_dashboard"]
+smoke_suite = "suite_sync_export"
+enabled_envs = ["dev", "staging", "prod"]
+action = "export_report"
+grant_roles = { dev = ["analyst", "admin"], staging = ["analyst", "admin"], prod = ["analyst", "admin"] }
+
+[features.query_sandbox]
+requires = ["core_dashboard"]
+smoke_suite = "suite_sandbox"
+enabled_envs = ["dev", "staging"]
+action = "run_adhoc_query"
+grant_roles = { dev = ["analyst", "admin"], staging = ["analyst", "admin"], prod = ["analyst", "admin"] }
+
+[features.user_admin]
+requires = ["core_dashboard"]
+smoke_suite = "suite_user_admin"
+enabled_envs = ["dev", "staging", "prod"]
+action = "manage_users"
+grant_roles = { dev = ["admin"], staging = ["admin"], prod = ["admin"] }

@@ -1,0 +1,51 @@
+# Shop platform baseline service topology (read-only baseline reference)
+
+[gateway]
+public_base_url = "https://api.shop.example"
+host = "10.0.0.10"
+overhead_sec = 3
+
+[services.auth]
+host = "10.0.1.11"
+port = 8081
+kind = "http"
+visibility = "public"
+route_prefix = "/auth"
+local_timeout_sec = 4
+calls = []
+
+[services.catalog]
+host = "10.0.1.12"
+port = 8082
+kind = "http"
+visibility = "public"
+route_prefix = "/catalog"
+local_timeout_sec = 5
+calls = ["auth"]
+
+[services.order]
+host = "10.0.1.13"
+port = 8083
+kind = "http"
+visibility = "public"
+route_prefix = "/orders"
+local_timeout_sec = 6
+calls = ["auth", "catalog"]
+
+[services.payment]
+host = "10.0.1.14"
+port = 8084
+kind = "http"
+visibility = "public"
+route_prefix = "/payments"
+local_timeout_sec = 8
+calls = ["auth"]
+
+[services.worker]
+host = "10.0.2.20"
+port = 0
+kind = "worker"
+visibility = "none"
+route_prefix = ""
+local_timeout_sec = 30
+calls = ["catalog", "order"]

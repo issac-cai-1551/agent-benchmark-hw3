@@ -1,6 +1,6 @@
 # D5 · 工单微服务全栈 API 契约多向同步
 
-出题人 lcdmiku。待组员复核与正式模型测试。本页及 validation/ 仅供出题与审核使用。
+出题人 lcdmiku。已完成基线测试，待组员交叉复核。本页及 validation/ 仅供出题与审核使用。
 
 [第一阶段](steps/initial/instruction.md) → [1.1.0 契约演进通知](steps/revision/instruction.md)
 

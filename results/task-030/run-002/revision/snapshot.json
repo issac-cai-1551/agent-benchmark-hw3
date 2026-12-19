@@ -1,0 +1,7 @@
+{
+  "app/server.py": "882a755f511de5d3e078e47bd5f287bb1a32bc63ac1d8aa07430e216eebadf50",
+  "app/settings.py": "9c8d3d2a14b505e648a59c0f2199bc05abfc6a6bbd5e3fd1e7efce5a65c650f1",
+  "deploy/Dockerfile": "7133992f76a5c5a9407ff12f8620d6226b48a2e1c381788e902a171d6db13ab0",
+  "deploy/app.env": "b271cbb8d148c0d27a63bf8fb8fb557ee7a3d5084dc38293550ec6933ec1dc49",
+  "deploy/container.json": "fbcc7ecd29888eddeacb93266b10b73a77e79d364f71b893e3f892f54ee93597"
+}

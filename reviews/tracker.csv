@@ -27,13 +27,13 @@ task-025,,,D4,,open,,,,
 task-026,,,D4,,open,,,,
 task-027,,,D4,,open,,,,
 task-028,,,D4,,open,,,,
-task-029,lcdmiku,,D5,1.0.0,draft,,,,
-task-030,,,D5,,open,,,,
-task-031,,,D5,,open,,,,
-task-032,,,D5,,open,,,,
-task-033,,,D5,,open,,,,
-task-034,,,D5,,open,,,,
-task-035,,,D5,,open,,,,
+task-029,lcdmiku,,D5,1.0.0,tested,,,,
+task-030,lcdmiku,,D5,1.1.0,tested,,健康检查误判,v1.1.0，见 reviews/D5.md,run-002
+task-031,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
+task-032,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
+task-033,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
+task-034,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
+task-035,lcdmiku,,D5,1.1.0,tested,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002
 task-036,,,D6,,open,,,,
 task-037,,,D6,,open,,,,
 task-038,,,D6,,open,,,,

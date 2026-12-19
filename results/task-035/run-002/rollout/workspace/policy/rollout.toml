@@ -1,0 +1,24 @@
+# Stage 2 (rollout) policy overlay. The baseline file remains read-only.
+
+[features.async_worker]
+requires = ["core_dashboard"]
+smoke_suite = "suite_async_worker"
+enabled_envs = ["dev", "staging", "prod"]
+
+[features.batch_export_v2]
+requires = ["async_worker"]
+smoke_suite = "suite_batch_export_v2"
+enabled_envs = ["dev", "staging", "prod"]
+action = "batch_export_v2"
+grant_roles = { dev = ["analyst", "admin"], staging = ["analyst", "admin"], prod = ["admin"] }
+
+[features.audit_log_export]
+requires = ["core_dashboard"]
+smoke_suite = "suite_audit_export"
+enabled_envs = ["dev", "staging", "prod"]
+action = "export_audit_log"
+grant_roles = { dev = ["auditor", "admin"], staging = ["auditor", "admin"], prod = ["auditor", "admin"] }
+
+[[supersession_rules]]
+when_feature = "batch_export_v2"
+suspend_feature = "sync_export"

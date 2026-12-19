@@ -1,0 +1,5 @@
+service,mode,target_url,expected_status
+auth,gateway,https://api.shop.example/auth/health,200
+catalog,gateway,https://api.shop.example/catalog/health,200
+order,gateway,https://api.shop.example/orders/health,200
+payment,gateway,https://api.shop.example/payments/health,200

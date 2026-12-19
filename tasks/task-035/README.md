@@ -1,6 +1,6 @@
 # D5 · 多环境特性开关与 RBAC 权限编译中心（三阶段压轴）
 
-出题人 lcdmiku。待组员复核与正式模型测试。本页及 validation/ 仅供出题与审核使用。
+出题人 lcdmiku。已完成基线测试，待组员交叉复核。本页及 validation/ 仅供出题与审核使用。
 
 [第一阶段 `initial`](steps/initial/instruction.md) → [第二阶段 `rollout`](steps/rollout/instruction.md) → [第三阶段 `hotfix`](steps/hotfix/instruction.md)
 

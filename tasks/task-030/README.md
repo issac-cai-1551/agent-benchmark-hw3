@@ -1,6 +1,6 @@
 # D5 · 微服务容器化部署三件套同步
 
-出题人 lcdmiku。待组员复核与正式模型测试。本页及 validation/ 仅供出题与审核使用。
+出题人 lcdmiku。已完成基线测试，待组员交叉复核。本页及 validation/ 仅供出题与审核使用。
 
 [第一阶段](steps/initial/instruction.md) → [上线变更通知](steps/revision/instruction.md)
 

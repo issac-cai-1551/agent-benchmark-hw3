@@ -1,0 +1,7 @@
+{
+  "arch/topology.toml": "0652d2f083cfd9723543f2b373c80b6237fc280dbdb9b1390ed8608b84b52baf",
+  "firewall/rules.csv": "a2828ec25b15da1e64b7061777bc8008c57286c87e1b592659b55d15fbbca83b",
+  "gateway/routes.json": "cbc9fd9254588c680affc59bfd0c5a998a45c2c5d4d991ab6fb32d7034497583",
+  "monitoring/probes.csv": "a0ea77155c52e34ad17c146715736ad25147277f2cd01358bc7952aa6141306c",
+  "systemd/services.ini": "42cf4a38c9f3effd77644a792dd3868a88eaa65e649ec77847ddeb72b2a2ce0e"
+}

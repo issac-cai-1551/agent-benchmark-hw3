@@ -92,3 +92,27 @@ class HardTransitions(unittest.TestCase):
     def test_historical_log_reformatted(self):
         self.probe(35, "recover", "reconcile", "audit/incident.jsonl",
                    '"batch":', '"batch" :', "history/audit/incident.jsonl")
+
+    def test_replayed_notification(self):
+        self.probe(33, "resume", "compat", "sync.py",
+                   "if seq>pos:", "if seq<=pos: db.execute('insert or replace into notifications values(?,?)',(seq,row[\"id\"]))\n            if seq>pos:",
+                   "transition")
+
+    def test_lost_pending_events(self):
+        self.probe(33, "resume", "compat", "sync.py",
+                   "while True:", "db.execute('delete from pending where seq > ?', (pos+1,))\n        while True:",
+                   "transition")
+
+    def test_repeated_reversal(self):
+        self.probe(34, "settle", "close", "settlement.py",
+                   "and e not in void", "and True", "transition")
+
+    def test_refund_delta_rounding(self):
+        self.probe(34, "settle", "close", "settlement.py",
+                   "(n+delta)*total//units-n*total//units", "delta*total//units", "transition")
+
+    def test_channel_rewrites_archive(self):
+        self.probe(34, "settle", "close", "settlement.py",
+                   "if sys.argv[1]=='apply':",
+                   "if sys.argv[1]=='apply':\n        with open('close/ledger.csv','a') as f: f.write(chr(10))",
+                   "transition")

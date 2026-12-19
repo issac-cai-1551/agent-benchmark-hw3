@@ -1,0 +1,5 @@
+[
+  {"tenant_id": "acme", "name": "Acme Cloud", "region": "US-CA", "unit_price_cents": 500},
+  {"tenant_id": "globex", "name": "Globex Systems", "region": "EU-DE", "unit_price_cents": 800},
+  {"tenant_id": "initech", "name": "Initech Labs", "region": "AP-SG", "unit_price_cents": 1000}
+]

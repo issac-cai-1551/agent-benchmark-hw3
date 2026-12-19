@@ -1,0 +1,310 @@
+[
+  {
+    "task": "hw3/task-029",
+    "agent": "nop",
+    "trial_id": "f32ae737-2561-4fb1-9478-7fee66c1d77e",
+    "started_at": "2026-12-19T09:36:03.126310Z",
+    "task_checksum": "8efc149b07a18bcc4018a52dbe750da338eeb68dd3f8fbd24375c229a63d3b96",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "revision",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "2c470d157e024a7047a1b7a60fde52c215974ed92a1d8a122a6acbe36c43a76b"
+  },
+  {
+    "task": "hw3/task-030",
+    "agent": "nop",
+    "trial_id": "e0d4533a-1a9c-4645-ae8f-364edb947505",
+    "started_at": "2026-12-19T09:36:03.188895Z",
+    "task_checksum": "e7a7eb1c0f98ae009ec687ca7bba991cb95ee80bf9eba559fd108ad8a6f41196",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "revision",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "741db1f0434edd6055ce08fa2ee4813256d55e63e83565f8b2201db18fc0be01"
+  },
+  {
+    "task": "hw3/task-031",
+    "agent": "nop",
+    "trial_id": "96ff1894-99bf-4f1c-b92e-c84c2e67f297",
+    "started_at": "2026-12-19T09:36:03.210157Z",
+    "task_checksum": "866adee730a50956096e50ec163d9e139c8c184c57812814d07bd7f594701b19",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "revision",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "ec0290f68477a88dc5b64d469612aabad70b3de0d26987e75342184b09ed418c"
+  },
+  {
+    "task": "hw3/task-032",
+    "agent": "nop",
+    "trial_id": "b820263c-789f-4994-9694-9da5081b2757",
+    "started_at": "2026-12-19T09:36:14.998539Z",
+    "task_checksum": "1df3d95131a02926ba83669ad8cc351910c7b16d8267aa24866fc287b8ba2317",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "revision",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "3e8d7358a1216e551f1d3ab025603e7a2a2cf673b343aaee0f300b9e3c8838a3"
+  },
+  {
+    "task": "hw3/task-033",
+    "agent": "nop",
+    "trial_id": "91aa8bca-07f6-4360-9a9d-7990cccdc956",
+    "started_at": "2026-12-19T09:36:15.676674Z",
+    "task_checksum": "9805f749979521bd4f580fe5b6ab78dab05041fb3f1e2d918e9abc5188530d26",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "revision",
+        "reward": 0.0
+      },
+      {
+        "name": "compat",
+        "reward": 0.0
+      },
+      {
+        "name": "resume",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "0e8e7d8cd2156cab74c2afcdbc632c31c179ff48578ea5d4932b998413eeba58"
+  },
+  {
+    "task": "hw3/task-034",
+    "agent": "nop",
+    "trial_id": "7bc5e8c3-a51f-4d81-9267-20c185a90e50",
+    "started_at": "2026-12-19T09:36:16.266042Z",
+    "task_checksum": "37b4b66a759ed7055af99d57e2ab59dddb1570613f6e5e8221491a3e20243be1",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "revision",
+        "reward": 0.0
+      },
+      {
+        "name": "close",
+        "reward": 0.0
+      },
+      {
+        "name": "settle",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "a27c18dc27d8cc31f26e01770349910b69935760b9c29d615f7e7170e1b589d5"
+  },
+  {
+    "task": "hw3/task-035",
+    "agent": "nop",
+    "trial_id": "f5ae489a-63aa-400f-bf38-9077e22bd385",
+    "started_at": "2026-12-19T09:36:27.695613Z",
+    "task_checksum": "00eda2ea49bb94930b8fec88875ead1015083e7d26d8310c851fb8210a9ce062",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 0.0
+      },
+      {
+        "name": "rollout",
+        "reward": 0.0
+      },
+      {
+        "name": "hotfix",
+        "reward": 0.0
+      },
+      {
+        "name": "reconcile",
+        "reward": 0.0
+      },
+      {
+        "name": "recover",
+        "reward": 0.0
+      }
+    ],
+    "raw_sha256": "560cefc36a2d37b3dbe4dbf627006835fb0b80753b266926e160931ca8017521"
+  },
+  {
+    "task": "hw3/task-029",
+    "agent": "oracle",
+    "trial_id": "101db80f-7441-4d03-93bb-a23739feafdc",
+    "started_at": "2026-12-19T09:35:10.104690Z",
+    "task_checksum": "8efc149b07a18bcc4018a52dbe750da338eeb68dd3f8fbd24375c229a63d3b96",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "revision",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "76f8c402eb4130e473758d9c20864242b7c46f8ddaacc146e99e3cd34bdb6869"
+  },
+  {
+    "task": "hw3/task-030",
+    "agent": "oracle",
+    "trial_id": "3afa2429-1b1e-449b-a9b9-7e5e3f98167d",
+    "started_at": "2026-12-19T09:35:10.213942Z",
+    "task_checksum": "e7a7eb1c0f98ae009ec687ca7bba991cb95ee80bf9eba559fd108ad8a6f41196",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "revision",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "b091b22f5771d9be7c691f1985d5bf1f459d1aa60c2cf82677646363a63f5d34"
+  },
+  {
+    "task": "hw3/task-031",
+    "agent": "oracle",
+    "trial_id": "bc628639-a305-4301-b712-e87e5d45675f",
+    "started_at": "2026-12-19T09:35:10.242493Z",
+    "task_checksum": "866adee730a50956096e50ec163d9e139c8c184c57812814d07bd7f594701b19",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "revision",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "70ca8c477ce6aa01e19687dae862db0757d540faa91d7fd17edfc29f19a04c53"
+  },
+  {
+    "task": "hw3/task-032",
+    "agent": "oracle",
+    "trial_id": "5c58eb3b-28dc-4918-bcd4-0093a7c1e3f3",
+    "started_at": "2026-12-19T09:35:22.637982Z",
+    "task_checksum": "1df3d95131a02926ba83669ad8cc351910c7b16d8267aa24866fc287b8ba2317",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "revision",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "87f6baf13ca251f62ee4e9ebfbcb3c32a839d445be103ed27dbf80cd98e3b84b"
+  },
+  {
+    "task": "hw3/task-033",
+    "agent": "oracle",
+    "trial_id": "e640b4f5-ac42-4ad9-bf0b-d761d645368b",
+    "started_at": "2026-12-19T09:35:24.815065Z",
+    "task_checksum": "9805f749979521bd4f580fe5b6ab78dab05041fb3f1e2d918e9abc5188530d26",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "revision",
+        "reward": 1.0
+      },
+      {
+        "name": "compat",
+        "reward": 1.0
+      },
+      {
+        "name": "resume",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "3c7c35f8bef95af1a5f38b476a4c728b07e078b3864333abd0d73a0037be6ee5"
+  },
+  {
+    "task": "hw3/task-034",
+    "agent": "oracle",
+    "trial_id": "2b010ebf-5bed-46e8-839e-66917cd0c338",
+    "started_at": "2026-12-19T09:35:25.390084Z",
+    "task_checksum": "37b4b66a759ed7055af99d57e2ab59dddb1570613f6e5e8221491a3e20243be1",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "revision",
+        "reward": 1.0
+      },
+      {
+        "name": "close",
+        "reward": 1.0
+      },
+      {
+        "name": "settle",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "860a0eef9ae8a16f5253c27aa7f5b93a4a33f0774107080eea8146255ec7d959"
+  },
+  {
+    "task": "hw3/task-035",
+    "agent": "oracle",
+    "trial_id": "17c776ab-ffd0-4e7e-bd14-fe06a47d57a4",
+    "started_at": "2026-12-19T09:35:37.204328Z",
+    "task_checksum": "00eda2ea49bb94930b8fec88875ead1015083e7d26d8310c851fb8210a9ce062",
+    "steps": [
+      {
+        "name": "initial",
+        "reward": 1.0
+      },
+      {
+        "name": "rollout",
+        "reward": 1.0
+      },
+      {
+        "name": "hotfix",
+        "reward": 1.0
+      },
+      {
+        "name": "reconcile",
+        "reward": 1.0
+      },
+      {
+        "name": "recover",
+        "reward": 1.0
+      }
+    ],
+    "raw_sha256": "124bb9f81ef8f82a5e43e4b80c65bc5f184168a34301ecb0b8ce6e7bd4fcc4c8"
+  }
+]

@@ -161,6 +161,22 @@ ok = False
 def run_test():
     from engine.evaluator import PolicyEvaluator
     ev = PolicyEvaluator()
+    from itertools import combinations
+    for env, doc in expected_docs.items():
+        base = doc["features"]
+        for size in range(len(base)+1):
+            for subset in combinations(base, size):
+                disabled = set(subset) | {"unknown"}
+                core = "core_dashboard" not in disabled
+                wanted = {k: core and v and k not in disabled for k, v in base.items()}
+                if "async_worker" in base:
+                    wanted["batch_export_v2"] &= wanted["async_worker"]
+                    wanted["sync_export"] = core and "sync_export" not in disabled and not wanted["batch_export_v2"]
+                if ev.effective_features(env, force_disable=disabled) != wanted:
+                    return False
+                for role in ("admin", "viewer"):
+                    if ev.can_access(env, role, "export_report", force_disable=list(disabled)) is not (role == "admin" and wanted["sync_export"]):
+                        return False
     for env, doc in expected_docs.items():
         feats = ev.effective_features(env)
         if not isinstance(feats, dict) or feats != doc["features"]:
@@ -369,5 +385,16 @@ checks = {
     "ci/smoke_plan.toml": check_smoke_toml(),
     "audit/release_log.jsonl": check_release_log(),
 }
+# Formal runner mounts the actual previous workspace read-only.
+import os
+prior = os.environ.get("D5_PREVIOUS") or "/tmp/d5-history-hotfix"
+if Path(prior).is_dir():
+    for rel in ['audit/release_log.jsonl']:
+        old, new = Path(prior) / rel, Path(rel)
+        try:
+            before, after = old.read_bytes(), new.read_bytes()
+            checks["history/" + rel] = after.splitlines()[:-1] == before.splitlines()
+        except OSError:
+            checks["history/" + rel] = False
 print(json.dumps(checks))
 raise SystemExit(0 if all(checks.values()) else 1)

@@ -469,7 +469,7 @@ def check_openapi() -> bool:
         q_params = {x["name"]: x for x in q_list}
         lim_schema = resolve_ref(doc, q_params["limit"].get("schema"))
         if (
-            not isinstance(lim_schema, dict)
+            not isinstance(lim_schema, dict) or lim_schema.get("type") != "integer"
             or type(lim_schema.get("minimum")) is not int
             or lim_schema["minimum"] != 1
             or type(lim_schema.get("maximum")) is not int

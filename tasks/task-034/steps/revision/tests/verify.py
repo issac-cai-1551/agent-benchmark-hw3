@@ -555,5 +555,16 @@ checks = {
     "reports/tenant_summary.csv": check_summary_csv(),
     "docs/schema_catalog.json": check_schema_catalog(live_col_meta),
 }
+# Formal runner mounts the actual previous workspace read-only.
+import os
+prior = os.environ.get("D5_PREVIOUS") or "/tmp/d5-history-revision"
+if Path(prior).is_dir():
+    for rel in ['db/migrations/001_init.sql']:
+        old, new = Path(prior) / rel, Path(rel)
+        try:
+            before, after = old.read_bytes(), new.read_bytes()
+            checks["history/" + rel] = before == after
+        except OSError:
+            checks["history/" + rel] = False
 print(json.dumps(checks))
 raise SystemExit(0 if all(checks.values()) else 1)

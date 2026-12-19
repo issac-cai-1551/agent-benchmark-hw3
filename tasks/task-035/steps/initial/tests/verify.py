@@ -99,6 +99,22 @@ ok = False
 def run_test():
     from engine.evaluator import PolicyEvaluator
     ev = PolicyEvaluator()
+    from itertools import combinations
+    for env, doc in expected_docs.items():
+        base = doc["features"]
+        for size in range(len(base)+1):
+            for subset in combinations(base, size):
+                disabled = set(subset) | {"unknown"}
+                core = "core_dashboard" not in disabled
+                wanted = {k: core and v and k not in disabled for k, v in base.items()}
+                if "async_worker" in base:
+                    wanted["batch_export_v2"] &= wanted["async_worker"]
+                    wanted["sync_export"] = core and "sync_export" not in disabled and not wanted["batch_export_v2"]
+                if ev.effective_features(env, force_disable=disabled) != wanted:
+                    return False
+                for role in ("admin", "viewer"):
+                    if ev.can_access(env, role, "export_report", force_disable=list(disabled)) is not (role == "admin" and wanted["sync_export"]):
+                        return False
     for env, doc in expected_docs.items():
         feats = ev.effective_features(env)
         if not isinstance(feats, dict) or feats != doc["features"]:

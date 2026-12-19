@@ -1,5 +1,6 @@
 """Recheck D5 evidence from the repository root. Use an offline disposable container."""
 import hashlib
+import os
 import json
 import shutil
 import subprocess
@@ -13,9 +14,9 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def grade(step, workspace):
+def grade(step, workspace, previous):
     return subprocess.run([sys.executable, "-I", (step / "tests/verify.py").resolve()],
-                          cwd=workspace, capture_output=True, text=True, timeout=75)
+                          cwd=workspace, env=dict(os.environ, D5_PREVIOUS=previous), capture_output=True, text=True, timeout=75)
 
 
 def files(root):
@@ -30,6 +31,7 @@ def audit(folder):
     trace = [json.loads(line) for line in (folder / result["trace_path"]).read_text().splitlines()]
     for key, total in [("prompt_tokens", "input_tokens"), ("completion_tokens", "output_tokens")]:
         require(sum((x.get("usage") or {}).get(key, 0) for x in trace) == result[total], key)
+    previous = ""
     for stage in result["stages"]:
         name = stage["name"]
         step = task / "steps" / name
@@ -43,7 +45,8 @@ def audit(folder):
         require(files(work) == json.loads((folder / stage["snapshot_path"]).read_text()), "snapshot")
         with tempfile.TemporaryDirectory() as tmp:
             shutil.copytree(work, tmp, dirs_exist_ok=True)
-            proc = grade(step, tmp)
+            proc = grade(step, tmp, previous)
+            previous = str(work.resolve())
             require(proc.returncode in (0, 1) and not proc.stderr, proc.stderr)
             if stage["status"] != "TIMEOUT":
                 require(1 - proc.returncode == stage["reward"], "grade mismatch")
@@ -51,5 +54,6 @@ def audit(folder):
 
 
 if __name__ == "__main__":
-    for path in sorted(Path("results").glob("task-03[0-5]/run-002")):
-        audit(path)
+    for path in sorted(Path("results").glob("task-03[0-5]/run-*")):
+        if json.loads((path / "result.json").read_text())["primary"]:
+            audit(path)

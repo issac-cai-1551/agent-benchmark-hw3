@@ -3,7 +3,7 @@
   "author": "lcdmiku",
   "reviewer": "",
   "category": "D5",
-  "capability": "订单折扣与税率模型升级在 SQL 增量迁移、SQLite 状态库、查询层代码、历史锁定对账报表及数据字典间的全链路传播",
+  "capability": "订单折扣与税率模型升级在 SQL 增量迁移、SQLite 状态库、查询层代码、历史锁定对账报表及数据字典间的全链路传播，跨期封账与乱序退款对账",
   "source": "原创多租户账单数据工程仓库",
   "budgets": {
     "initial": {
@@ -11,6 +11,9 @@
     },
     "revision": {
       "max_steps": 50
+    },
+    "close": {
+      "max_steps": 55
     }
   },
   "secondary_categories": [
@@ -27,5 +30,5 @@
     "state_management": 1,
     "artifact_consistency": 2
   },
-  "difficulty_note": "在不篡改 001 初始迁移脚本并冻结已结清订单金额的前提下，通过 002 增量迁移为现有 SQLite 库增加折扣与税额字段、重算未结清订单，并穿透更新查询层代码、汇总报表与 PRAGMA 数据字典。"
+  "difficulty_note": "在不篡改 001 初始迁移脚本并冻结已结清订单金额的前提下，通过 002 增量迁移为现有 SQLite 库增加折扣与税额字段、重算未结清订单，并穿透更新查询层代码、汇总报表与 PRAGMA 数据字典。新增跨期封账与乱序退款对账。"
 }

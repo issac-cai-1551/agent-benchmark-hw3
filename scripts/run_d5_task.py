@@ -150,11 +150,16 @@ def main() -> None:
             return super().add_messages(*msgs)
 
     try:
+        previous = None
         for part in result["stages"]:
             key = part["name"]
             dst = dest / key
             step = task_dir / "steps" / key
             budget = cfg["budgets"][key]
+            setup = step / "workdir/setup.sh"
+            if setup.is_file():
+                subprocess.run(["docker", "exec", "-i", "-w", "/work", env.container_id,
+                                "sh", "-s"], input=setup.read_bytes(), check=True)
             agent = Replay(
                 model,
                 env,
@@ -213,10 +218,12 @@ def main() -> None:
                 "docker", "run", "--rm", "--network=none", "--cap-drop=ALL",
                 "--security-opt=no-new-privileges", "--memory=1g", "--cpus=2",
                 "--pids-limit=128", "--read-only", "--tmpfs", "/tmp:size=256m",
+                *(["-v", f"{previous}:/previous:ro", "-e", "D5_PREVIOUS=/previous"] if previous else []),
                 "-v", f"{work}:/snapshot:ro", "-v", f"{step / 'tests'}:/grader:ro",
                 "-w", "/tmp", "python:3.12-slim-bookworm", "sh", "-ec",
                 "cp -R /snapshot /tmp/work && cd /tmp/work && exec python -I /grader/verify.py"
             ], capture_output=True, text=True, timeout=100)
+            previous = work
             if grade.returncode not in (0, 1) or grade.stderr:
                 raise RuntimeError(f"Grader failure {key}: {grade.returncode} {grade.stderr}")
             with (dest / "verifier.txt").open("a", encoding="utf-8", newline="\n") as f:

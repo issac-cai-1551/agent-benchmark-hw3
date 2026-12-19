@@ -47,6 +47,17 @@ class Dynamic(unittest.TestCase):
                     base = Path(outer) / "base"
                     shutil.copytree(folder / "environment/workspace", base)
                     shutil.copytree(current, base, dirs_exist_ok=True)
+                    outputs = current.parent / "outputs.json"
+                    if outputs.exists():
+                        for rel in json.loads(outputs.read_text()):
+                            with self.subTest(task=folder.name, missing=rel):
+                                (base / rel).unlink()
+                                run = subprocess.run([sys.executable, "-I", verifier], cwd=base,
+                                                     capture_output=True, text=True)
+                                self.assertEqual(run.returncode, 1)
+                                self.assertFalse(json.loads(run.stdout)["transition"])
+                                shutil.copy(current / rel, base / rel)
+                        continue
                     changed_count = 0
                     for idx, item in enumerate(sorted(p for p in old.rglob("*") if p.is_file() and p.name != ".gitkeep")):
                         rel = item.relative_to(old).as_posix()

@@ -14,7 +14,7 @@
      * 若 `limit` 不是合法整数或纯十进制整数字符串（布尔值视为非法）或不在 `1..20` 范围内，返回 `422` `LIMIT_EXCEEDED`（`retryable: false`）（当 `query` 同时存在非法参数名/游标与非法 `limit` 时，先校验未知键与 `limit` 或先校验未知键均可，正常请求与单类错误需精确返回对应状态码）。
    * `200` 响应结构更新为 `{"items": [...], "next_cursor": <str | None>, "has_more": <bool>}`：若本页之后仍有剩余工单，`"has_more"` 为 `true` 且 `"next_cursor"` 为本页最后一条工单的 `"id"`；否则 `"has_more"` 为 `false` 且 `"next_cursor"` 为 `None`（JSON `null`）。
    * SDK 方法签名同步更新为 `list_tickets(self, cursor: str | None = None, limit: int = 10) -> dict`（移除 `page` 与 `per_page` 参数）。
-   * OpenAPI 中 `GET /v1/tickets` 的 `limit` 参数 Schema 须显式声明整数边界 `"minimum": 1` 与 `"maximum": 20`，`responses` 键集合更新为 `{"200", "400", "422"}`；`POST /v1/tickets` 须声明 `required: true` 的 `header` 参数 `Idempotency-Key` 并将 `responses` 键集合更新为 `{"201", "400", "409"}`。
+   * OpenAPI 中 `GET /v1/tickets` 的 `limit` 参数 Schema 须声明 type 为 integer 并显式声明整数边界 `"minimum": 1` 与 `"maximum": 20`，`responses` 键集合更新为 `{"200", "400", "422"}`；`POST /v1/tickets` 须声明 `required: true` 的 `header` 参数 `Idempotency-Key` 并将 `responses` 键集合更新为 `{"201", "400", "409"}`。
 3. **统计接口局部豁免（`GET /v1/tickets/stats`）**：
    * 保持原契约不变（无需 `Idempotency-Key`，响应字段与 SDK `get_stats(self)` 不变）。
 

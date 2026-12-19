@@ -150,6 +150,11 @@ def check_step(folder, stage, fixtures, shared=None):
                                       cwd=work, timeout=60, capture_output=True)
 
             if case == "reference":
+                setup = stage / "workdir/setup.sh"
+                if setup.is_file():
+                    import os
+                    subprocess.run(["sh", setup.resolve()], cwd=work, check=True,
+                                   env=dict(os.environ, D5_WORK=str(work)))
                 solve = run("solution/solve.py")
                 require(solve.returncode == 0, repr(solve.stderr))
             elif case != "empty":
@@ -245,6 +250,8 @@ def validate(folder):
         require(p.is_relative_to(folder.resolve()) and p.is_file() and p.stat().st_size,
                 "Missing or external evidence: " + k)
     names = stages(task(name))
+    if names and status in VALID and r["task_version"] != config(task(name))["version"]:
+        names = list(cfg["budgets"])
     if names and status in VALID:
         parts = r["stages"]
         require([x["name"] for x in parts] == names, "Missing or unordered stages")

@@ -2,7 +2,7 @@ schema_version = "1.4"
 multi_step_reward_strategy = "final"
 [task]
 name = "hw3/task-035"
-version = "1.1.0"
+version = "2.0.0"
 [environment]
 network_mode = "public"
 [[steps]]
@@ -17,3 +17,8 @@ timeout_sec = 750.0
 name = "hotfix"
 [steps.agent]
 timeout_sec = 750.0
+
+[[steps]]
+name = "reconcile"
+[steps.agent]
+timeout_sec = 900.0

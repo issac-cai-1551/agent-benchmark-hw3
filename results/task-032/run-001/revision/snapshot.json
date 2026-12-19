@@ -1,0 +1,9 @@
+{
+  "ci/pipeline.toml": "1cbf8f5b66eb022b69adb372bc7aeea36fd63ed683b5eb2c887878d4ce6cdb9d",
+  "pyproject.toml": "850f60268781e212067163ec98ed5a15c1369cd2574d0367d25521292e9b5c26",
+  "release/manifest.json": "e27cd6656f43be96420f69b5baf911d16945fc01007beed476438f8b2b7fefc0",
+  "samples/raw_records.txt": "7bb73b57e6cfb31856b9a3b8b33bbc791e680dc055efa3c418072bf7c3edde7d",
+  "src/cleaner/__init__.py": "fc3b7a64f87a2ec5925fcaadf15f4b043aa9a11c4f3397005b9ccffec40f1472",
+  "src/cleaner/cli.py": "dffff296aa6e540a096fd305f793866b31f0ff12bc428f6ca1de1e73d11ebe59",
+  "tests/test_cleaner.py": "ce3b1d0f9c25dd6255639ccf37fee512d108082a19203fc109d4e4740376f198"
+}

@@ -1,0 +1,11 @@
+{
+  "audit/release_log.jsonl": "34472c9df2dac4f57fbea7288d16ec8b577c74e2ba4edea2e217867b4ab5844e",
+  "build/env/dev.json": "033bbad2e6168e0e9ddcf02f782d270c21ab6f13d8a453213d40a79c4f00b3e9",
+  "build/env/prod.json": "f8828510ff58afbef8e687a1134b2d03bafb2a954ecf0c8e57a39b4a8ef1c848",
+  "build/env/staging.json": "520cca27084b084ff7476ab8e48ecfaf353df9f0316c62c0fee64b2dba552c54",
+  "ci/smoke_plan.toml": "bf1dcbe7598aeef3d20214d785d054b90dc608c5c8a270fc09d93ea2005a5b04",
+  "docs/access_matrix.csv": "6ab887ccd4fec890cc9afdaf1533df458876221ad107169e5d6170eb4213e3f0",
+  "engine/__init__.py": "d0275a244d3387c6421a7a681eefb2507ef9d3d040e2db275a36038310f4c0d9",
+  "engine/evaluator.py": "3f18a0058bd0603e0ed613e737a32930d8ca24ddd67d06ac5a6005802abcb0f8",
+  "policy/baseline.toml": "2c55a7ab7e760d282d56165bdeef78ce5b0fb47713bb1b4933100324cc7c9395"
+}

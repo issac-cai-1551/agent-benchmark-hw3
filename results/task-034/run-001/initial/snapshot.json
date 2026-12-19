@@ -1,0 +1,10 @@
+{
+  "billing/__init__.py": "475483c47fa2e67c062700f4d0e25a5ad12c4b1440366af90519499b2896a72a",
+  "billing/repo.py": "ebf4a1d6eb52abf1567db049a207b13128539e7994e27a8baaed4a67372d42c6",
+  "db/billing.db": "58a2819db9bc862d30cba4ed05a5e11604af68a3d191d9563024e5f775068649",
+  "db/migrations/001_init.sql": "cca9291d00ac09082396681a08e0c07bba814106a2c4e2576103e0197be72017",
+  "docs/schema_catalog.json": "091378c285db346d5d0d4c2f2328018af6b692c8bd0805c29500e45ba0d63330",
+  "raw/orders.jsonl": "fce3909bfb611423edacc05c5a6f763d51686e0e095dbe978998563446cbaa14",
+  "raw/tenants.json": "b4d6eb7206be37ff7eb5cdff2773165fa22911757a14e832ce85cd820acd2c9a",
+  "reports/tenant_summary.csv": "1d2eaa91ed06782eee1a3765db0c1d14bc2c9e9c8d6a170784a7a04daa1e6f66"
+}

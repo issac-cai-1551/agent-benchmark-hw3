@@ -14,5 +14,4 @@
    * 同步更新 `billing/repo.py`：
      * `fetch_tenant_summary(self)` 每项字典更新为 7 个字段：`{"tenant_id", "order_count", "paid_total_cents", "open_discount_cents", "open_tax_cents", "open_total_cents", "grand_total_cents"}`（其中 `open_discount_cents` 与 `open_tax_cents` 分别汇总该租户 `status='open'` 订单的折扣与税额，`grand_total_cents = paid_total_cents + open_total_cents`）；
      * `record_open_order(self, order_id, tenant_id, units)` 按新规则写入并返回含全部 8 列的字典 `{"order_id", "tenant_id", "units", "status", "subtotal_cents", "discount_cents", "tax_cents", "total_cents"}`。
-   * 重新导出 `reports/tenant_summary.csv`（首行更新为 `tenant_id,order_count,paid_total_cents,open_discount_cents,open_tax_cents,open_total_cents,grand_total_cents`）。
-   * 同步更新 `docs/schema_catalog.json`（`"migrations"` 更新为 `["001_init.sql", "002_tax_discount.sql"]`，`"orders"` 表的 `"columns"` 按实际 `PRAGMA table_info` 顺序纳入新增列）。
+   * 对账导出字段顺序与上述七个汇总字段的列举顺序一致。数据字典仍按实际迁移顺序与 PRAGMA 元数据生成。请在原工作区按原交付规范重新发布完整版本，未变更的要求继续有效。

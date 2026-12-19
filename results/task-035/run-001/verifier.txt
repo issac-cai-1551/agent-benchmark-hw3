@@ -1,0 +1,3 @@
+initial 0 {"policy/baseline.toml": true, "build/env/dev.json": true, "build/env/staging.json": true, "build/env/prod.json": true, "engine/evaluator.py": true, "docs/access_matrix.csv": true, "ci/smoke_plan.toml": true, "audit/release_log.jsonl": true}
+rollout 0 {"policy/baseline.toml": true, "build/env/dev.json": true, "build/env/staging.json": true, "build/env/prod.json": true, "engine/evaluator.py": true, "docs/access_matrix.csv": true, "ci/smoke_plan.toml": true, "audit/release_log.jsonl": true}
+hotfix 0 {"policy/baseline.toml": true, "build/env/dev.json": true, "build/env/staging.json": true, "build/env/prod.json": true, "engine/evaluator.py": true, "docs/access_matrix.csv": true, "ci/smoke_plan.toml": true, "audit/release_log.jsonl": true}

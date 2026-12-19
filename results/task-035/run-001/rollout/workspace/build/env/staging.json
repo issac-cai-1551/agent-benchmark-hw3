@@ -1,0 +1,36 @@
+{
+  "environment": "staging",
+  "features": {
+    "core_dashboard": true,
+    "sync_export": false,
+    "query_sandbox": true,
+    "user_admin": true,
+    "async_worker": true,
+    "batch_export_v2": true,
+    "audit_log_export": true
+  },
+  "active_actions": {
+    "batch_export_v2": [
+      "admin",
+      "analyst"
+    ],
+    "export_audit_log": [
+      "admin",
+      "auditor"
+    ],
+    "export_report": [],
+    "manage_users": [
+      "admin"
+    ],
+    "run_adhoc_query": [
+      "admin",
+      "analyst"
+    ],
+    "view_dashboard": [
+      "admin",
+      "analyst",
+      "auditor",
+      "viewer"
+    ]
+  }
+}

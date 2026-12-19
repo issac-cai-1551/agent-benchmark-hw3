@@ -1,0 +1,17 @@
+{
+  "package": "cleaner",
+  "version": "1.0.0",
+  "cli_name": "data-clean",
+  "entrypoint": "cleaner.cli:main",
+  "default_format": "csv",
+  "files": {
+    "src/cleaner/__init__.py": {
+      "sha256": "07204ed367fe6970045ecb298fd965d76f52185d1b753c465276c35455a97687",
+      "size": 58
+    },
+    "src/cleaner/cli.py": {
+      "sha256": "8bd23b02ec60e1df1e8b2e409578ad62796b680b05046a7aa80cf02846e320c9",
+      "size": 2210
+    }
+  }
+}

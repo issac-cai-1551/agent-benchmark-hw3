@@ -1,0 +1,4 @@
+[smoke_suites]
+dev = ["suite_dashboard", "suite_sandbox", "suite_sync_export", "suite_user_admin"]
+staging = ["suite_dashboard", "suite_sandbox", "suite_sync_export", "suite_user_admin"]
+prod = ["suite_dashboard", "suite_sync_export", "suite_user_admin"]

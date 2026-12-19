@@ -1,0 +1,37 @@
+{
+  "task_id": "task-033",
+  "task_version": "1.0.0",
+  "run_id": "run-001",
+  "runner": "mini-docker",
+  "status": "PASS",
+  "reward": 1,
+  "primary": false,
+  "task_commit": "e0bc296fd88ac457ebcc965a824acd83d98f26a9",
+  "duration_sec": 292.737,
+  "input_tokens": 511621,
+  "output_tokens": 59692,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "initial",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "initial/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 7,
+      "duration_sec": 97.963
+    },
+    {
+      "name": "revision",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "revision/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 9,
+      "duration_sec": 194.774
+    }
+  ],
+  "archive_commit": "2b268cc8a8eb0a039f52bb10c194d94761df1e02",
+  "provenance_note": "Original task_commit predates untracked task files. archive_commit is the post-run source snapshot. Superseded by v1.1.0."
+}

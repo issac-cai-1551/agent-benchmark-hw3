@@ -1,0 +1,2 @@
+initial 0 {"arch/topology.toml": true, "gateway/routes.json": true, "systemd/services.ini": true, "monitoring/probes.csv": true, "firewall/rules.csv": true}
+revision 0 {"arch/topology.toml": true, "gateway/routes.json": true, "systemd/services.ini": true, "monitoring/probes.csv": true, "firewall/rules.csv": true}

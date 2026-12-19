@@ -79,14 +79,18 @@ def main() -> None:
         raise SystemExit(f"Expected mini-swe-agent 2.4.6, got {minisweagent.__version__}")
 
     task_dir = bench.task(args.task_id)
-    dest = bench.RESULTS / args.task_id / args.run_id
+    dest = bench.run_dir(args.task_id, args.run_id)
+    rel = task_dir.relative_to(ROOT).as_posix()
+    subprocess.run(["git", "cat-file", "-e", "HEAD:" + rel + "/task.toml"], cwd=ROOT, check=True)
+    if subprocess.check_output(["git","status","--porcelain","--untracked-files=all","--",rel,"scripts/run_d5_task.py","bench.py","configs/baseline.json"],cwd=ROOT):
+        raise SystemExit("Commit task, runner and baseline changes first")
     if not (dest / "result.json").is_file():
         bench.init_run(args.task_id, args.run_id)
     if (dest / "trace.jsonl").exists():
         raise SystemExit(f"Run directory {dest} already has trace.jsonl; use a fresh run ID")
 
     image = args.image or f"hw3-{args.task_id.replace('-', '')}:v1"
-    image_digest = ensure_image(task_dir, image, args.build)
+    image_digest = ensure_image(task_dir, image, args.build or args.primary)
 
     model_name = "deepseek-v4.1-flash-1214"
     raw_yaml = Path(minisweagent.__file__).parent / "config/mini.yaml"
@@ -196,22 +200,25 @@ def main() -> None:
             work = dst / "workspace"
             work.mkdir()
             subprocess.run(["docker", "cp", env.container_id + ":/work/.", str(work)], check=True)
-            assert not any(p.is_symlink() for p in work.rglob("*")), f"Symlink detected in {work}"
+            if any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in work.rglob("*")):
+                raise ValueError("Unexpected snapshot file type")
             clean_snapshot_copy(work)
             save_json(
                 dst / "snapshot.json",
                 {p.relative_to(work).as_posix(): sha256_file(p) for p in sorted(work.rglob("*")) if p.is_file()},
             )
 
-            grade = subprocess.run(
-                [sys.executable, "-I", str(step / "tests/verify.py")],
-                cwd=work,
-                capture_output=True,
-                text=True,
-            )
-            assert grade.returncode in (0, 1) and not grade.stderr, (
-                f"Verifier error on {args.task_id}/{key}: rc={grade.returncode} stderr={grade.stderr!r}"
-            )
+            # Never import or execute submitted code on the host.
+            grade = subprocess.run([
+                "docker", "run", "--rm", "--network=none", "--cap-drop=ALL",
+                "--security-opt=no-new-privileges", "--memory=1g", "--cpus=2",
+                "--pids-limit=128", "--read-only", "--tmpfs", "/tmp:size=256m",
+                "-v", f"{work}:/snapshot:ro", "-v", f"{step / 'tests'}:/grader:ro",
+                "-w", "/tmp", "python:3.12-slim-bookworm", "sh", "-ec",
+                "cp -R /snapshot /tmp/work && cd /tmp/work && exec python -I /grader/verify.py"
+            ], capture_output=True, text=True, timeout=100)
+            if grade.returncode not in (0, 1) or grade.stderr:
+                raise RuntimeError(f"Grader failure {key}: {grade.returncode} {grade.stderr}")
             with (dest / "verifier.txt").open("a", encoding="utf-8", newline="\n") as f:
                 print(key, grade.returncode, grade.stdout.strip(), file=f)
 

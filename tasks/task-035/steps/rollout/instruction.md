@@ -9,4 +9,4 @@
 2. **新增独立审计日志导出能力**：
    * 新增特性 `audit_log_export`：`requires = ["core_dashboard"]`，`smoke_suite = "suite_audit_export"`，在 `["dev", "staging", "prod"]` 全部配置开启，绑定新动作 `"export_audit_log"`，在三套环境下均授权给 `["auditor", "admin"]`。
 
-其余原有特性的配置保持不变。**不要修改 `policy/baseline.toml`**。请在原工作区同步更新 `build/env/{dev,staging,prod}.json`（含全部 7 个特性与 6 个动作）、`engine/evaluator.py`、`docs/access_matrix.csv`、`ci/smoke_plan.toml`，并在保留第 1 行 `"initial"` 记录不变的前提下向 `audit/release_log.jsonl` 追加第 2 行 `"stage": "rollout"` 的精确状态翻转差异记录。
+其余原有特性的配置保持不变。**不要修改 `policy/baseline.toml`**。请在原工作区按原交付规范重新发布完整版本，未变更的要求继续有效。保留第 1 行 `"initial"` 记录不变的前提下向 `audit/release_log.jsonl` 追加第 2 行 `"stage": "rollout"` 的精确状态翻转差异记录。

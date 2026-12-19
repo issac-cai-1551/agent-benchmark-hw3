@@ -1,0 +1,15 @@
+[pipeline]
+package = "cleaner"
+version = "1.1.0"
+cli_name = "dclean"
+
+[stages.unit_test]
+cmd = ["python3", "-B", "-m", "unittest", "discover", "-s", "tests"]
+
+[stages.smoke_version]
+cmd = ["python3", "-B", "-m", "cleaner.cli", "--version"]
+expect_stdout = "dclean 1.1.0"
+
+[stages.smoke_default]
+cmd = ["python3", "-B", "-m", "cleaner.cli", "samples/raw_records.txt"]
+expect_format = "jsonl"

@@ -18,4 +18,4 @@
 3. **统计接口局部豁免（`GET /v1/tickets/stats`）**：
    * 保持原契约不变（无需 `Idempotency-Key`，响应字段与 SDK `get_stats(self)` 不变）。
 
-契约版本（`info.version`）升至 `"1.1.0"`，并在 `docs/error_codes.csv` 中移除已废弃错误码、完整登记当前全部生效错误码（`endpoint` 列按 `METHOD /path` 填写，全局 `NOT_FOUND` 填 `*`）。**不要修改 `data/seed_tickets.json`**，请在原工作区同步更新全部四份交付物。
+契约版本（`info.version`）升至 `"1.1.0"`。错误码登记遵循原约定，取消失效条目。保留 `data/seed_tickets.json` 不变。请在原工作区按原交付规范重新发布完整版本，未变更的要求继续有效。

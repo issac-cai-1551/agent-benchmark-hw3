@@ -6,4 +6,4 @@
 * 外部支付请求统一改由 `order` 服务承接转发，即在 `order` 服务的直接调用依赖中新增 `payment`（`order` 自身的监听端口与 `local_timeout_sec` 不变）。
 * 其余服务（`auth`、`catalog`、`worker`）的自身端口、可见性、本地超时与原有调用关系保持不变。
 
-**不要修改 `arch/topology.toml`**（该文件仅作为初始架构基线存档保留）。请在原工作区同步更新 `gateway/routes.json`、`systemd/services.ini`、`monitoring/probes.csv` 与 `firewall/rules.csv`，沿用原格式与计算规范。
+**不要修改 `arch/topology.toml`**（该文件仅作为初始架构基线存档保留）。请在原工作区按原交付规范重新发布完整版本，未变更的要求继续有效。

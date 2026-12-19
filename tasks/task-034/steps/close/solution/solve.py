@@ -31,3 +31,10 @@ Path("close").mkdir(exist_ok=True)
 with open("close/ledger.csv","w") as f:
     csv.writer(f,lineterminator=chr(10)).writerows([["event","order_id","status","cents"]]+rows)
 Path("close/balances.json").write_text(json.dumps(balance))
+
+qty={x[0]:x[3] for x in json.load(open("incoming/refunds.json"))}
+with sqlite3.connect("close/book.db") as book:
+    book.execute("create table if not exists entries(pos integer primary key,event text unique,order_id integer,units integer,status text,cents integer)")
+    book.executemany("insert or ignore into entries values(?,?,?,?,?,?)",
+        [(i,e,o,qty[e],s,c) for i,(e,o,s,c) in enumerate(rows,1)])
+Path("settlement.py").write_text('import json,sys'+chr(10)+'if sys.argv[1:] == ["balances"]: print(open("close/balances.json").read())')

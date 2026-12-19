@@ -1,0 +1,97 @@
+{
+  "database": "db/billing.db",
+  "migrations": [
+    "001_init.sql",
+    "002_tax_discount.sql"
+  ],
+  "tables": {
+    "tenants": {
+      "columns": [
+        {
+          "name": "tenant_id",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "region",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        }
+      ],
+      "foreign_keys": []
+    },
+    "orders": {
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": true
+        },
+        {
+          "name": "tenant_id",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "units",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "subtotal_cents",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "total_cents",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "tax_cents",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        },
+        {
+          "name": "discount_cents",
+          "type": "INTEGER",
+          "notnull": true,
+          "pk": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_table": "tenants",
+          "ref_column": "tenant_id"
+        }
+      ]
+    }
+  }
+}

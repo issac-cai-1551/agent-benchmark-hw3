@@ -1,0 +1,4 @@
+tenant_id,order_count,paid_total_cents,open_discount_cents,open_tax_cents,open_total_cents,grand_total_cents
+initech,1,0,0,1080,13080,13080
+globex,2,12000,1600,2736,17136,29136
+acme,3,15000,1250,1300,17550,32550

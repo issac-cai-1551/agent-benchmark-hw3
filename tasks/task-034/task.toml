@@ -2,7 +2,7 @@ schema_version = "1.4"
 multi_step_reward_strategy = "final"
 [task]
 name = "hw3/task-034"
-version = "2.0.0"
+version = "3.0.0"
 [environment]
 network_mode = "public"
 [[steps]]
@@ -16,5 +16,11 @@ timeout_sec = 900.0
 
 [[steps]]
 name = "close"
+[steps.agent]
+timeout_sec = 900.0
+
+
+[[steps]]
+name = "settle"
 [steps.agent]
 timeout_sec = 900.0

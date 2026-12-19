@@ -21,3 +21,16 @@ with sqlite3.connect("file:db/billing.db?mode=ro", uri=True) as db:
         "select order_id, tenant_id, units, total_cents from orders")}
 with open("incoming/refunds.json") as source, open("close/ledger.csv") as f:
     assert [list(map(str, r)) for r in reconcile(archived, json.load(source))] == list(csv.reader(f))[1:]
+
+
+import sys,subprocess
+def book_rows():
+    with sqlite3.connect("file:close/book.db?mode=ro",uri=True) as book:
+        return book.execute("select pos,event,order_id,units,status,cents from entries order by pos").fetchall()
+
+opening = [(1,"e1",105,3,"ok",2570),(2,"e2",101,7,"ok",3500),(3,"e3",105,14,"ok",11995),
+           (4,"e4",105,4,"excess",0),(5,"e5",105,3,"ok",2571),(6,"e6",102,6,"ok",2916)]
+def balances():
+    return json.loads(subprocess.check_output([sys.executable,"-B","settlement.py","balances"],timeout=5))
+assert book_rows() == opening
+assert balances() == json.load(open("close/balances.json"))

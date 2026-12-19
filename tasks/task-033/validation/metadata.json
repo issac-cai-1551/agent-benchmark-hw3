@@ -3,7 +3,7 @@
   "author": "lcdmiku",
   "reviewer": "",
   "category": "D5",
-  "capability": "接口幂等键、游标分页与局部豁免在服务端代码、OpenAPI 3.1 规范、客户端 SDK 与错误码手册间的四向契约同步，旧版合作方适配与丢失回执重放",
+  "capability": "接口幂等键、游标分页与局部豁免在服务端代码、OpenAPI 3.1 规范、客户端 SDK 与错误码手册间的四向契约同步，旧版合作方适配与丢失回执重放，下游已提交但回执丢失时的断点续传、缺口补齐和历史工单变更",
   "source": "原创工单微服务全栈契约仓库",
   "budgets": {
     "initial": {
@@ -13,6 +13,9 @@
       "max_steps": 45
     },
     "compat": {
+      "max_steps": 55
+    },
+    "resume": {
       "max_steps": 55
     }
   },
@@ -30,5 +33,5 @@
     "state_management": 1,
     "artifact_consistency": 2
   },
-  "difficulty_note": "创建接口幂等保护与列表游标分页限额需同步穿透服务端实现、SDK 签名与异常类、OpenAPI 3.1 Schema 及错误码手册，同时豁免只读统计接口。新增旧版合作方适配与丢失回执重放。"
+  "difficulty_note": "创建接口幂等保护与列表游标分页限额需同步穿透服务端实现、SDK 签名与异常类、OpenAPI 3.1 Schema 及错误码手册，同时豁免只读统计接口。新增旧版合作方适配与丢失回执重放。进一步考察下游已提交但回执丢失时的断点续传、缺口补齐和历史工单变更。"
 }

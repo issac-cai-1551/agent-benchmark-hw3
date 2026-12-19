@@ -58,3 +58,28 @@ assert p.list_tickets(page=2, per_page=50)["items"] == rows[50:]
 TicketClient(s).create_ticket("Late arrival", "high", idempotency_key="late")
 assert p.list_tickets(page=2, per_page=50) == dict(
     items=upstream()[50:], page=2, per_page=50, total=54)
+
+
+import sqlite3,sys,subprocess
+from pathlib import Path
+seed = json.load(open("data/seed_tickets.json"))
+db_path = "downstream/store.db"
+def database():
+    with sqlite3.connect("file:"+db_path+"?mode=ro",uri=True) as db:
+        tickets = db.execute("select id,title,priority,status from tickets order by id").fetchall()
+        notices = db.execute("select seq,ticket_id from notifications order by seq").fetchall()
+    return [dict(zip(("id","title","priority","status"), row)) for row in tickets], notices
+
+def check_state(expected, notices):
+    assert database() == (expected, notices)
+    assert json.load(open("downstream/checkpoint.json")) == {"seq":len(notices)}
+    assert json.loads(subprocess.check_output([sys.executable,"-B","sync.py","export"],timeout=5)) == expected
+    assert database() == (expected, notices)
+initial = [(i,item["id"]) for i,item in enumerate(seed,1)]
+check_state(seed, initial)
+
+# Check the downstream writer contract in memory, leaving the delivery intact.
+with sqlite3.connect("file:"+db_path+"?mode=ro",uri=True) as source, sqlite3.connect(":memory:") as tmp:
+    source.backup(tmp)
+    tmp.execute("insert into tickets(id,title,priority,status) values('T-1006','Invoice sync','high','open')")
+    tmp.execute("insert into notifications(seq,ticket_id) values(6,'T-1006')")

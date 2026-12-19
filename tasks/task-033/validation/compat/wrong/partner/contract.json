@@ -1,0 +1,1 @@
+{"page_limit": 50, "upstream_limit": 20, "idempotency_field": "ref", "timeout_retries": 1}

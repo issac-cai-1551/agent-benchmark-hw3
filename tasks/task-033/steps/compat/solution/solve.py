@@ -55,3 +55,14 @@ while rows:=export_page(c,len(ids)//2+1):
     if len(rows)<2: break
 (out/'export.json').write_text(json.dumps(ids))
 (out/'contract.json').write_text(json.dumps(dict(page_limit=50,upstream_limit=20,idempotency_field='ref',timeout_retries=1)))
+
+import sqlite3
+Path("sync.py").write_text('import json, sqlite3, sys\n\ndef export(db):\n    db.row_factory=sqlite3.Row\n    return [dict(row) for row in db.execute("select id,title,priority,status from tickets order by id")]\n\nif __name__=="__main__" and sys.argv[1:]==["export"]:\n    with sqlite3.connect("downstream/store.db") as db:\n        print(json.dumps(export(db)))\n')
+Path("downstream").mkdir(exist_ok=True)
+with sqlite3.connect("downstream/store.db") as db:
+    db.execute("create table if not exists tickets(id text primary key,title text,priority text,status text)")
+    db.execute("create table if not exists notifications(seq integer primary key,ticket_id text)")
+    for i,ticket in enumerate(c.list_tickets(per_page=5)["items"],1):
+        db.execute("insert or ignore into tickets values(:id,:title,:priority,:status)", ticket)
+        db.execute("insert or ignore into notifications values(?,?)",(i,ticket["id"]))
+Path("downstream/checkpoint.json").write_text(json.dumps(dict(seq=5)))

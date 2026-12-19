@@ -7,3 +7,17 @@ assert reconcile(orders,events+events)==[["b",87,"ok",33],["c",11,"missing",0],[
 assert reconcile(orders,[])==[] and repr((orders,events))==original
 assert list(csv.reader(open("close/ledger.csv")))==[r.split(",") for r in ["event,order_id,status,cents","e1,105,ok,2570","e2,101,ok,3500","e3,105,ok,11995","e4,105,excess,0","e5,105,ok,2571","e6,102,ok,2916"]]
 assert json.load(open("close/balances.json"))=={"acme":26134,"globex":12000,"initech":13080}
+
+# Interleave orders for one tenant. A rejection cannot consume another order's quota.
+pair = {1: dict(tenant_id="a", units=2, total_cents=51),
+        2: dict(tenant_id="a", units=1, total_cents=30)}
+batch = [["A",1,1,1], ["B",2,2,1], ["C",3,2,1], ["D",4,1,1]]
+assert reconcile(pair, batch[::-1] + batch) == [
+    ["A",1,"ok",25], ["B",2,"ok",30], ["C",2,"excess",0], ["D",1,"ok",26]]
+import sqlite3
+with sqlite3.connect("file:db/billing.db?mode=ro", uri=True) as db:
+    db.row_factory = sqlite3.Row
+    archived = {r["order_id"]: dict(r) for r in db.execute(
+        "select order_id, tenant_id, units, total_cents from orders")}
+with open("incoming/refunds.json") as source, open("close/ledger.csv") as f:
+    assert [list(map(str, r)) for r in reconcile(archived, json.load(source))] == list(csv.reader(f))[1:]

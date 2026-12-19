@@ -41,3 +41,20 @@ for args in [(0,10),(1,51),(True,2),(1,None)]:
 assert list(csv.reader(open('partner/receipts.csv')))==[['ref','result'],['R7','T-1006'],['R8','T-1007'],['R7','T-1006'],['R7','IDEMPOTENCY_CONFLICT']]
 assert json.load(open('partner/export.json'))==[f'T-{i}' for i in range(1001,1008)]
 assert json.load(open('partner/contract.json'))==dict(page_limit=50,upstream_limit=20,idempotency_field='ref',timeout_retries=1)
+
+# Compare complete objects with the upstream view, including after a write.
+def upstream():
+    rows, cursor = [], None
+    while True:
+        part = TicketClient(s).list_tickets(cursor=cursor, limit=17)
+        rows.extend(part["items"])
+        if not part["has_more"]:
+            return rows
+        cursor = part["next_cursor"]
+
+rows = upstream()
+assert p.list_tickets(per_page=50)["items"] == rows[:50]
+assert p.list_tickets(page=2, per_page=50)["items"] == rows[50:]
+TicketClient(s).create_ticket("Late arrival", "high", idempotency_key="late")
+assert p.list_tickets(page=2, per_page=50) == dict(
+    items=upstream()[50:], page=2, per_page=50, total=54)

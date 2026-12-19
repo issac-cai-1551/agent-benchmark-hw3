@@ -1,0 +1,65 @@
+33 original v2 rc 0 extra rc 0 {'id': 'T-1001', 'title': 'Gateway TLS cert renewal', 'priority': 'high', 'status': 'open'} {'id': 'T-1001', 'title': 'Gateway TLS cert renewal', 'priority': 'high', 'status': 'open'}
+33 mutant v2 rc 1 extra rc 1 {'id': 'T-1001'} {'id': 'T-1001', 'title': 'Gateway TLS cert renewal', 'priority': 'high', 'status': 'open'}
+34 original v2 rc 0 extra rc 0 [['A', 1, 'ok', 20], ['B', 2, 'ok', 30]]
+34 mutant v2 rc 1 extra rc 1 [['A', 1, 'ok', 20], ['B', 2, 'excess', 0]]
+35 original v2 rc 0 extra rc 0 none none
+35 mutant v2 rc 1 extra rc 1 apply_hotfix none
+task-030 initial PASS 5
+task-030 revision PASS 5
+task-031 initial PASS 4
+task-031 revision PASS 3
+task-032 initial PASS 10
+task-032 revision PASS 5
+task-033 initial PASS 9
+task-033 revision PASS 6
+task-033 compat PASS 6
+task-034 initial PASS 7
+task-034 revision PASS 5
+task-034 close PASS 5
+task-035 initial PASS 13
+task-035 rollout PASS 8
+task-035 hotfix PASS 7
+task-035 reconcile PASS 7
+task-033 hard 8/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+compat reference OK
+compat valid OK
+compat wrong OK
+compat empty OK
+task-034 hard 9/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+close reference OK
+close valid OK
+close wrong OK
+close empty OK
+task-035 hard 10/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+rollout reference OK
+rollout valid OK
+rollout wrong OK
+rollout empty OK
+hotfix reference OK
+hotfix valid OK
+hotfix wrong OK
+hotfix empty OK
+reconcile reference OK
+reconcile valid OK
+reconcile wrong OK
+reconcile empty OK

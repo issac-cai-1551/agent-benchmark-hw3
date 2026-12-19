@@ -1,0 +1,61 @@
+{
+  "task_id": "task-034",
+  "task_version": "3.0.1",
+  "run_id": "run-005",
+  "runner": "mini-docker",
+  "status": "PASS",
+  "reward": 1,
+  "primary": true,
+  "task_commit": "481951fb4348b038b72645806a87849e8a92aee1",
+  "duration_sec": 466.041,
+  "input_tokens": 1593693,
+  "output_tokens": 104919,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "initial",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "initial/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 7,
+      "duration_sec": 53.887
+    },
+    {
+      "name": "revision",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "revision/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 6,
+      "duration_sec": 75.591
+    },
+    {
+      "name": "close",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "close/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 8,
+      "duration_sec": 132.973
+    },
+    {
+      "name": "settle",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "settle/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 9,
+      "duration_sec": 203.59
+    }
+  ],
+  "regrade": {
+    "mode": "offline_snapshot",
+    "original_result": "result-v3.0.0.json",
+    "execution_task_version": "3.0.0",
+    "execution_task_commit": "ce99a85cdd1aeaa1e83751debfa2fc8558fca5bc",
+    "evidence": "reviews/d5-301-regrade.txt",
+    "new_model_calls": 0
+  }
+}

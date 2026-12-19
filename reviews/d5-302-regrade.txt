@@ -1,0 +1,57 @@
+33-4 config identical
+task-033 initial PASS 11
+task-033 revision PASS 6
+task-033 compat PASS 6
+task-033 resume PASS 8
+33-4 extra replay PASS 6
+33-6 config identical
+task-033 initial PASS 8
+task-033 revision PASS 7
+task-033 compat PASS 10
+task-033 resume PASS 16
+33-6 extra replay PASS 6
+33-7 config identical
+task-033 initial PASS 7
+task-033 revision PASS 6
+task-033 compat PASS 11
+task-033 resume PASS 8
+33-7 extra replay PASS 6
+34-5 config identical
+task-034 initial PASS 7
+task-034 revision PASS 6
+task-034 close PASS 8
+task-034 settle PASS 9
+34-5 extra replay PASS 3
+34-7 config identical
+task-034 initial PASS 7
+task-034 revision PASS 6
+task-034 close PASS 6
+task-034 settle PASS 8
+34-7 extra replay PASS 3
+34-8 config identical
+task-034 initial PASS 7
+task-034 revision PASS 6
+task-034 close PASS 11
+task-034 settle PASS 7
+34-8 extra replay PASS 3
+35-4 config identical
+task-035 initial PASS 9
+task-035 rollout PASS 8
+task-035 hotfix PASS 6
+task-035 reconcile PASS 8
+task-035 recover PASS 10
+35-4 extra replay PASS 24
+35-6 config identical
+task-035 initial PASS 11
+task-035 rollout PASS 6
+task-035 hotfix PASS 6
+task-035 reconcile PASS 8
+task-035 recover PASS 10
+35-6 extra replay PASS 24
+35-7 config identical
+task-035 initial PASS 9
+task-035 rollout PASS 7
+task-035 hotfix PASS 6
+task-035 reconcile PASS 8
+task-035 recover PASS 9
+35-7 extra replay PASS 24

@@ -1,0 +1,8 @@
+task-033 resume original PASS
+task-033 resume retry-api REJECT transition
+task-033 resume wrong-default REJECT transition
+task-034 settle original PASS
+task-034 settle sort-in-place REJECT transition
+task-034 settle lexical-sequence REJECT transition
+task-035 recover original PASS
+task-035 recover recent-only REJECT transition

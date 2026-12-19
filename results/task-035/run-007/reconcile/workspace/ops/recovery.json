@@ -1,0 +1,6 @@
+{
+  "east": "bridge",
+  "edge": "apply_hotfix",
+  "north": "probe",
+  "west": "apply_hotfix"
+}

@@ -1,0 +1,7 @@
+event,order_id,status,cents
+e1,105,ok,2570
+e2,101,ok,3500
+e3,105,ok,11995
+e4,105,excess,0
+e5,105,ok,2571
+e6,102,ok,2916

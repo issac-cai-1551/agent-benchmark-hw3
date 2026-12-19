@@ -1,0 +1,22 @@
+# Stage 2 (rollout) overlay applied on top of the read-only baseline policy.
+# policy/baseline.toml itself is intentionally left unchanged.
+
+[features.async_worker]
+requires = ["core_dashboard"]
+smoke_suite = "suite_async_worker"
+enabled_envs = ["dev", "staging", "prod"]
+
+[features.batch_export_v2]
+requires = ["async_worker"]
+smoke_suite = "suite_batch_export_v2"
+enabled_envs = ["dev", "staging", "prod"]
+action = "batch_export_v2"
+grant_roles = { dev = ["analyst", "admin"], staging = ["analyst", "admin"], prod = ["admin"] }
+supersedes = "sync_export"
+
+[features.audit_log_export]
+requires = ["core_dashboard"]
+smoke_suite = "suite_audit_export"
+enabled_envs = ["dev", "staging", "prod"]
+action = "export_audit_log"
+grant_roles = { dev = ["auditor", "admin"], staging = ["auditor", "admin"], prod = ["auditor", "admin"] }

@@ -1,0 +1,7 @@
+error_code,http_status,retryable,endpoint
+INVALID_ARGUMENT,400,false,POST /v1/tickets
+MISSING_IDEMPOTENCY_KEY,400,false,POST /v1/tickets
+IDEMPOTENCY_CONFLICT,409,false,POST /v1/tickets
+INVALID_CURSOR,400,false,GET /v1/tickets
+LIMIT_EXCEEDED,422,false,GET /v1/tickets
+NOT_FOUND,404,false,*

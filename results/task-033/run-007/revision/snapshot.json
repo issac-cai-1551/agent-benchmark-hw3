@@ -1,0 +1,9 @@
+{
+  "client/__init__.py": "c2a8734e1c834b5e40fd4758bcc6aafaef07fed4e5542c436f87f53c515f8394",
+  "client/sdk.py": "c19ac7a68daea2856d071949b409e33388386826b75a81d4c4b8a5a831fc598f",
+  "data/seed_tickets.json": "7a40890873212f06eb87f0b24bd802714c981dffa2a5796063d35fca6a931a63",
+  "docs/error_codes.csv": "744dc3c6222fabe086ab236bbcfb1b314c61d13062a82810db7566fa004c684d",
+  "server/__init__.py": "582e3f073107c81ba68e7974cf4bffcf7fd5fbf30c15e505b4c1f5b7bfdc53fa",
+  "server/api.py": "2e2cac2da9618c5f728496739f995ab40f4f4cfc9517c79ac5c241046a071b56",
+  "spec/openapi.json": "8270640c503928e7ab01050e86354145be694f790ec61678aff46170727c6099"
+}

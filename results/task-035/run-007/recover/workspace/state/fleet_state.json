@@ -1,0 +1,22 @@
+{
+  "processed_batches": [
+    "restore-1"
+  ],
+  "latest_receipts": {
+    "east": {
+      "sequence": 10,
+      "version": "hotfix",
+      "bridge_ready": true
+    },
+    "edge": {
+      "sequence": 4,
+      "version": "rollout",
+      "bridge_ready": false
+    },
+    "west": {
+      "sequence": 8,
+      "version": "hotfix",
+      "bridge_ready": false
+    }
+  }
+}

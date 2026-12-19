@@ -1,0 +1,56 @@
+{
+  "task_id": "task-035",
+  "task_version": "3.0.0",
+  "run_id": "run-005",
+  "runner": "mini-docker",
+  "status": "PASS",
+  "reward": 1,
+  "primary": false,
+  "task_commit": "e78829df20de9cf42c6e87696a27d58fbc5e0d84",
+  "duration_sec": 302.162,
+  "input_tokens": 719976,
+  "output_tokens": 58602,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "initial",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "initial/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 11,
+      "duration_sec": 108.973
+    },
+    {
+      "name": "rollout",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "rollout/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 5,
+      "duration_sec": 133.653
+    },
+    {
+      "name": "hotfix",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "hotfix/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 5,
+      "duration_sec": 59.536
+    },
+    {
+      "name": "reconcile",
+      "status": null,
+      "reward": null,
+      "snapshot_path": "reconcile/snapshot.json"
+    },
+    {
+      "name": "recover",
+      "status": null,
+      "reward": null,
+      "snapshot_path": "recover/snapshot.json"
+    }
+  ]
+}

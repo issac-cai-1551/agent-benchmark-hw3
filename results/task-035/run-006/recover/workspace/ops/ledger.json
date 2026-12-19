@@ -1,0 +1,32 @@
+{
+  "receipts": [
+    [
+      "east",
+      10,
+      "hotfix",
+      true
+    ],
+    [
+      "edge",
+      4,
+      "rollout",
+      false
+    ],
+    [
+      "south",
+      8,
+      "hotfix",
+      false
+    ],
+    [
+      "west",
+      8,
+      "hotfix",
+      false
+    ]
+  ],
+  "processed_batches": [
+    "incident",
+    "restore-1"
+  ]
+}

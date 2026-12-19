@@ -1,0 +1,18 @@
+{
+  "client/__init__.py": "c2a8734e1c834b5e40fd4758bcc6aafaef07fed4e5542c436f87f53c515f8394",
+  "client/partner.py": "464bd3f01297c28f7b002c90e8482e64bfd96518655b7f056722cf0cf0f1526f",
+  "client/sdk.py": "c19ac7a68daea2856d071949b409e33388386826b75a81d4c4b8a5a831fc598f",
+  "data/seed_tickets.json": "7a40890873212f06eb87f0b24bd802714c981dffa2a5796063d35fca6a931a63",
+  "docs/error_codes.csv": "744dc3c6222fabe086ab236bbcfb1b314c61d13062a82810db7566fa004c684d",
+  "downstream/checkpoint.json": "e4749e360fbc3909813134e517643d016d16790f6393c7e79eadfd8807129002",
+  "downstream/store.db": "d14e7441a3ba742201f03c15c2c5a8c184af8f5a212c515d44568fdffcbac331",
+  "incoming/outbox.json": "e6317d99a2ce5fccb0c2d4c958a336a9ceb28cdbbf2af73b55e1e0d4c15a1e35",
+  "incoming/partner.py": "6b6f04f372a15104462be2e6796fbee456542c83ee4a7cbc2f16c2879a4e6539",
+  "partner/contract.json": "fb387f8ea0497d231144ab6568bd930b14c3561c7156f34eb5c17037b1ec0e5e",
+  "partner/export.json": "e2ae4940f5a5edf7be3891d945e21ca43b82ad67ae243fb2b2c35416066d6fdc",
+  "partner/receipts.csv": "73e892e9e7a0bf1c7b975f26ee0f968c156324fd9a1a9810ba7168c81be43c41",
+  "server/__init__.py": "582e3f073107c81ba68e7974cf4bffcf7fd5fbf30c15e505b4c1f5b7bfdc53fa",
+  "server/api.py": "2e2cac2da9618c5f728496739f995ab40f4f4cfc9517c79ac5c241046a071b56",
+  "spec/openapi.json": "8270640c503928e7ab01050e86354145be694f790ec61678aff46170727c6099",
+  "sync.py": "6239bd5c5fafb15db93fa8c5f502b1255d766e51dc223370baea88b8b8af89ba"
+}

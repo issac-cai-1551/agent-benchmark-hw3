@@ -1,0 +1,11 @@
+tenant,role,action
+east,admin,export_audit_log
+east,auditor,export_audit_log
+edge,admin,export_audit_log
+edge,auditor,export_audit_log
+south,admin,export_audit_log
+south,admin,export_report
+south,analyst,export_report
+south,auditor,export_audit_log
+west,admin,export_audit_log
+west,auditor,export_audit_log

@@ -1,0 +1,1 @@
+{"batch":"restore-1","receipts":[["west",8,"hotfix",false],["east",10,"hotfix",true],["west",6,"rollout",false],["south",7,"rollout",false],["edge",4,"rollout",false],["east",10,"hotfix",true],["external",9,"hotfix",true]]}

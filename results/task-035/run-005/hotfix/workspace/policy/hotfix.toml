@@ -1,0 +1,5 @@
+# Stage 3 (hotfix) overlay: disable async_worker in prod only.
+# Earlier overlays and policy/baseline.toml remain unchanged.
+
+[features.async_worker]
+enabled_envs = ["dev", "staging"]

@@ -6,5 +6,5 @@ USER root
 EXPOSE 8000/tcp
 HEALTHCHECK --interval=15s \
   --timeout=3s \
-  CMD curl -fsS http://localhost:8000/healthz || exit 1
+  CMD python3 -m app.server --probe http://localhost:8000/healthz
 CMD ["python3", "-m", "app.server"]

@@ -7,7 +7,7 @@ from pathlib import Path
 
 SOURCE_HASHES = {
     "app/settings.py": "9c8d3d2a14b505e648a59c0f2199bc05abfc6a6bbd5e3fd1e7efce5a65c650f1",
-    "app/server.py": "9f073634974fe39260040f6607a01e32dda67a8244295639ab43f539c9b839d9",
+    "app/server.py": "882a755f511de5d3e078e47bd5f287bb1a32bc63ac1d8aa07430e216eebadf50",
 }
 EXPECTED_ENV = {
     "APP_PORT": "8080",
@@ -241,11 +241,14 @@ def check_dockerfile() -> bool:
         return False
     if not hc_cmd:
         return False
-    if not re.search(rf"(?<!\d){EXPECTED_HC_PORT}(?!\d)", hc_cmd) or not has_url_path(hc_cmd, EXPECTED_HC_PATH):
+    try:
+        args = json.loads(hc_cmd) if hc_cmd.startswith("[") else shlex.split(hc_cmd)
+    except ValueError:
         return False
-    if any(re.search(rf"(?<!\d){sp}(?!\d)", hc_cmd) for sp in STALE_HC_PORTS):
-        return False
-    if any(has_url_path(hc_cmd, sp) for sp in STALE_HC_PATHS):
+    urls = [f"http://{host}:{EXPECTED_HC_PORT}{EXPECTED_HC_PATH}"
+            for host in ("localhost", "127.0.0.1")]
+    if not (isinstance(args, list) and len(args) == 5 and args[0] in ("python", "python3")
+            and args[1:4] == ["-m", "app.server", "--probe"] and args[4] in urls):
         return False
     if not (
         isinstance(cmd_val, list)

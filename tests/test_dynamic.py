@@ -73,6 +73,8 @@ class Dynamic(unittest.TestCase):
         valid = folder / "validation/revision/valid"
         verifier = folder / "steps/revision/tests/verify.py"
         reject_cases = [
+            ("echo_only", "deploy/Dockerfile",
+             lambda p: p.write_text(p.read_text().replace("python3 -m app.server --probe", "echo"))),
             ("empty_secret_in_env", "deploy/app.env",
              lambda p: p.write_text(p.read_text("utf-8") + "DB_PASSWORD=\n", "utf-8")),
             ("commented_plaintext_secret_in_env", "deploy/app.env",
@@ -122,8 +124,8 @@ class Dynamic(unittest.TestCase):
                  'ENV APP_PORT=8000\nENV APP_PORT=8080 ADMIN_PORT="8081"'), "utf-8")),
             ("lowercase_healthcheck_cmd",
              lambda p: p.write_text(p.read_text("utf-8").replace(
-                 "CMD curl -fsS http://localhost:8081/readyz || exit 1",
-                 "cmd curl -fsS http://localhost:8081/readyz || exit 1"), "utf-8")),
+                 "CMD python3 -m app.server --probe http://localhost:8081/readyz",
+                 "cmd python3 -m app.server --probe http://localhost:8081/readyz"), "utf-8")),
         ]
         for label, mutate in accept_cases:
             with self.subTest(accept=label):

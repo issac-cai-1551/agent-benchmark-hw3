@@ -2,7 +2,7 @@ schema_version = "1.4"
 multi_step_reward_strategy = "final"
 [task]
 name = "hw3/task-030"
-version = "1.0.0"
+version = "1.1.0"
 [environment]
 network_mode = "public"
 [[steps]]

@@ -20,10 +20,7 @@ deploy.mkdir(exist_ok=True)
 )
 
 expose_args = " ".join(str(p) for p in ports)
-probe = (
-    f'python -c "import urllib.request; '
-    f"urllib.request.urlopen('http://127.0.0.1:{hc_port}{hc_path}')\""
-)
+probe = f"python -m app.server --probe http://127.0.0.1:{hc_port}{hc_path}"
 dockerfile = "\n".join(
     [
         f"FROM {settings.PYTHON_IMAGE}",

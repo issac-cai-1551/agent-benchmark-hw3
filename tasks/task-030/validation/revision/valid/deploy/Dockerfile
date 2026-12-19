@@ -10,5 +10,5 @@ USER ledger:10001
 HEALTHCHECK --interval=20s \
   # Probe dedicated admin port
   --timeout=4s \
-  CMD curl -fsS http://localhost:8081/readyz || exit 1
+  CMD python3 -m app.server --probe http://localhost:8081/readyz
 CMD ["python3", "-m", "app.server"]

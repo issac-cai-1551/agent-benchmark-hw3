@@ -10,7 +10,7 @@
    * `WORKDIR` 设为源码中的 `APP_WORKDIR`，并将仓库 `app` 目录复制到工作目录下；
    * 使用 `EXPOSE` 声明服务当前实际监听的全部去重端口（初版业务口与管理口共用 `8000`）；
    * 初版以默认 `root` 身份运行（不设置 `USER`，或设为 `USER root`）；
-   * 使用 `HEALTHCHECK`（不得为 `NONE`）通过 `CMD` 请求当前生效的健康检查端口与路径（命令中须显式包含端口号与路径）；
+   * 使用 `HEALTHCHECK`（不得为 `NONE`）通过 `CMD` 请求当前生效的健康检查端口与路径。统一使用镜像自带探针命令 `python -m app.server --probe http://127.0.0.1:<管理端口><健康路径>`，端口与路径写实际值。可用 python3、localhost、Docker CMD 的 shell 或 JSON 数组形式，不附加其他命令；
    * 使用 `CMD` JSON 数组格式声明源码 `ENTRYPOINT_CMD` 指定的模块启动命令（解释器写 `python` 或 `python3` 均可）；
    * 若在 `Dockerfile` 中额外声明 `ENV`，其键值不得与生效环境变量配置冲突。
 3. `deploy/container.json` — 容器编排清单，顶层为含以下 8 个字段的 JSON 对象（各级 JSON 键均不得重复）：

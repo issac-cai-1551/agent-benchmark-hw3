@@ -26,15 +26,13 @@ deploy.mkdir(exist_ok=True)
 )
 
 expose_args = " ".join(str(p) for p in ports)
-probe = (
-    f'python -c "import urllib.request; '
-    f"urllib.request.urlopen('http://127.0.0.1:{hc_port}{hc_path}')\""
-)
+probe = f"python -m app.server --probe http://127.0.0.1:{hc_port}{hc_path}"
 dockerfile = "\n".join(
     [
         f"FROM {settings.PYTHON_IMAGE}",
         f"WORKDIR {settings.APP_WORKDIR}",
         "COPY app ./app",
+        f"RUN useradd -u {settings.RUNTIME_UID} -m {settings.RUNTIME_USER}",
         f"USER {run_user}",
         f"EXPOSE {expose_args}",
         f"HEALTHCHECK --interval=30s --timeout=5s CMD {probe}",

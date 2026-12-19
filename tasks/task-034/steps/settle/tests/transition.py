@@ -1,5 +1,24 @@
 import json,csv
-from billing.close import reconcile
+from copy import deepcopy
+from billing.close import reconcile as submitted_reconcile
+
+
+def reconcile(orders, events):
+    # Snapshot the actual arguments, including nested rows and integer keys.
+    before = deepcopy((orders, events))
+    result = submitted_reconcile(orders, events)
+    assert (orders, events) == before, "reconcile modified its inputs"
+    return result
+
+
+# Both requests fit individually. Numeric order decides which gets the quota.
+boundary = {11: dict(tenant_id="t", units=3, total_cents=100)}
+for lo, hi in [(9, 10), (99, 100)]:
+    earlier, later = ["z", lo, 11, 2], ["a", hi, 11, 2]
+    for arrivals in ([later, earlier], [earlier, later]):
+        assert reconcile(boundary, arrivals) == [
+            ["z", 11, "ok", 66], ["a", 11, "excess", 0]]
+
 orders={87:dict(tenant_id="t",units=3,total_cents=101)}
 events=[["z",5,87,1],["a",4,87,1],["b",1,87,1],["c",2,11,1],["d",3,87,3]]
 original=repr((orders,events))

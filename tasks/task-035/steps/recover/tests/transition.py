@@ -96,3 +96,11 @@ s.update(west=b, edge=d)
 next_batch("mixed", [["west",11,"hotfix",False],["edge",9,"hotfix",True],
                      ["west",15,"rollout",False],["west",12,"hotfix",False],
                      ["edge",8,"rollout",False]], s, ["edge","west"])
+
+# Replay old batches after intervening changes. Neither the latest permissions
+# nor the byte history may depend on a short cache of recent batch IDs.
+for filename in ("update.json", "late.json", "wave.json"):
+    old = log.read_bytes()
+    call(["cli.py", "apply", "incoming/" + filename])
+    assert log.read_bytes() == old
+    check(s, logs)

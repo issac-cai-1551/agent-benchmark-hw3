@@ -20,9 +20,11 @@ t.lost=1
 e=dict(ref='C-19',title=' x ',priority='normal')
 assert dispatch(p,e)['id']=='T-1006' and t.calls==2
 assert TicketClient(s).create_ticket('x','normal',idempotency_key='C-19')['id']=='T-1006'
+before=t.calls
 try: dispatch(p,e|dict(title='Y'))
 except ApiError as err: assert err.error_code=='IDEMPOTENCY_CONFLICT'
 else: raise AssertionError
+assert t.calls == before + 1, "business errors must not trigger retries"
 t.lost=2
 before=t.calls
 try: dispatch(p,e)
@@ -53,6 +55,8 @@ def upstream():
         cursor = part["next_cursor"]
 
 rows = upstream()
+assert p.list_tickets() == dict(items=rows[:10], page=1, per_page=10, total=len(rows))
+assert p.list_tickets(page=2) == dict(items=rows[10:20], page=2, per_page=10, total=len(rows))
 assert p.list_tickets(per_page=50)["items"] == rows[:50]
 assert p.list_tickets(page=2, per_page=50)["items"] == rows[50:]
 TicketClient(s).create_ticket("Late arrival", "high", idempotency_key="late")

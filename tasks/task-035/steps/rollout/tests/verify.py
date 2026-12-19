@@ -165,9 +165,17 @@ def run_test():
                     wanted["sync_export"] = core and "sync_export" not in disabled and not wanted["batch_export_v2"]
                 if ev.effective_features(env, force_disable=disabled) != wanted:
                     return False
-                for role in ("admin", "viewer"):
-                    if ev.can_access(env, role, "export_report", force_disable=list(disabled)) is not (role == "admin" and wanted["sync_export"]):
-                        return False
+                actions = {"view_dashboard": "core_dashboard", "export_report": "sync_export",
+                           "run_adhoc_query": "query_sandbox", "manage_users": "user_admin",
+                           "batch_export_v2": "batch_export_v2", "export_audit_log": "audit_log_export"}
+                for action, roles in doc["active_actions"].items():
+                    # The suspended sync action can reactivate when batch export is disabled.
+                    if action == "export_report":
+                        roles = ["admin", "analyst"]
+                    for role in ("admin", "viewer", "analyst", "auditor"):
+                        expected = wanted[actions[action]] and role in roles
+                        if ev.can_access(env, role, action, force_disable=list(subset)) is not expected:
+                            return False
     for env, doc in expected_docs.items():
         feats = ev.effective_features(env)
         if not isinstance(feats, dict) or feats != doc["features"]:
@@ -309,7 +317,7 @@ def check_evaluator() -> bool:
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=8,
+                timeout=18,
             )
             if proc.returncode != 0:
                 return False

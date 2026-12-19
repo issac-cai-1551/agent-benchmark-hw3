@@ -1,0 +1,45 @@
+task-030 initial PASS 5
+task-030 revision PASS 5
+task-031 initial PASS 4
+task-031 revision PASS 3
+task-032 initial PASS 10
+task-032 revision PASS 5
+task-033 initial PASS 9
+task-033 revision PASS 6
+task-033 compat PASS 6
+task-034 initial PASS 7
+task-034 revision PASS 5
+task-034 close PASS 5
+task-035 initial PASS 9
+task-035 rollout PASS 8
+task-035 hotfix PASS 6
+task-035 reconcile PASS 8
+task-035 recover PASS 10
+original official 0 extra 0 ['none', True, 'bridge', False, 'none', True, True, 'False']
+first_in_batch official 1 extra 1 ['apply_hotfix', False, 'bridge', False, 'none', True, True, 'False']
+sticky_bridge official 1 extra 1 ['none', True, 'none', True, 'none', True, True, 'False']
+drop_no_change official 1 extra 1 ['none', True, 'bridge', False, 'apply_hotfix', False, True, 'False']
+rewrite_input official 1 extra 1 ['none', True, 'bridge', False, 'none', True, False, 'False']
+audit_ignores_disable official 1 extra 1 ['none', True, 'bridge', False, 'none', True, True, 'True']
+positive_control official 1 extra 1 ['none', True, 'bridge', True, 'none', True, True, 'False']
+task-035 hard 10/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+rollout reference OK
+rollout valid OK
+rollout wrong OK
+rollout empty OK
+hotfix reference OK
+hotfix valid OK
+hotfix wrong OK
+hotfix empty OK
+reconcile reference OK
+reconcile valid OK
+reconcile wrong OK
+reconcile empty OK
+recover reference OK
+recover valid OK
+recover wrong OK
+recover empty OK

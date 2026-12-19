@@ -20,10 +20,14 @@ for length, expected in [(2, d), (3, b)]:
 from pathlib import Path
 import subprocess, sys
 
+frozen = {Path(name): Path(name).read_bytes() for name in (
+    "incoming/fleet.json", "incoming/update.json", "policy/baseline.toml", "audit/release_log.jsonl")}
+
 def call(args, data=None):
     proc = subprocess.run([sys.executable, "-B", *args], input=json.dumps(data),
                           text=True, capture_output=True, timeout=5)
     assert proc.returncode == 0
+    assert all(not path.is_symlink() and path.read_bytes() == data for path, data in frozen.items())
     return proc.stdout
 
 def check(state, logs):
@@ -59,6 +63,7 @@ assert log.read_bytes() == old
 def next_batch(name, receipts, expected, changed):
     path = Path("incoming") / (name + ".json")
     path.write_text(json.dumps(dict(batch=name, receipts=receipts)))
+    frozen[path] = path.read_bytes()
     old = log.read_bytes()
     call(["cli.py","apply",str(path)])
     assert log.read_bytes().startswith(old)
@@ -80,3 +85,14 @@ next_batch("bridge", [["edge",6,"hotfix",True],["east",14,"hotfix",False],
                       ["north",1,"hotfix",False]], s,["east","edge"])
 call(["cli.py","apply","incoming/update.json"])
 check(s,logs)
+
+# The first receipt for a tenant is not necessarily the newest.
+next_batch("ascending", [["west",9,"rollout",False],["west",10,"hotfix",False]], s, [])
+s.update(edge=a)
+next_batch("withdraw", [["edge",7,"hotfix",False]], s, ["edge"])
+next_batch("advance", [["south",30,"hotfix",False]], s, [])
+next_batch("delayed", [["south",29,"rollout",False]], s, [])
+s.update(west=b, edge=d)
+next_batch("mixed", [["west",11,"hotfix",False],["edge",9,"hotfix",True],
+                     ["west",15,"rollout",False],["west",12,"hotfix",False],
+                     ["edge",8,"rollout",False]], s, ["edge","west"])

@@ -1,0 +1,130 @@
+example reference OK
+example valid OK
+example wrong OK
+example empty OK
+task-029 medium 6/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+task-030 easy 3/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+task-031 medium 5/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+task-032 medium 7/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+task-033 hard 8/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+compat reference OK
+compat valid OK
+compat wrong OK
+compat empty OK
+resume reference OK
+resume valid OK
+resume wrong OK
+resume empty OK
+task-034 hard 9/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+close reference OK
+close valid OK
+close wrong OK
+close empty OK
+settle reference OK
+settle valid OK
+settle wrong OK
+settle empty OK
+task-035 hard 10/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+rollout reference OK
+rollout valid OK
+rollout wrong OK
+rollout empty OK
+hotfix reference OK
+hotfix valid OK
+hotfix wrong OK
+hotfix empty OK
+reconcile reference OK
+reconcile valid OK
+reconcile wrong OK
+reconcile empty OK
+recover reference OK
+recover valid OK
+recover wrong OK
+recover empty OK
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 111.209s
+
+OK
+runs 0 {} primary 0
+/tmp/tmpna03rodc/results/task-001/0 Fill actual settings, review status and attach sanitized evidence.
+/tmp/tmpna03rodc/results/task-001/1 Fill actual settings, review status and attach sanitized evidence.
+/tmp/tmp9kjqo7or/results/task-001/run-001 Fill actual settings, review status and attach sanitized evidence.
+Draft created: /tmp/tmpnxse2lw5/tasks/task-001
+/tmp/tmpalv3_7gy/task-029/test Fill actual settings, review status and attach sanitized evidence.
+runs 29 {'PASS': 25, 'ENV_ERROR': 3, 'API_ERROR': 1} primary 7
+initial->final {'PASS->PASS': 7}
+easy PASS 1/1
+medium PASS 3/3
+hard PASS 3/3
+dd891c182662 {'PASS': 7} PASS 7/7 = 100.0%
+task-033 resume original PASS
+task-033 resume retry-api REJECT transition
+task-033 resume wrong-default REJECT transition
+task-034 settle original PASS
+task-034 settle sort-in-place REJECT transition
+task-034 settle lexical-sequence REJECT transition
+task-035 recover original PASS
+task-035 recover recent-only REJECT transition
+033 compat replay x2: checkpoint 5 -> 8, new notifications [7, 8]
+task-033 original PASS
+task-033 ignore-ack REJECT transition
+task-033 ignore-priority-only REJECT transition
+task-033 skip-all REJECT transition
+task-034 original PASS
+task-034 prior-only REJECT transition
+task-034 cross-order REJECT transition
+task-034 wrong-rejection REJECT transition
+task-034 unsorted REJECT transition

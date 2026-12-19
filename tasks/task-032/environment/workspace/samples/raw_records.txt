@@ -1,0 +1,7 @@
+101 | Alice | 88
+102 | Bob | invalid
+   
+103 | Carol | 95
+104 |   | 70
+105 | Dave | -5
+106 | Eve | 0

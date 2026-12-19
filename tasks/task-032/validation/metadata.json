@@ -1,0 +1,29 @@
+{
+  "id": "task-032",
+  "author": "lcdmiku",
+  "reviewer": "",
+  "category": "D5",
+  "capability": "CLI 工具命令更名、默认输出格式变更与版本升级在源码、测试、打包配置、CI 流水线及发布校验清单间的串行传播",
+  "source": "原创 Python CLI 工具库与构建流水线",
+  "budgets": {
+    "initial": {
+      "max_steps": 45
+    },
+    "revision": {
+      "max_steps": 35
+    }
+  },
+  "secondary_categories": [
+    "D2"
+  ],
+  "domain": "build_ci_pipeline",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 1,
+    "state_management": 1,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "CLI 命令入口更名、默认输出格式切换与版本升级沿源码传递至单元测试、pyproject.toml、CI 流水线及带源码字节 SHA-256 的发布清单，保留清洗逻辑与显式 CSV 参数兼容。"
+}

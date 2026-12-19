@@ -1,0 +1,31 @@
+{
+  "id": "task-033",
+  "author": "lcdmiku",
+  "reviewer": "",
+  "category": "D5",
+  "capability": "接口幂等键、游标分页与局部豁免在服务端代码、OpenAPI 3.1 规范、客户端 SDK 与错误码手册间的四向契约同步",
+  "source": "原创工单微服务全栈契约仓库",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 45
+    }
+  },
+  "secondary_categories": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "domain": "api_contract_repo",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "创建接口幂等保护与列表游标分页限额需同步穿透服务端实现、SDK 签名与异常类、OpenAPI 3.1 Schema 及错误码手册，同时豁免只读统计接口。"
+}

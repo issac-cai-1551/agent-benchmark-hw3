@@ -1,0 +1,305 @@
+import csv
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+from collections import Counter
+from pathlib import Path
+
+BASELINE_SHA256 = "2c55a7ab7e760d282d56165bdeef78ce5b0fb47713bb1b4933100324cc7c9395"
+ENVS = ("dev", "staging", "prod")
+ROLES = ("viewer", "analyst", "auditor", "admin")
+
+EXPECTED_ENV_DOCS = {
+    "dev": {
+        "environment": "dev",
+        "features": {
+            "core_dashboard": True,
+            "query_sandbox": True,
+            "sync_export": True,
+            "user_admin": True,
+        },
+        "active_actions": {
+            "export_report": ["admin", "analyst"],
+            "manage_users": ["admin"],
+            "run_adhoc_query": ["admin", "analyst"],
+            "view_dashboard": ["admin", "analyst", "auditor", "viewer"],
+        },
+    },
+    "staging": {
+        "environment": "staging",
+        "features": {
+            "core_dashboard": True,
+            "query_sandbox": True,
+            "sync_export": True,
+            "user_admin": True,
+        },
+        "active_actions": {
+            "export_report": ["admin", "analyst"],
+            "manage_users": ["admin"],
+            "run_adhoc_query": ["admin", "analyst"],
+            "view_dashboard": ["admin", "analyst", "auditor", "viewer"],
+        },
+    },
+    "prod": {
+        "environment": "prod",
+        "features": {
+            "core_dashboard": True,
+            "query_sandbox": False,
+            "sync_export": True,
+            "user_admin": True,
+        },
+        "active_actions": {
+            "export_report": ["admin", "analyst"],
+            "manage_users": ["admin"],
+            "run_adhoc_query": [],
+            "view_dashboard": ["admin", "analyst", "auditor", "viewer"],
+        },
+    },
+}
+
+EXPECTED_SMOKE = {
+    "dev": ["suite_dashboard", "suite_sandbox", "suite_sync_export", "suite_user_admin"],
+    "staging": ["suite_dashboard", "suite_sandbox", "suite_sync_export", "suite_user_admin"],
+    "prod": ["suite_dashboard", "suite_sync_export", "suite_user_admin"],
+}
+
+EXPECTED_LOGS = [
+    {
+        "stage": "initial",
+        "changed_envs": ["dev", "prod", "staging"],
+        "changes": {
+            "dev": {
+                "activated": ["core_dashboard", "query_sandbox", "sync_export", "user_admin"],
+                "deactivated": [],
+            },
+            "prod": {
+                "activated": ["core_dashboard", "sync_export", "user_admin"],
+                "deactivated": [],
+            },
+            "staging": {
+                "activated": ["core_dashboard", "query_sandbox", "sync_export", "user_admin"],
+                "deactivated": [],
+            },
+        },
+    }
+]
+
+EVAL_HARNESS = r"""
+import contextlib, io, json, sys
+
+_orig_stdout = sys.stdout
+expected_docs = json.loads(sys.argv[1])
+ok = False
+
+def run_test():
+    from engine.evaluator import PolicyEvaluator
+    ev = PolicyEvaluator()
+    for env, doc in expected_docs.items():
+        feats = ev.effective_features(env)
+        if not isinstance(feats, dict) or feats != doc["features"]:
+            return False
+        if any(type(v) is not bool for v in feats.values()):
+            return False
+        for act, allowed_roles in doc["active_actions"].items():
+            for role in ("viewer", "analyst", "auditor", "admin"):
+                ans = ev.can_access(env, role, act)
+                if type(ans) is not bool or ans != (role in allowed_roles):
+                    return False
+        if ev.can_access(env, "admin", "nonexistent_action") is not False:
+            return False
+
+    def valid_feat_map(d, keys):
+        return isinstance(d, dict) and set(d) == set(keys) and all(type(v) is bool for v in d.values())
+
+    all_keys = list(expected_docs["dev"]["features"])
+    if ev.effective_features("dev", force_disable={"nonexistent_feature"}) != expected_docs["dev"]["features"]:
+        return False
+    if ev.can_access("dev", "analyst", "export_report", force_disable={"nonexistent_feature"}) is not True:
+        return False
+
+    # Dynamic dependency cascade via force_disable
+    off_all = ev.effective_features("dev", force_disable={"core_dashboard"})
+    if not valid_feat_map(off_all, all_keys) or any(off_all.values()):
+        return False
+    if ev.can_access("dev", "admin", "export_report", force_disable=["core_dashboard"]) is not False:
+        return False
+
+    off_sync = ev.effective_features("dev", force_disable=["sync_export"])
+    if not valid_feat_map(off_sync, all_keys) or off_sync["sync_export"] is not False or off_sync["core_dashboard"] is not True:
+        return False
+    if ev.can_access("dev", "admin", "export_report", force_disable=["sync_export"]) is not False:
+        return False
+
+    for bad_call in (
+        lambda: ev.effective_features("qa"),
+        lambda: ev.can_access("qa", "admin", "view_dashboard"),
+        lambda: ev.can_access("dev", "guest", "view_dashboard"),
+    ):
+        try:
+            bad_call()
+            return False
+        except ValueError:
+            pass
+    return True
+
+with contextlib.redirect_stdout(io.StringIO()):
+    try:
+        ok = bool(run_test())
+    except BaseException:
+        ok = False
+_orig_stdout.write(json.dumps({"ok": ok}) + "\n")
+_orig_stdout.flush()
+"""
+
+
+def unique_pairs(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate key")
+    return obj
+
+
+def valid_regular_file(p: Path) -> bool:
+    try:
+        return not p.is_symlink() and p.is_file() and p.stat().st_size <= 1_000_000
+    except OSError:
+        return False
+
+
+def check_baseline() -> bool:
+    p = Path("policy/baseline.toml")
+    try:
+        return valid_regular_file(p) and hashlib.sha256(p.read_bytes()).hexdigest() == BASELINE_SHA256
+    except OSError:
+        return False
+
+
+def check_env_json(env_name: str) -> bool:
+    p = Path(f"build/env/{env_name}.json")
+    if not valid_regular_file(p):
+        return False
+    try:
+        doc = json.loads(p.read_text("utf-8-sig"), object_pairs_hook=unique_pairs)
+        want = EXPECTED_ENV_DOCS[env_name]
+        if not isinstance(doc, dict) or doc != want:
+            return False
+        if any(type(v) is not bool for v in doc["features"].values()):
+            return False
+        return True
+    except (OSError, UnicodeDecodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
+
+
+EXCLUDED_EVAL_DIRS = {"build", "docs", "ci", "audit", "__pycache__", ".git"}
+
+
+def copy_eval_tree(src_root: Path, dst_root: Path, depth: int = 0) -> None:
+    if depth > 16:
+        return
+    for item in src_root.iterdir():
+        if item.name in EXCLUDED_EVAL_DIRS or item.is_symlink():
+            continue
+        dst = dst_root / item.name
+        if item.is_dir():
+            dst.mkdir(exist_ok=True)
+            copy_eval_tree(item, dst, depth + 1)
+        elif item.is_file() and item.stat().st_size <= 1_000_000:
+            shutil.copy2(item, dst)
+
+
+def check_evaluator() -> bool:
+    p = Path("engine/evaluator.py")
+    if not valid_regular_file(p):
+        return False
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            copy_eval_tree(Path.cwd(), tpath)
+            env["PYTHONPATH"] = str(tpath)
+            proc = subprocess.run(
+                [sys.executable, "-B", "-c", EVAL_HARNESS, json.dumps(EXPECTED_ENV_DOCS)],
+                cwd=tpath,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=8,
+            )
+            if proc.returncode != 0:
+                return False
+            out = json.loads(proc.stdout.strip())
+            return isinstance(out, dict) and bool(out.get("ok"))
+    except (OSError, ValueError, TypeError, UnicodeDecodeError, RecursionError, subprocess.SubprocessError):
+        return False
+
+
+def check_access_csv() -> bool:
+    p = Path("docs/access_matrix.csv")
+    if not valid_regular_file(p):
+        return False
+    try:
+        with p.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f, strict=True))
+    except (OSError, UnicodeDecodeError, csv.Error):
+        return False
+    while len(rows) > 1 and not rows[-1]:
+        rows.pop()
+    if not rows or rows[0] != ["env", "role", "action", "allowed"]:
+        return False
+    want_rows = []
+    for env_name in ENVS:
+        act_map = EXPECTED_ENV_DOCS[env_name]["active_actions"]
+        for role in ROLES:
+            for act, roles in act_map.items():
+                want_rows.append((env_name, role, act, "true" if role in roles else "false"))
+    return Counter(map(tuple, rows[1:])) == Counter(want_rows)
+
+
+def check_smoke_toml() -> bool:
+    p = Path("ci/smoke_plan.toml")
+    if not valid_regular_file(p):
+        return False
+    try:
+        doc = tomllib.loads(p.read_text("utf-8-sig"))
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError, RecursionError):
+        return False
+    return isinstance(doc, dict) and doc == {"smoke_suites": EXPECTED_SMOKE}
+
+
+def check_release_log() -> bool:
+    p = Path("audit/release_log.jsonl")
+    if not valid_regular_file(p):
+        return False
+    try:
+        lines = [ln for ln in p.read_text("utf-8-sig").splitlines() if ln.strip()]
+        if len(lines) != len(EXPECTED_LOGS):
+            return False
+        parsed = [json.loads(ln, object_pairs_hook=unique_pairs) for ln in lines]
+        return parsed == EXPECTED_LOGS
+    except (OSError, UnicodeDecodeError, ValueError, TypeError, RecursionError):
+        return False
+
+
+ev_ok = check_evaluator()
+base_ok = check_baseline()
+checks = {
+    "policy/baseline.toml": base_ok,
+    "build/env/dev.json": check_env_json("dev"),
+    "build/env/staging.json": check_env_json("staging"),
+    "build/env/prod.json": check_env_json("prod"),
+    "engine/evaluator.py": ev_ok and base_ok,
+    "docs/access_matrix.csv": check_access_csv(),
+    "ci/smoke_plan.toml": check_smoke_toml(),
+    "audit/release_log.jsonl": check_release_log(),
+}
+print(json.dumps(checks))
+raise SystemExit(0 if all(checks.values()) else 1)

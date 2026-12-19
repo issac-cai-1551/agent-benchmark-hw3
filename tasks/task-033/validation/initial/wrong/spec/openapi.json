@@ -1,0 +1,75 @@
+{
+  "openapi": "3.1.0",
+  "info": {"version": "1.0.0", "title": "Ticket Service Contract"},
+  "components": {
+    "schemas": {
+      "CreateTicketBody": {
+        "type": "object",
+        "required": ["priority", "title"],
+        "properties": {"title": {"type": "string"}, "priority": {"type": "string"}}
+      },
+      "CreatedTicketResp": {
+        "type": "object",
+        "required": ["ticket"],
+        "properties": {"ticket": {"type": "object"}}
+      },
+      "PageTicketResp": {
+        "type": "object",
+        "properties": {
+          "items": {"type": "array"},
+          "page": {"type": "integer"},
+          "per_page": {"type": "integer"},
+          "total": {"type": "integer"}
+        }
+      },
+      "StatsResp": {
+        "type": "object",
+        "properties": {
+          "total": {"type": "integer"},
+          "by_status": {"type": "object"},
+          "by_priority": {"type": "object"}
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/tickets": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CreateTicketBody"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CreatedTicketResp"}}}
+          },
+          "400": {"description": "Bad request"}
+        }
+      },
+      "get": {
+        "parameters": [
+          {"in": "query", "name": "per_page", "schema": {"type": "integer"}},
+          {"in": "query", "name": "page", "schema": {"type": "integer"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PageTicketResp"}}}
+          },
+          "400": {"description": "Invalid page"}
+        }
+      }
+    },
+    "/v1/tickets/stats": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Stats",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/StatsResp"}}}
+          }
+        }
+      }
+    }
+  }
+}

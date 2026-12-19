@@ -1,0 +1,5 @@
+# Compiled smoke suites
+[smoke_suites]
+prod = ["suite_async_worker", "suite_audit_export", "suite_batch_export_v2", "suite_dashboard", "suite_user_admin"]
+dev = ["suite_async_worker", "suite_audit_export", "suite_batch_export_v2", "suite_dashboard", "suite_sandbox", "suite_user_admin"]
+staging = ["suite_async_worker", "suite_audit_export", "suite_batch_export_v2", "suite_dashboard", "suite_sandbox", "suite_user_admin"]

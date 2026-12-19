@@ -1,0 +1,30 @@
+{
+  "id": "task-031",
+  "author": "lcdmiku",
+  "reviewer": "",
+  "category": "D5",
+  "capability": "服务隔离改造在网关路由、进程守护、健康拨测与防火墙规则间的链路同步",
+  "source": "原创多服务基础设施拓扑",
+  "budgets": {
+    "initial": {
+      "max_steps": 40
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D2",
+    "D3"
+  ],
+  "domain": "infra_gateway_config",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "支付服务改为仅限订单服务内网访问并调大超时后，沿调用依赖链级联影响上游网关超时、守护进程顺序、拨测模式与防火墙放行表，其余组件保留原状。"
+}

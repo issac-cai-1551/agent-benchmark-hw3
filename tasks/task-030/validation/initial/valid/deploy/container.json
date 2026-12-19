@@ -1,0 +1,21 @@
+{
+  "secret_env": [],
+  "env": {
+    "WORKERS": "4",
+    "LOG_LEVEL": "INFO",
+    "HEALTH_PATH": "/healthz",
+    "DB_PASSWORD": "dev-local-pass",
+    "DB_HOST": "db.internal",
+    "APP_PORT": "8000",
+    "ADMIN_PORT": "8000"
+  },
+  "healthcheck": {
+    "path": "/healthz",
+    "port": 8000
+  },
+  "ports": [8000],
+  "run_as_user": "root",
+  "workdir": "/opt/ledger",
+  "image_base": "python:3.12-slim",
+  "service": "ledger-api"
+}

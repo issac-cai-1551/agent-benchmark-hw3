@@ -1,0 +1,2 @@
+error_code,http_status,retryable,endpoint
+NOT_FOUND,404,false,*

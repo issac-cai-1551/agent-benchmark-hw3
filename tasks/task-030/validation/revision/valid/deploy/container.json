@@ -1,0 +1,17 @@
+{
+  "secret_env": ["DB_PASSWORD"],
+  "env": {
+    "DB_HOST": "db.internal",
+    "WORKERS": "4",
+    "LOG_LEVEL": "INFO",
+    "HEALTH_PATH": "/readyz",
+    "ADMIN_PORT": "8081",
+    "APP_PORT": "8080"
+  },
+  "healthcheck": {"path": "/readyz", "port": 8081},
+  "ports": [8080, 8081],
+  "run_as_user": "ledger:10001",
+  "workdir": "/opt/ledger",
+  "image_base": "python:3.12-slim",
+  "service": "ledger-api"
+}

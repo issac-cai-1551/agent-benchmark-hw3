@@ -1,0 +1,17 @@
+{
+  "package": "cleaner",
+  "version": "1.1.0",
+  "cli_name": "dclean",
+  "entrypoint": "cleaner.cli:main",
+  "default_format": "jsonl",
+  "files": {
+    "src/cleaner/__init__.py": {
+      "sha256": "ad941a3f83b47f306b56cd644aa87b01909350613f0614fba704cc4a30282e94",
+      "size": 48
+    },
+    "src/cleaner/cli.py": {
+      "sha256": "f245ac4ca6ccdf8fb55325d932931ee6d3dbab326b75ccd2c4464825536b34a2",
+      "size": 1159
+    }
+  }
+}

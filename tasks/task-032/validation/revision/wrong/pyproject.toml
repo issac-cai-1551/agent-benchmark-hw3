@@ -1,0 +1,7 @@
+[project]
+requires-python = ">=3.11"
+version = "1.1.0"
+name = "cleaner"
+
+[project.scripts]
+dclean = "cleaner.cli:main"

@@ -1,0 +1,32 @@
+{
+  "active_actions": {
+    "batch_export_v2": [
+      "admin"
+    ],
+    "export_audit_log": [
+      "admin",
+      "auditor"
+    ],
+    "export_report": [],
+    "manage_users": [
+      "admin"
+    ],
+    "run_adhoc_query": [],
+    "view_dashboard": [
+      "admin",
+      "analyst",
+      "auditor",
+      "viewer"
+    ]
+  },
+  "features": {
+    "async_worker": true,
+    "audit_log_export": true,
+    "batch_export_v2": true,
+    "core_dashboard": true,
+    "query_sandbox": false,
+    "sync_export": false,
+    "user_admin": true
+  },
+  "environment": "prod"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "task-030",
+  "author": "lcdmiku",
+  "reviewer": "",
+  "category": "D5",
+  "capability": "容器化部署参数变更在 Dockerfile、编排清单与环境变量模板间的同步",
+  "source": "原创微服务部署配置",
+  "budgets": {
+    "initial": {
+      "max_steps": 35
+    },
+    "revision": {
+      "max_steps": 25
+    }
+  },
+  "secondary_categories": [
+    "D1",
+    "D2"
+  ],
+  "domain": "container_deployment",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 0,
+    "impact_scope": 1,
+    "constraint_complexity": 0,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "非特权运行、业务与探针端口分离及敏感密码外置直接同步至三份异构部署产物，其余默认配置保留。"
+}

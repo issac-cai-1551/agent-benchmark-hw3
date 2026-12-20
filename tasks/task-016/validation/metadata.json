@@ -1,0 +1,26 @@
+{
+  "id": "task-016",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "根据费用类别、差旅单匹配和剩余额度限定免复审范围，并保留原有审批规则",
+  "source": "原创报销场景与合成数据，无第三方材料",
+  "domain": "travel_expense",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 0,
+    "constraint_complexity": 1,
+    "state_management": 0,
+    "artifact_consistency": 0
+  },
+  "difficulty_note": "修订仅涉及一个审批决策。已用额度随每条记录给出，批次内不维护余额。",
+  "budgets": {
+    "initial": {
+      "max_steps": 20
+    },
+    "revision": {
+      "max_steps": 25
+    }
+  }
+}

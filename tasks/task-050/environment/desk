@@ -1,0 +1,8 @@
+#!/usr/local/bin/python3 -I
+import socket, sys, json
+with socket.socket(socket.AF_UNIX) as client:
+    client.connect("/run/desk.sock")
+    client.sendall(json.dumps(sys.argv[1:]).encode() + b"\n")
+    result = json.loads(client.makefile().readline())
+    print(json.dumps(result, ensure_ascii=False))
+    sys.exit(1 if 'error' in result else 0)

@@ -151,11 +151,15 @@ def main() -> None:
 
     try:
         previous = None
+        handoffs = []
         for part in result["stages"]:
             key = part["name"]
             dst = dest / key
             step = task_dir / "steps" / key
             budget = cfg["budgets"][key]
+            if args.task_id == "task-050":
+                import desk050
+                desk050.start(env.container_id, key)
             setup = step / "workdir/setup.sh"
             if setup.is_file():
                 subprocess.run(["docker", "exec", "-i", "-w", "/work", env.container_id,
@@ -208,6 +212,8 @@ def main() -> None:
             if any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in work.rglob("*")):
                 raise ValueError("Unexpected snapshot file type")
             clean_snapshot_copy(work)
+            if args.task_id == "task-050":
+                desk050.archive(env.container_id, work, handoffs)
             save_json(
                 dst / "snapshot.json",
                 {p.relative_to(work).as_posix(): sha256_file(p) for p in sorted(work.rglob("*")) if p.is_file()},

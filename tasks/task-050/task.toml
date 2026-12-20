@@ -1,0 +1,27 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+[task]
+name = "hw3/task-050"
+version = "1.0.0"
+[environment]
+network_mode = "none"
+
+[[steps]]
+name = "intake"
+[steps.agent]
+timeout_sec = 900.0
+
+[[steps]]
+name = "dispatch"
+[steps.agent]
+timeout_sec = 900.0
+
+[[steps]]
+name = "reroute"
+[steps.agent]
+timeout_sec = 900.0
+
+[[steps]]
+name = "cutoff"
+[steps.agent]
+timeout_sec = 900.0

@@ -1,0 +1,90 @@
+{
+  "periods": [
+    {
+      "stage": "intake",
+      "cases": {
+        "A": {
+          "state": "QUEUE",
+          "sku": "RED",
+          "units": 0
+        },
+        "B": {
+          "state": "READY",
+          "sku": "RED",
+          "units": 0
+        },
+        "C": {
+          "state": "READY",
+          "sku": null,
+          "units": 0
+        },
+        "D": {
+          "state": "READY",
+          "sku": null,
+          "units": 0
+        },
+        "E": {
+          "state": "READY",
+          "sku": "BLUE",
+          "units": 0
+        },
+        "F": {
+          "state": "WAIT",
+          "sku": "GOLD",
+          "units": 0
+        },
+        "G": {
+          "state": "READY",
+          "sku": null,
+          "units": 0
+        },
+        "H": {
+          "state": "READY",
+          "sku": "BLUE",
+          "units": 0
+        }
+      },
+      "ledger": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0
+        ],
+        "D": [
+          0,
+          0
+        ],
+        "E": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "H": [
+          0,
+          0
+        ]
+      },
+      "moves": []
+    }
+  ],
+  "orders": null,
+  "inputs": {
+    "inbox.json": "26cd47daf47c0c743c652c9789460cba2f11f059ee65a2790f350e33ddbae5f6",
+    "orders.csv": "6d3d24a9e184f9adf51396f3a118d773674c7e3696bb3f493c2ba8e49723d5fa",
+    "handbook.md": "87b0c1d19011b0caca9d8cefd59aac75d5c0cca0924178f94b8071cc2d99db2d"
+  }
+}

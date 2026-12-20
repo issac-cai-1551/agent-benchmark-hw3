@@ -1,0 +1,73 @@
+{
+  "events": [
+    [
+      "dispatch",
+      "dispatch_01_reserve_E",
+      "reserve",
+      "E",
+      "BLUE"
+    ],
+    [
+      "dispatch",
+      "dispatch_02_reserve_H",
+      "reserve",
+      "H",
+      "BLUE"
+    ],
+    [
+      "dispatch",
+      "dispatch_03_reserve_F",
+      "reserve",
+      "F",
+      "GOLD"
+    ],
+    [
+      "dispatch",
+      "dispatch_04_reserve_B",
+      "reserve",
+      "B",
+      "RED"
+    ],
+    [
+      "dispatch",
+      "dispatch_05_ship_B",
+      "ship",
+      "B",
+      "RED"
+    ],
+    [
+      "dispatch",
+      "dispatch_06_card_C",
+      "card",
+      "C",
+      "2667"
+    ],
+    [
+      "dispatch",
+      "dispatch_07_gift_C",
+      "gift",
+      "C",
+      "667"
+    ],
+    [
+      "dispatch",
+      "dispatch_08_card_G",
+      "card",
+      "G",
+      "300"
+    ],
+    [
+      "dispatch",
+      "dispatch_09_gift_G",
+      "gift",
+      "G",
+      "100"
+    ]
+  ],
+  "history": [
+    {
+      "cases": "{\n  \"A\": {\"state\": \"QUEUE\", \"sku\": \"RED\", \"units\": 0},\n  \"B\": {\"state\": \"READY\", \"sku\": \"RED\", \"units\": 0},\n  \"C\": {\"state\": \"READY\", \"sku\": null, \"units\": 0},\n  \"D\": {\"state\": \"READY\", \"sku\": null, \"units\": 0},\n  \"E\": {\"state\": \"READY\", \"sku\": \"BLUE\", \"units\": 0},\n  \"F\": {\"state\": \"WAIT\", \"sku\": \"GOLD\", \"units\": 0},\n  \"G\": {\"state\": \"READY\", \"sku\": null, \"units\": 0},\n  \"H\": {\"state\": \"READY\", \"sku\": \"BLUE\", \"units\": 0}\n}\n",
+      "ledger": "line,card,gift\nA,0,0\nB,0,0\nC,0,0\nD,0,0\nE,0,0\nF,0,0\nG,0,0\nH,0,0\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+task-050 hard 10/10
+intake reference OK
+intake valid OK
+intake wrong OK
+intake empty OK
+dispatch reference OK
+dispatch valid OK
+dispatch wrong OK
+dispatch empty OK
+reroute reference OK
+reroute valid OK
+reroute wrong OK
+reroute empty OK
+cutoff reference OK
+cutoff valid OK
+cutoff wrong OK
+cutoff empty OK
+sha256:2283481c321454aaf0a3c501dece280cef8299d178305c88afc9553eebb94b60
+intake PASS 1 handoffs 0 operations
+dispatch PASS 2 handoffs 9 operations
+reroute PASS 3 handoffs 8 operations
+cutoff PASS 4 handoffs 5 operations

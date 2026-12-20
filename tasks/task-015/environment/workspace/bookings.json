@@ -1,0 +1,16 @@
+[
+  {
+    "id": "during",
+    "venue": "HALL-A",
+    "starts_at": "2026-12-20T10:00:00Z",
+    "ends_at": "2026-12-20T11:00:00Z",
+    "cancelled_at": "2026-12-20T08:00:00Z"
+  },
+  {
+    "id": "exact_day",
+    "venue": "HALL-B",
+    "starts_at": "2026-12-20T10:00:00Z",
+    "ends_at": "2026-12-20T11:00:00Z",
+    "cancelled_at": "2026-12-19T10:00:00Z"
+  }
+]

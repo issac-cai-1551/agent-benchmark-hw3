@@ -1,0 +1,25 @@
+{
+  "id": "task-015",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "将停馆免扣费限制在受影响预约，并保留常规收费和原命令接口",
+  "source": "原创场景与合成预约数据，无第三方材料",
+  "domain": "venue_booking",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 0,
+    "constraint_complexity": 1,
+    "state_management": 0,
+    "artifact_consistency": 0
+  },
+  "budgets": {
+    "initial": {
+      "max_steps": 20
+    },
+    "revision": {
+      "max_steps": 25
+    }
+  }
+}

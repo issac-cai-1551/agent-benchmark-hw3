@@ -1,0 +1,29 @@
+{
+  "id": "task-017",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "限定提前结算和暂停通知的适用范围，并保留实际付款历史",
+  "source": "原创场景和合成数据，无第三方材料",
+  "domain": "merchant_settlement",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 0
+  },
+  "difficulty_note": "排期须综合商户资料、提前安排、暂停通知和付款记录。暂停对原批次和入账窗均有限定，已付款交易保留实际结算日。",
+  "budgets": {
+    "initial": {
+      "max_steps": 25
+    },
+    "revision": {
+      "max_steps": 35
+    },
+    "suspension": {
+      "max_steps": 40
+    }
+  }
+}

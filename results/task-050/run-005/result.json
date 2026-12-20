@@ -1,0 +1,53 @@
+{
+  "task_id": "task-050",
+  "task_version": "1.0.1",
+  "run_id": "run-005",
+  "runner": "mini-docker",
+  "status": "PASS",
+  "reward": 1,
+  "primary": false,
+  "task_commit": "ff54ea1bfd1b59d1ff1dc85d0c662ec5288a223a",
+  "duration_sec": 367.722,
+  "input_tokens": 1427318,
+  "output_tokens": 61179,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "intake",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "intake/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 4,
+      "duration_sec": 51.469
+    },
+    {
+      "name": "dispatch",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "dispatch/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 11,
+      "duration_sec": 123.108
+    },
+    {
+      "name": "reroute",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "reroute/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 11,
+      "duration_sec": 97.28
+    },
+    {
+      "name": "cutoff",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "cutoff/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 10,
+      "duration_sec": 95.865
+    }
+  ]
+}

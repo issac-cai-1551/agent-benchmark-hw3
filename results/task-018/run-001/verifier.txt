@@ -1,0 +1,3 @@
+initial 0 All billing checkpoints passed
+revision 0 All billing checkpoints passed
+reconcile 0 All billing checkpoints passed

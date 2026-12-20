@@ -1,0 +1,11 @@
+[
+  {
+    "type": "cancel",
+    "event_id": "e-1",
+    "booking_id": "court-1",
+    "venue": "A",
+    "starts_at": "2026-12-20T10:00:00Z",
+    "ends_at": "2026-12-20T12:00:00Z",
+    "cancelled_at": "2026-12-20T08:00:00Z"
+  }
+]

@@ -1,0 +1,7 @@
+initial 0 ordinary threshold: OK
+empty batch: OK
+revision 0 ordinary threshold: OK
+empty batch: OK
+approval scope: OK
+empty approval list: OK
+reordered exports with reduced approval: OK

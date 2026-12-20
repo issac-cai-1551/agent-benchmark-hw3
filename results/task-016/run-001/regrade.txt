@@ -1,0 +1,22 @@
+task-016 1.0.0, run-001, revision
+Task commit: 551ccac09e86681540bea807cbbf80ed223bbe75
+
+The runner originally recorded initial PASS, revision FAIL and primary=true.
+The unchanged verifier.txt records the revision's first review.py process
+exiting with -11 (SIGSEGV). The other four revision cases passed.
+
+Regraded the saved revision workspace with the same verifier and the same
+python:3.12-slim-bookworm image tag in a fresh offline container. Copied the
+mounted read-only snapshot into /tmp/work and ran python -I /grader/verify.py
+three times. Each invocation exited 0 and returned the following output:
+
+ordinary threshold: OK
+empty batch: OK
+approval scope: OK
+empty approval list: OK
+reordered exports with reduced approval: OK
+
+The transient child-process crash made the original grading invalid. Preserve
+the original evidence, classify run-001 as ENV_ERROR, and exclude it from
+primary statistics. Regrading the snapshot calls no model and does not replace
+an independent baseline attempt.

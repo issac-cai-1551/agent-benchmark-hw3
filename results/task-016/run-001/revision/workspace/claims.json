@@ -1,0 +1,16 @@
+[
+  {
+    "id": "C-01",
+    "employee_id": "E-17",
+    "trip_id": "T-42",
+    "category": "lodging",
+    "amount_cents": 67500
+  },
+  {
+    "id": "C-02",
+    "employee_id": "E-17",
+    "trip_id": "T-42",
+    "category": "rail",
+    "amount_cents": 50000
+  }
+]

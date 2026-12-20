@@ -1,0 +1,29 @@
+{
+  "id": "task-018",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "通知改版后只更正受影响预约的余额，保留历史流水及其他有效通知",
+  "source": "原创运营场景与合成事件，无第三方材料",
+  "domain": "venue_billing",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "按顺序合并乱序版本，计算重叠通知下各笔费用的真实差额，同时维护不可改写的流水与分笔余额。",
+  "budgets": {
+    "initial": {
+      "max_steps": 30
+    },
+    "revision": {
+      "max_steps": 35
+    },
+    "reconcile": {
+      "max_steps": 50
+    }
+  }
+}

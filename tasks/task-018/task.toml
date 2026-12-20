@@ -1,0 +1,21 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[task]
+name = "hw3/task-018"
+version = "1.0.0"
+
+[[steps]]
+name = "initial"
+[steps.agent]
+timeout_sec = 480.0
+
+[[steps]]
+name = "revision"
+[steps.agent]
+timeout_sec = 540.0
+
+[[steps]]
+name = "reconcile"
+[steps.agent]
+timeout_sec = 720.0

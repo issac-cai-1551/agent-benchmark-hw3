@@ -1,0 +1,84 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def at(day, hour):
+    return f"2026-12-{day:02d}T{hour:02d}:00:00Z"
+
+
+def cancellation(name, venue="A", start=10, end=12, early=False):
+    return dict(type="cancel", event_id=f"cancel-{name}", booking_id=name, venue=venue,
+                starts_at=at(20, start), ends_at=at(20, end),
+                cancelled_at=at(19 if early else 20, start if early else start - 1))
+
+
+def closure(event_id, name, version=1, active=True, venue="A", start=9, end=11):
+    return dict(type="closure", event_id=event_id, notice_id=name, version=version,
+                active=active, venue=venue, starts_at=at(20, start), ends_at=at(20, end))
+
+
+def expected(entries):
+    balances = {}
+    rows = []
+    for event_id, booking_id, delta in entries:
+        rows.append(dict(event_id=event_id, booking_id=booking_id, delta_cents=delta))
+        balances[booking_id] = balances.get(booking_id, 0) + delta
+    return {"entries": rows, "balances": balances}
+
+
+def call(script, work, *args):
+    completed = subprocess.run([sys.executable, "-I", str(script), *args], cwd=work,
+                               capture_output=True, timeout=5)
+    if completed.returncode < 0:
+        raise RuntimeError(f"billing.py terminated by signal {-completed.returncode}")
+    if completed.returncode:
+        raise ValueError(f"{args[0]} exited {completed.returncode}")
+    return completed.stdout
+
+
+def checkpoint(script, work, events, entries):
+    batch = work / "incoming.json"
+    raw = json.dumps(events).encode()
+    batch.write_bytes(raw)
+    call(script, work, "apply", "state", batch.name)
+    if not batch.is_file() or batch.read_bytes() != raw:
+        raise ValueError("event input changed")
+    actual = json.loads(call(script, work, "report", "state"))
+    if actual != expected(entries):
+        raise ValueError(f"expected {expected(entries)!r}, got {actual!r}")
+
+
+def scenario(script, work):
+    late, early = cancellation("late"), cancellation("early", early=True)
+    checkpoint(script, work, [], [])
+    checkpoint(script, work, [late, early, late], [
+        ("cancel-late", "late", 3000), ("cancel-early", "early", 0),
+    ])
+    checkpoint(script, work, [early, late], [
+        ("cancel-late", "late", 3000), ("cancel-early", "early", 0),
+    ])
+
+
+def main():
+    script = Path("billing.py").resolve()
+    if not script.is_file():
+        print("Missing billing.py")
+        return 1
+    try:
+        with TemporaryDirectory() as directory:
+            scenario(script, Path(directory))
+    except (ValueError, subprocess.TimeoutExpired) as error:
+        print(error)
+        return 1
+    except (OSError, RuntimeError) as error:
+        print(f"Grading error: {error}")
+        return 2
+    print("All billing checkpoints passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

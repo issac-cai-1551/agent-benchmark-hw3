@@ -1,0 +1,7 @@
+initial 0 standard fees: OK
+empty bookings: OK
+revision 0 standard fees: OK
+empty bookings: OK
+scoped closure exceptions: OK
+no closures: OK
+changed closure windows: OK

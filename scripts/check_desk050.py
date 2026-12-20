@@ -7,7 +7,7 @@ import tempfile
 from desk050 import archive, start
 
 task = Path("tasks/task-050").resolve()
-image = "hw3-task050:v1"
+image = "hw3-task050:v101"
 subprocess.run(["docker", "build", "-q", "-t", image, task / "environment"], check=True)
 cid = subprocess.check_output(["docker", "run", "-d", "--rm", "--network=none",
                                image, "sleep", "900"], text=True).strip()

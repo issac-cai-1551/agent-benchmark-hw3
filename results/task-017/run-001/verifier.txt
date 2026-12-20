@@ -1,0 +1,16 @@
+initial 0 regular batches: OK
+empty batch: OK
+revision 0 regular batches: OK
+empty batch: OK
+holiday scope: OK
+no plans: OK
+rescheduled cutoff and changed membership: OK
+suspension 0 regular batches: OK
+empty batch: OK
+holiday scope: OK
+no plans: OK
+rescheduled cutoff and changed membership: OK
+paid and unpaid twins: OK
+suspension without paid history: OK
+paid history without a calendar: OK
+changed calendar keeps paid date: OK

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "TX-1",
+    "merchant_id": "A",
+    "posted_on": "2026-12-21"
+  },
+  {
+    "id": "TX-2",
+    "merchant_id": "B",
+    "posted_on": "2026-12-25"
+  },
+  {
+    "id": "TX-3",
+    "merchant_id": "B",
+    "posted_on": "2026-12-26"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "capacity": [
+    1,
+    2,
+    1,
+    1
+  ],
+  "jobs": [
+    {
+      "id": "a",
+      "user": "U",
+      "ready": 0,
+      "due": 2,
+      "value": 4,
+      "urgent": false
+    },
+    {
+      "id": "b",
+      "user": "U",
+      "ready": 1,
+      "due": 3,
+      "value": 8,
+      "urgent": true
+    },
+    {
+      "id": "c",
+      "user": "V",
+      "ready": 0,
+      "due": 1,
+      "value": 7,
+      "urgent": false
+    }
+  ]
+}

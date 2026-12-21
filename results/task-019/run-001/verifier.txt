@@ -1,0 +1,7 @@
+initial 0 age boundary and out-of-order queries: OK
+empty: OK
+revision 0 knowledge horizon and overlapping holds: OK
+no holds: OK
+amendments 0 partial withdrawal with independent holds: OK
+overlapping amendments for different documents: OK
+no amendments: OK

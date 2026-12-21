@@ -1,0 +1,70 @@
+{
+  "warehouses": [
+    {
+      "id": "A",
+      "stock": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "id": "B",
+      "stock": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "id": "C",
+      "stock": {
+        "x": 1,
+        "y": 0
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "E",
+      "home": "A",
+      "items": {
+        "x": 1,
+        "y": 1
+      },
+      "value": 8,
+      "alternates": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "N",
+      "home": "A",
+      "items": {
+        "x": 2,
+        "y": 1
+      },
+      "value": 12,
+      "alternates": []
+    },
+    {
+      "id": "F",
+      "home": "B",
+      "items": {
+        "x": 1
+      },
+      "value": 4,
+      "alternates": [
+        "C"
+      ]
+    },
+    {
+      "id": "G",
+      "home": "B",
+      "items": {
+        "y": 1
+      },
+      "value": 2,
+      "alternates": []
+    }
+  ]
+}

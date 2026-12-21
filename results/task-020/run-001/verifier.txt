@@ -1,0 +1,6 @@
+initial 0 no split: OK
+revision 0 scope and preferred home: OK
+optimize 0 greedy trap: OK
+locked capacity and partial rejection: OK
+zero value still counts: OK
+cross-warehouse tie follows home: OK

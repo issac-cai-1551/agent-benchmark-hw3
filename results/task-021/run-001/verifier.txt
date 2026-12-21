@@ -1,0 +1,10 @@
+initial 0 priority is input order: OK
+empty: OK
+revision 0 strict pause blocks an urgent notification at its only slot: OK
+scoped pause: OK
+strict pause wins on overlap: OK
+recovery 0 joint capacity, cooldown and paused history: OK
+zero-value and lexicographic ties: OK
+future history blocks earlier slot: OK
+strict overlap: OK
+empty: OK

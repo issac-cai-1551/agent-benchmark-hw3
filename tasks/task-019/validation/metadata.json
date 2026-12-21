@@ -1,0 +1,29 @@
+{
+  "id": "task-019",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "在双时间线和部分追溯撤回下重建局部归档例外",
+  "source": "原创场景与合成数据，无第三方材料",
+  "domain": "records_retention",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "同时重建业务日期与当时所知的归档决定。局部撤回只覆盖指定文档、通知和生效日，旧通知在其余范围内仍可能生效。",
+  "budgets": {
+    "initial": {
+      "max_steps": 35
+    },
+    "revision": {
+      "max_steps": 50
+    },
+    "amendments": {
+      "max_steps": 65
+    }
+  }
+}

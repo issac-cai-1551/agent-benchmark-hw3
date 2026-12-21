@@ -1,0 +1,29 @@
+{
+  "id": "task-021",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "按收件人限制紧急通知豁免，在既有发送和冷却约束下全局调度",
+  "source": "原创场景与合成数据，无第三方材料",
+  "domain": "notification_delivery",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "给定有限容量、已发历史和收件人间隔，求满足暂停例外的唯一最优补发计划。紧急通知只能穿过明确允许它的暂停窗口。",
+  "budgets": {
+    "initial": {
+      "max_steps": 35
+    },
+    "revision": {
+      "max_steps": 50
+    },
+    "recovery": {
+      "max_steps": 65
+    }
+  }
+}

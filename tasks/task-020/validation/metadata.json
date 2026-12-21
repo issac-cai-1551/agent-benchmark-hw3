@@ -1,0 +1,29 @@
+{
+  "id": "task-020",
+  "author": "adam",
+  "reviewer": "",
+  "category": "D3",
+  "capability": "同时满足局部跨仓权限、已锁定订单和全局多目标最优分配",
+  "source": "原创场景与合成数据，无第三方材料",
+  "domain": "inventory_allocation",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "整单分配只允许同一仓库供货。尽量提高总业务价值，并在保留已承诺预留的条件下确定唯一最优方案。",
+  "budgets": {
+    "initial": {
+      "max_steps": 35
+    },
+    "revision": {
+      "max_steps": 50
+    },
+    "optimize": {
+      "max_steps": 65
+    }
+  }
+}

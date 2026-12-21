@@ -1,0 +1,170 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+CASES = json.loads(r"""
+[
+  [
+    "no split",
+    {
+      "warehouses": [
+        {
+          "id": "A",
+          "stock": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "id": "B",
+          "stock": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "id": "C",
+          "stock": {
+            "x": 1,
+            "y": 0
+          }
+        }
+      ],
+      "orders": [
+        {
+          "id": "E",
+          "home": "A",
+          "items": {
+            "x": 1,
+            "y": 1
+          },
+          "value": 8,
+          "alternates": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "id": "N",
+          "home": "A",
+          "items": {
+            "x": 2,
+            "y": 1
+          },
+          "value": 12,
+          "alternates": []
+        },
+        {
+          "id": "F",
+          "home": "B",
+          "items": {
+            "x": 1
+          },
+          "value": 4,
+          "alternates": [
+            "C"
+          ]
+        },
+        {
+          "id": "G",
+          "home": "B",
+          "items": {
+            "y": 1
+          },
+          "value": 2,
+          "alternates": []
+        }
+      ]
+    },
+    {
+      "assignments": [
+        {
+          "id": "E",
+          "warehouse": "A"
+        },
+        {
+          "id": "N",
+          "warehouse": null
+        },
+        {
+          "id": "F",
+          "warehouse": "B"
+        },
+        {
+          "id": "G",
+          "warehouse": "B"
+        }
+      ],
+      "stock": {
+        "A": {
+          "x": 1,
+          "y": 0
+        },
+        "B": {
+          "x": 0,
+          "y": 0
+        },
+        "C": {
+          "x": 1,
+          "y": 0
+        }
+      }
+    }
+  ]
+]
+""")
+
+
+def check(script, case):
+    name, payload, expected = case
+    raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    with TemporaryDirectory() as temporary:
+        workspace = Path(temporary)
+        input_path = workspace / "batch.json"
+        input_path.write_bytes(raw)
+        try:
+            completed = subprocess.run(
+                [sys.executable, "-I", str(script), str(input_path)],
+                cwd=workspace, capture_output=True, timeout=15,
+            )
+        except subprocess.TimeoutExpired:
+            print(f"{name}: command exceeded 15 seconds")
+            return False
+        if completed.returncode < 0:
+            raise RuntimeError(f"{name}: child terminated by signal {-completed.returncode}")
+        if completed.returncode:
+            print(f"{name}: exit code {completed.returncode}")
+            return False
+        try:
+            actual = json.loads(completed.stdout)
+        except ValueError as error:
+            print(f"{name}: invalid JSON: {error}")
+            return False
+        if not input_path.is_file() or input_path.read_bytes() != raw:
+            print(f"{name}: input changed")
+            return False
+    if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
+        print(f"{name}: expected {expected!r}; got {actual!r}")
+        return False
+    print(f"{name}: OK")
+    return True
+
+
+def main():
+    script = Path("solution.py").resolve()
+    if not script.is_file():
+        print("Missing solution.py")
+        return 1
+    try:
+        checks = [check(script, case) for case in CASES]
+    except (OSError, RuntimeError) as error:
+        print(f"Grading error: {error}")
+        return 2
+    return 0 if all(checks) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

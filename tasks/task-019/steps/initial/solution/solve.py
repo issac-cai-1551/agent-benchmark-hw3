@@ -1,0 +1,4 @@
+from pathlib import Path
+
+
+Path('solution.py').write_text("import json\nimport sys\nfrom pathlib import Path\n\n\ndef classify(payload):\n    results = []\n    documents = sorted(payload[\"documents\"], key=lambda record: record[\"id\"])\n    for query in payload[\"queries\"]:\n        day = query[\"day\"]\n        known = query[\"known\"]\n        rows = []\n        for document in documents:\n            doc_id = document[\"id\"]\n            selected = {}\n            active = sorted(hold for hold, row in selected.items() if row[\"enabled\"])\n            archive = day - document[\"created\"] >= 30 and not active\n            rows.append({\"id\": doc_id, \"archive\": archive, \"holds\": active})\n        results.append(rows)\n    return results\n\n\nif __name__ == \"__main__\":\n    print(json.dumps(classify(json.loads(Path(sys.argv[1]).read_text(encoding=\"utf-8\")))))\n", encoding='utf-8')

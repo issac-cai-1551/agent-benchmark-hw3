@@ -1,0 +1,14 @@
+{
+  "documents": [
+    {
+      "id": "A",
+      "created": 0
+    }
+  ],
+  "queries": [
+    {
+      "day": 30,
+      "known": 0
+    }
+  ]
+}

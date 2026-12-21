@@ -3,6 +3,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -17,11 +18,18 @@ def same(a, b):
     return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
 
 
+def cents(value):
+    # int() alone accepts Python-specific digit separators.
+    if not re.fullmatch(r"[+-]?[0-9]+", value.strip()):
+        raise ValueError("not integer cents")
+    return int(value)
+
+
 def ledger(text):
-    rows = csv.reader(io.StringIO(text))
+    rows = csv.reader(io.StringIO(text, newline=""), strict=True)
     if next(rows, None) != ["line", "card", "gift"]:
         raise ValueError("bad header")
-    return unique([(line, [int(card), int(gift)]) for line, card, gift in rows])
+    return unique([(line, [cents(card), cents(gift)]) for line, card, gift in rows])
 
 
 def load(name):
@@ -37,6 +45,11 @@ try:
     audit = load("_audit.json")
     events = audit["events"]
     history = audit["history"]
+    # Legacy exports contain only the two reports. Their source snapshots
+    # are checked separately by audit050.py against the original grader.
+    if "archive_format" in audit:
+        checks["inputs"] = checks["inputs"] and audit["archive_format"] == 2 and all(
+            entry["inputs"] == spec["inputs"] for entry in history)
     checks["archive_count"] = len(history) == len(periods) - 1
     checks["event_shape"] = all(type(e) is list and len(e) == 5 and
                                 all(type(x) is str and x for x in e) for e in events)

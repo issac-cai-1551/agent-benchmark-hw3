@@ -34,3 +34,20 @@ P 表示 PASS，F 表示 FAIL，T 表示框架报告 TIMEOUT。每行链接到�
 从含两版提交历史的仓库根目录执行 bash scripts/replay050.sh。脚本提取各版本原始题面与验收器，在断网 Docker 中核对 24 个阶段的原判、轨迹、快照哈希、历史交接、事件前缀和分摊。002 的一次无工具响应被框架包装成带响应 ID 和用量的纠错消息，审计时按一次调用计入。执行 python3 scripts/scope050.py 和 python3 scripts/scope050.py run-004 run-005 run-006 可复现时间口径对照，不改变官方成绩。
 
 工具后端是串行模拟器，未评估跨进程竞争与真实支付系统故障。仅首次退款模拟丢回执。未验证所有可能的等价提交，尚需非作者交叉审核。建议将本题作为任务歧义修订和副作用核验案例，勿因新版通过率高而向旧记录追加验收条件。
+
+## 发布前验收复核 · v1.0.1 / grader-r2
+
+保留题面版本 1.0.1 以及 ff54ea1 下的首次验收实现，单独记录验收修订。复现实验原判用 `bash scripts/replay050.sh`，该命令按两版历史提交取文件。复查当前验收器用下方命令。两种路径下 004–006 的逐阶段结果相同，未重新调用模型。原始轨迹、快照和评分日志未改。
+
+* CSV 严格检查未闭合的引号，金额须能表示十进制整数分。原来的宽松解析可接受错误的引号和 Python 数字分隔符。合法行序、JSON 键序均不影响成绩。
+* 旧归档只记录此前各班交接，末班无法判断较早班次的输入文件是否曾在交接时发生改变。新运行器随每次交接归档输入文件摘要，后续阶段复核这些摘要。原六次使用旧归档格式，复评通过每班实际快照逐班核对输入。该检查只覆盖交接时点，不证明班内没有改动后恢复。
+* [定向回归输出](grader-r2.txt)包含 5 个合法对照和 32 个错误副本。它们覆盖格式、每班输入、支付渠道、漏记操作、历史交接和日终待核查记录。测试不保证覆盖所有等价实现。仅信任运行器导出的审计文件，不能将任意提交者自制的 _audit.json 作为正式依据。
+
+```bash
+python3 bench.py check task-050
+python3 scripts/check_desk050.py
+docker run --rm --network none --read-only --tmpfs /tmp:size=256m --cap-drop ALL \
+  -v "$PWD/tasks:/src/tasks:ro" -v "$PWD/results:/src/results:ro" \
+  -v "$PWD/scripts:/src/scripts:ro" -w /src python:3.12-slim-bookworm \
+  sh -ec 'python -IBu scripts/probe050.py && python -IBu scripts/audit050.py'
+```

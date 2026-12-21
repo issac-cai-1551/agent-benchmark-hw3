@@ -1,5 +1,6 @@
 """Offline check for 050. Run from the repository root in a disposable container."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -54,7 +55,12 @@ def review(folder):
         def read(name):
             p = work / name
             return p.read_bytes().decode("utf-8", errors="replace") if p.is_file() else ""
-        history.append(dict(cases=read("cases.json"), ledger=read("ledger.csv")))
+        entry = dict(cases=read("cases.json"), ledger=read("ledger.csv"))
+        if data.get("archive_format") == 2:
+            entry["inputs"] = {name: hashlib.sha256((work / name).read_bytes()).hexdigest()
+                               if (work / name).is_file() else None
+                               for name in ("orders.csv", "handbook.md", "inbox.json")}
+        history.append(entry)
         prior = events
 
 

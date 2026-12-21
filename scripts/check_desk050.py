@@ -68,6 +68,7 @@ try:
             if moves:
                 reject(audit, lambda a: a["events"].pop())
                 reject(audit, lambda a: a["history"][0].update(cases="{}"))
+                reject(audit, lambda a: a["history"][0]["inputs"].update(**{"orders.csv": "changed"}))
                 reject(audit, lambda a: a["events"][0].__setitem__(0, "intake"))
                 reject(audit, lambda a: a["events"][5].__setitem__(4, "999"))
             if stage == "cutoff":

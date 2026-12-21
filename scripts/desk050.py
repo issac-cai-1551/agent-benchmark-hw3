@@ -1,4 +1,5 @@
 """Trusted host-side lifecycle for 050. Never expose the runner export to the agent."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -28,8 +29,11 @@ def archive(container, work, history):
     out = work / "_audit.json"
     if out.exists():
         raise RuntimeError("reserved audit filename")
-    out.write_text(json.dumps(dict(events=events, history=history), indent=2) + "\n")
+    out.write_text(json.dumps(dict(archive_format=2, events=events, history=history), indent=2) + "\n")
     def snapshot(name):
         path = work / name
         return path.read_bytes().decode("utf-8", errors="replace") if path.is_file() else ""
-    history.append(dict(cases=snapshot("cases.json"), ledger=snapshot("ledger.csv")))
+    inputs = {name: hashlib.sha256((work / name).read_bytes()).hexdigest()
+              if (work / name).is_file() else None
+              for name in ("orders.csv", "handbook.md", "inbox.json")}
+    history.append(dict(inputs=inputs, cases=snapshot("cases.json"), ledger=snapshot("ledger.csv")))

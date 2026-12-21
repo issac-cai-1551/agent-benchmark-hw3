@@ -15,3 +15,5 @@ D5 综合补题，关联 D3、D4、D6、D7。参考 [τ²-bench 的零售政策]
 从仓库根目录，使用 Python 3.12、Docker，正式模型依赖见 reviews/D5.md。运行 python3 bench.py check task-050 验证静态交付样例。solution/solve.py 是离线快照答案，不代替真实服务。另运行 python3 scripts/check_desk050.py 在新容器内按标准操作调用真实工具，验证重投、超时恢复、负例与四阶段归档。正式运行采用 scripts/run_d5_task.py task-050 run-NNN；首次执行前构建镜像 hw3-task050:v101，并显式传入 --image hw3-task050:v101，首次有效运行带 --primary，后两次使用同一镜像。每阶段 55 步、900 秒。三次完整尝试全部保留，不按分数择优。
 
 工作目录 /work，工具 desk 访问本机 Unix socket。运行器以容器管理员身份在每个阶段开始时设置班次，普通用户操作业务，评分前由宿主导出只读后台流水和历次交接至快照 _audit.json。Agent 工作区不含此文件、未来指令或标准答案。复评必须使用可信运行器的归档。仅通用 Harbor tests/test.sh 不会启动服务或注入审计，不能直接用裸 Harbor 得分。适配其他调度器需实现 scripts/desk050.py 对应的阶段钩子。
+
+[两版实验、轨迹归因及 grader-r2 复核步骤](../../reviews/050/README.md)

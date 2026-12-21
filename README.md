@@ -24,6 +24,7 @@ python3 bench.py summary
 | 使用自己的方式运行并记录 | [运行与提交指南](docs/results.md) |
 | 可选的容器复测 | [Harbor 指南](docs/harbor.md) |
 | D5 题目与正式实验 | [冻结清单及复现步骤](reviews/D5-freeze.md) |
+| 小组补题 050 | [题面与服务](tasks/task-050/README.md) · [两版实验与验收复核](reviews/050/README.md) |
 | 统一实验条件 | [公共配置 v1.0](configs/baseline.json) |
 | 分工与交付 | [贡献表](CONTRIBUTIONS.md) · [报告提纲](report/outline.md) |
 

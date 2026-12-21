@@ -1,0 +1,28 @@
+{
+  "id": "task-022",
+  "author": "lmy",
+  "reviewer": "",
+  "category": "D4",
+  "capability": "服务超时配置的条件规则推断",
+  "source": "原创合成数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 40
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D1"
+  ],
+  "domain": "service_configuration",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 0,
+    "artifact_consistency": 0
+  }
+}

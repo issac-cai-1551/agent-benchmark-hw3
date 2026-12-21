@@ -1,0 +1,3 @@
+code,message,severity
+4001,missing field,server
+5001,internal error,server

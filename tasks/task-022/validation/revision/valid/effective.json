@@ -1,0 +1,1 @@
+{"queue": {"enabled": true, "max_wait": 66000}, "request_timeout_ms": 60000, "total_retry_window": 6000}

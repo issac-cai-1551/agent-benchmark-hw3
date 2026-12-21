@@ -1,0 +1,33 @@
+{
+  "client.py": "162624a6e2de3f1d6497e68a1d2a7b2406da9eaf7974bbd06f70987183c10a95",
+  "conventions.md": "330e5e9e19923ea452f84f2e2b9d2798fbf655ab84ebaac675f8ffb8673d23fe",
+  "errors.csv": [
+    [
+      "code",
+      "message",
+      "severity"
+    ],
+    [
+      "4001",
+      "missing field",
+      "client"
+    ],
+    [
+      "5001",
+      "internal error",
+      "server"
+    ]
+  ],
+  "spec.json": {
+    "codes": [
+      {
+        "code": 4001,
+        "message": "missing field"
+      },
+      {
+        "code": 5001,
+        "message": "internal error"
+      }
+    ]
+  }
+}

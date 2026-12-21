@@ -1,0 +1,14 @@
+{
+  "compat.md": "bcf3d91f49ead1084cef5e7ea1146e813f6eac8f52f8c66e59aeefb499220ac5",
+  "lock.json": {
+    "meta": {
+      "python_requires": ">=3.10"
+    },
+    "packages": {
+      "flask": "3.0.0",
+      "numpy": "2.1.0",
+      "pandas": "2.1.4"
+    }
+  },
+  "requirements.txt": "50e4b2489e70c3edbfa083c73b6c33d0394a87966bc2db85403d24eb024134b8"
+}

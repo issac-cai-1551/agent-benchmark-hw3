@@ -1,0 +1,42 @@
+{
+  "A": {
+    "state": "HELD",
+    "sku": "BLUE",
+    "units": 0
+  },
+  "B": {
+    "state": "RECALL",
+    "sku": "RED",
+    "units": 0
+  },
+  "C": {
+    "state": "REVIEW",
+    "sku": null,
+    "units": 0
+  },
+  "D": {
+    "state": "REFUNDED",
+    "sku": null,
+    "units": 1
+  },
+  "E": {
+    "state": "HELD",
+    "sku": "GOLD",
+    "units": 0
+  },
+  "F": {
+    "state": "CANCEL",
+    "sku": null,
+    "units": 0
+  },
+  "G": {
+    "state": "REFUNDED",
+    "sku": null,
+    "units": 1
+  },
+  "H": {
+    "state": "SHIPPED",
+    "sku": "BLUE",
+    "units": 0
+  }
+}

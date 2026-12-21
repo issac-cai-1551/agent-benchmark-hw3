@@ -1,0 +1,216 @@
+{
+  "periods": [
+    {
+      "stage": "intake",
+      "cases": {
+        "A": {
+          "state": "QUEUE",
+          "sku": "RED",
+          "units": 0
+        },
+        "B": {
+          "state": "READY",
+          "sku": "RED",
+          "units": 0
+        },
+        "C": {
+          "state": "READY",
+          "sku": null,
+          "units": 0
+        },
+        "D": {
+          "state": "READY",
+          "sku": null,
+          "units": 0
+        },
+        "E": {
+          "state": "READY",
+          "sku": "BLUE",
+          "units": 0
+        },
+        "F": {
+          "state": "WAIT",
+          "sku": "GOLD",
+          "units": 0
+        },
+        "G": {
+          "state": "READY",
+          "sku": null,
+          "units": 0
+        },
+        "H": {
+          "state": "READY",
+          "sku": "BLUE",
+          "units": 0
+        }
+      },
+      "ledger": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0
+        ],
+        "D": [
+          0,
+          0
+        ],
+        "E": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "H": [
+          0,
+          0
+        ]
+      },
+      "moves": []
+    },
+    {
+      "stage": "dispatch",
+      "cases": {
+        "A": {
+          "state": "QUEUE",
+          "sku": "BLUE",
+          "units": 0
+        },
+        "B": {
+          "state": "SHIPPED",
+          "sku": "RED",
+          "units": 0
+        },
+        "C": {
+          "state": "REFUNDED",
+          "sku": null,
+          "units": 1
+        },
+        "D": {
+          "state": "WAIT",
+          "sku": null,
+          "units": 0
+        },
+        "E": {
+          "state": "HELD",
+          "sku": "BLUE",
+          "units": 0
+        },
+        "F": {
+          "state": "HELD",
+          "sku": "GOLD",
+          "units": 0
+        },
+        "G": {
+          "state": "REFUNDED",
+          "sku": null,
+          "units": 2
+        },
+        "H": {
+          "state": "HELD",
+          "sku": "BLUE",
+          "units": 0
+        }
+      },
+      "ledger": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "C": [
+          2667,
+          667
+        ],
+        "D": [
+          0,
+          0
+        ],
+        "E": [
+          0,
+          0
+        ],
+        "F": [
+          0,
+          0
+        ],
+        "G": [
+          300,
+          100
+        ],
+        "H": [
+          0,
+          0
+        ]
+      },
+      "moves": [
+        [
+          "reserve",
+          "B",
+          "RED"
+        ],
+        [
+          "ship",
+          "B",
+          "RED"
+        ],
+        [
+          "reserve",
+          "E",
+          "BLUE"
+        ],
+        [
+          "reserve",
+          "H",
+          "BLUE"
+        ],
+        [
+          "reserve",
+          "F",
+          "GOLD"
+        ],
+        [
+          "card",
+          "C",
+          "2667"
+        ],
+        [
+          "gift",
+          "C",
+          "667"
+        ],
+        [
+          "card",
+          "G",
+          "300"
+        ],
+        [
+          "gift",
+          "G",
+          "100"
+        ]
+      ]
+    }
+  ],
+  "orders": null,
+  "inputs": {
+    "inbox.json": "26cd47daf47c0c743c652c9789460cba2f11f059ee65a2790f350e33ddbae5f6",
+    "orders.csv": "6d3d24a9e184f9adf51396f3a118d773674c7e3696bb3f493c2ba8e49723d5fa",
+    "handbook.md": "2f2aa80822e2de0b614b84356eca9deb63440bbd57afabc45ca3db23a0ce0876"
+  }
+}

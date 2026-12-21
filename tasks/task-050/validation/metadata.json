@@ -1,0 +1,38 @@
+{
+  "id": "task-050",
+  "author": "lcdmiku",
+  "reviewer": "",
+  "category": "D5",
+  "secondary_categories": [
+    "D3",
+    "D4",
+    "D6",
+    "D7"
+  ],
+  "domain": "retail_aftercare",
+  "capability": "多轮授权修订后同步执行库存、混合退款、履约和客户台账，保持不可逆操作合规",
+  "source": "原创合成任务，机制参考 https://github.com/sierra-research/tau2-bench/blob/main/data/tau2/domains/retail/policy.md ，无原题或数据复用",
+  "budgets": {
+    "intake": {
+      "max_steps": 55
+    },
+    "dispatch": {
+      "max_steps": 55
+    },
+    "reroute": {
+      "max_steps": 55
+    },
+    "cutoff": {
+      "max_steps": 55
+    }
+  },
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "跨四班次合并乱序授权，区分撤回与已执行事实，独立审计渠道取整、库存和历史交付。"
+}

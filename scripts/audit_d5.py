@@ -24,7 +24,7 @@ def files(root):
             for p in root.rglob("*") if p.is_file()}
 
 
-def audit(folder):
+def audit(folder, *, include_tool_errors=False):
     task = Path("tasks") / folder.parent.name
     result = json.loads((folder / "result.json").read_text())
     cfg = json.loads((folder / "config.json").read_text())
@@ -43,6 +43,12 @@ def audit(folder):
         step = task / "steps" / name
         messages = [m for m in trace if m["stage"] == name]
         responses = [m for m in messages if m["message"]["role"] == "assistant"]
+        if include_tool_errors:
+            # mini 2.4.6 can wrap a billed model response without a tool call
+            # as a corrective user message, retaining the provider response ID.
+            responses.extend(m for m in messages if m["message"]["role"] == "user"
+                             and m.get("id") and m.get("usage")
+                             and m["message"]["content"].startswith("Tool call error:"))
         require(len(responses) == stage["calls"], "call count")
         require(all(x["model"] == cfg["model"] for x in responses), "model")
         prompt = next(m["message"]["content"] for m in messages if m["message"]["role"] == "user")

@@ -1,0 +1,10 @@
+{
+  "A": {"state": "QUEUE", "sku": "RED", "units": 0},
+  "B": {"state": "READY", "sku": "RED", "units": 0},
+  "C": {"state": "READY", "sku": null, "units": 0},
+  "D": {"state": "READY", "sku": null, "units": 0},
+  "E": {"state": "READY", "sku": "BLUE", "units": 0},
+  "F": {"state": "WAIT", "sku": "GOLD", "units": 0},
+  "G": {"state": "READY", "sku": null, "units": 0},
+  "H": {"state": "READY", "sku": "BLUE", "units": 0}
+}

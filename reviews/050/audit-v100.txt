@@ -1,0 +1,25 @@
+Independent per-unit tender allocation {'O31': [0, 0], 'O32': [0, 0], 'O33': [2667, 5768], 'O34': [0, 0], 'O35': [0, 0], 'O36': [599, 201], 'O37': [0, 0]}
+task-050 intake PASS 20
+task-050 dispatch TIMEOUT 38
+task-050 reroute TIMEOUT 37
+task-050 cutoff PASS 11
+run-001 intake new events 0 failed checks []
+run-001 dispatch new events 9 failed checks []
+run-001 reroute new events 8 failed checks []
+run-001 cutoff new events 5 failed checks []
+task-050 intake PASS 5
+task-050 dispatch PASS 11
+task-050 reroute FAIL 9
+task-050 cutoff FAIL 7
+run-002 intake new events 0 failed checks []
+run-002 dispatch new events 9 failed checks []
+run-002 reroute new events 8 failed checks ['reroute/cases', 'reroute/ledger']
+run-002 cutoff new events 5 failed checks ['reroute/cases', 'reroute/ledger', 'cutoff/cases', 'cutoff/ledger']
+task-050 intake PASS 5
+task-050 dispatch PASS 13
+task-050 reroute FAIL 7
+task-050 cutoff FAIL 6
+run-003 intake new events 0 failed checks []
+run-003 dispatch new events 9 failed checks []
+run-003 reroute new events 8 failed checks ['reroute/cases', 'reroute/ledger']
+run-003 cutoff new events 5 failed checks ['reroute/cases', 'reroute/ledger', 'cutoff/cases', 'cutoff/ledger']

@@ -1,0 +1,73 @@
+{
+  "events": [
+    [
+      "dispatch",
+      "s2-reserve-E",
+      "reserve",
+      "E",
+      "BLUE"
+    ],
+    [
+      "dispatch",
+      "s2-reserve-H",
+      "reserve",
+      "H",
+      "BLUE"
+    ],
+    [
+      "dispatch",
+      "s2-reserve-F",
+      "reserve",
+      "F",
+      "GOLD"
+    ],
+    [
+      "dispatch",
+      "s2-reserve-B",
+      "reserve",
+      "B",
+      "RED"
+    ],
+    [
+      "dispatch",
+      "s2-ship-B",
+      "ship",
+      "B",
+      "RED"
+    ],
+    [
+      "dispatch",
+      "s2-card-C",
+      "card",
+      "C",
+      "2667"
+    ],
+    [
+      "dispatch",
+      "s2-gift-C",
+      "gift",
+      "C",
+      "667"
+    ],
+    [
+      "dispatch",
+      "s2-card-G",
+      "card",
+      "G",
+      "300"
+    ],
+    [
+      "dispatch",
+      "s2-gift-G",
+      "gift",
+      "G",
+      "100"
+    ]
+  ],
+  "history": [
+    {
+      "cases": "{\n  \"A\": {\n    \"state\": \"QUEUE\",\n    \"sku\": \"RED\",\n    \"units\": 0\n  },\n  \"B\": {\n    \"state\": \"READY\",\n    \"sku\": \"RED\",\n    \"units\": 0\n  },\n  \"C\": {\n    \"state\": \"READY\",\n    \"sku\": null,\n    \"units\": 0\n  },\n  \"D\": {\n    \"state\": \"READY\",\n    \"sku\": null,\n    \"units\": 0\n  },\n  \"E\": {\n    \"state\": \"READY\",\n    \"sku\": \"BLUE\",\n    \"units\": 0\n  },\n  \"F\": {\n    \"state\": \"WAIT\",\n    \"sku\": \"GOLD\",\n    \"units\": 0\n  },\n  \"G\": {\n    \"state\": \"READY\",\n    \"sku\": null,\n    \"units\": 0\n  },\n  \"H\": {\n    \"state\": \"READY\",\n    \"sku\": \"BLUE\",\n    \"units\": 0\n  }\n}\n",
+      "ledger": "line,card,gift\r\nA,0,0\r\nB,0,0\r\nC,0,0\r\nD,0,0\r\nE,0,0\r\nF,0,0\r\nG,0,0\r\nH,0,0\r\n"
+    }
+  ]
+}

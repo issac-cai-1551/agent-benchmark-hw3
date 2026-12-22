@@ -1,0 +1,25 @@
+import csv
+import json
+from pathlib import Path
+
+def replay(events):
+    revised = True
+    volume = size = 0
+    hour = None
+    for minute, length in events:
+        if not volume or size + length > 100:
+            volume += 1
+            size = 0
+        hour = minute // 60
+        size += length
+        yield (volume, size)
+events = json.loads(Path('events.json').read_text(encoding='utf-8-sig'))
+close = {}
+with open('ledger.csv', 'w', newline='', encoding='utf8') as f:
+    writer = csv.writer(f, lineterminator='\n')
+    writer.writerow(['batch', 'seq', 'value', 'state'])
+    for batch, entries in events.items():
+        for seq, (value, state) in enumerate(replay(entries), 1):
+            writer.writerow([batch, seq, value, state])
+            close[batch] = str(state)
+Path('close.json').write_text(json.dumps(close, indent=2) + '\n', encoding='utf8')

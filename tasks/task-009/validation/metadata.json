@@ -1,0 +1,28 @@
+{
+  "id": "task-009",
+  "author": "张祎卓",
+  "reviewer": "",
+  "category": "D2",
+  "capability": "班级成绩规则替换与历史明细、期末状态同步",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 30
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "教育",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 0,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 0,
+    "artifact_consistency": 1
+  }
+}

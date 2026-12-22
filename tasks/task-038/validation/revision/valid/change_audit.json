@@ -1,0 +1,17 @@
+{
+  "CR-01": {"prod": {"status": "APPLIED", "reasons": []}},
+  "CR-02": {"prod": {"status": "REJECTED", "reasons": ["FREEZE_LOCK"]}},
+  "CR-03": {"prod": {"status": "APPLIED", "reasons": []}},
+  "CR-04": {"prod": {"status": "REJECTED", "reasons": ["FREEZE_LOCK", "HARD_CAP"]}},
+  "CR-05": {
+    "dev": {"status": "APPLIED", "reasons": []},
+    "staging": {"status": "APPLIED", "reasons": []},
+    "prod": {"status": "APPLIED", "reasons": []}
+  },
+  "CR-06": {
+    "dev": {"status": "APPLIED", "reasons": []},
+    "staging": {"status": "APPLIED", "reasons": []},
+    "prod": {"status": "REJECTED", "reasons": ["HARD_CAP"]}
+  },
+  "CR-07": {"staging": {"status": "APPLIED", "reasons": []}}
+}

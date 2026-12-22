@@ -1,0 +1,7 @@
+day,unit,day_staff,night_staff
+Mon,ICU,D01,D02
+Mon,WARD,D04,D05
+Tue,ICU,D03,D06
+Tue,WARD,D01,D04
+Wed,ICU,D02,D01
+Wed,WARD,D05,D03

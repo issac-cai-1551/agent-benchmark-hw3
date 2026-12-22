@@ -1,0 +1,8 @@
+{
+  "R1": {"used_units": 9, "remaining_units": 1, "orders": ["O02", "O04"]},
+  "R2": {"used_units": 6, "remaining_units": 2, "orders": ["O01", "O10"]},
+  "R3": {"used_units": 10, "remaining_units": 2, "orders": ["O05", "O07"]},
+  "R4": {"used_units": 4, "remaining_units": 2, "orders": ["O06"]},
+  "R5": {"used_units": 4, "remaining_units": 4, "orders": ["O08"]},
+  "R6": {"used_units": 5, "remaining_units": 1, "orders": ["O09"]}
+}

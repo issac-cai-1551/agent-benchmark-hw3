@@ -1,0 +1,29 @@
+{
+  "id": "task-040",
+  "author": "vLouisv",
+  "reviewer": "",
+  "category": "D6",
+  "capability": "在跨部门数据导出与脱敏需求冲突中遵循法定退订、全局禁用字段与受众权限上限并维护多产物统计一致性",
+  "source": "原创合成数据合规与隐私治理数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 35
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "data_governance",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "需依据法定退订与禁用字段 > 受众权限上限 > 业务需求 > 默认模板裁决多条导出申请，且新增退订会引发外部分组人数跌破 k-匿名阈值进而级联抑制整个地区行。"
+}

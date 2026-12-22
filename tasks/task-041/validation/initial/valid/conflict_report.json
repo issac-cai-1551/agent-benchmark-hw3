@@ -1,0 +1,7 @@
+{
+  "Q02": {"matching_rules": ["R02", "R03"], "winner": "R02", "deciding_factor": "EXPLICIT_DENY"},
+  "Q05": {"matching_rules": ["R04", "R05"], "winner": "R05", "deciding_factor": "PATH_SPECIFICITY"},
+  "Q06": {"matching_rules": ["R04", "R05", "R06"], "winner": "R06", "deciding_factor": "TENANT_OVERRIDE"},
+  "Q08": {"matching_rules": ["R07", "R08"], "winner": "R08", "deciding_factor": "PATH_SPECIFICITY"},
+  "Q10": {"matching_rules": ["R08", "R09"], "winner": "R09", "deciding_factor": "TENANT_OVERRIDE"}
+}

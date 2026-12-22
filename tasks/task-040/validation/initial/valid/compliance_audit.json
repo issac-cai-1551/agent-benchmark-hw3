@@ -1,0 +1,18 @@
+{
+  "internal_compliance": {
+    "row_count": 12,
+    "included_fields": ["user_id", "region", "age", "spend"],
+    "excluded_opt_out_count": 0
+  },
+  "marketing": {
+    "row_count": 9,
+    "included_fields": ["user_id", "region", "spend"],
+    "excluded_opt_out_count": 3
+  },
+  "external_partner": {
+    "row_count": 3,
+    "included_fields": ["region", "user_count", "total_spend"],
+    "excluded_opt_out_count": 3,
+    "suppressed_regions": []
+  }
+}

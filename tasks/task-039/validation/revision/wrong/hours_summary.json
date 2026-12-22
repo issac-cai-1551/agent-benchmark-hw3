@@ -1,0 +1,8 @@
+{
+  "D01": {"total_shifts": 2, "night_shifts": 1, "icu_shifts": 2},
+  "D02": {"total_shifts": 2, "night_shifts": 1, "icu_shifts": 2},
+  "D03": {"total_shifts": 2, "night_shifts": 1, "icu_shifts": 1},
+  "D04": {"total_shifts": 2, "night_shifts": 1, "icu_shifts": 0},
+  "D05": {"total_shifts": 2, "night_shifts": 1, "icu_shifts": 0},
+  "D06": {"total_shifts": 2, "night_shifts": 1, "icu_shifts": 1}
+}

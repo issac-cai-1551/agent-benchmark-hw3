@@ -1,0 +1,33 @@
+{
+  "id": "task-042",
+  "author": "vLouisv",
+  "reviewer": "",
+  "category": "D6",
+  "capability": "在三阶段供应链应急调度中协调冷链红线、已装车锁定保护、线路封堵与降容以及战略级订单抢占冲突",
+  "source": "原创合成多阶段供应链调度数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision_1": {
+      "max_steps": 45
+    },
+    "revision_2": {
+      "max_steps": 45
+    }
+  },
+  "secondary_categories": [
+    "D7",
+    "D5"
+  ],
+  "domain": "supply_chain_dispatch",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "三阶段演进（initial -> revision_1 -> revision_2）：依次经历封路导致锁定单重排与冷链豁免拒绝、以及重开降容后拒绝战略单抢占已装车普通单，综合考察五级优先级与跨阶段状态追踪。"
+}

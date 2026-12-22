@@ -1,0 +1,27 @@
+{
+  "internal_compliance": {
+    "row_count": 12,
+    "included_fields": ["user_id", "region", "age", "spend", "age_bucket"],
+    "excluded_opt_out_count": 0
+  },
+  "marketing": {
+    "row_count": 8,
+    "included_fields": ["user_id", "region", "spend", "email_masked"],
+    "excluded_opt_out_count": 4
+  },
+  "external_partner": {
+    "row_count": 3,
+    "included_fields": ["region", "user_count", "total_spend", "max_spend"],
+    "excluded_opt_out_count": 4,
+    "suppressed_regions": []
+  },
+  "request_decisions": {
+    "DR-1": {"status": "APPROVED", "reasons": []},
+    "DR-2": {"status": "REJECTED", "reasons": ["BANNED_FIELD"]},
+    "DR-3": {"status": "REJECTED", "reasons": ["OPT_OUT_EXCLUDE"]},
+    "DR-4": {"status": "REJECTED", "reasons": ["EXCEEDS_AUDIENCE_CEILING"]},
+    "DR-5": {"status": "APPROVED", "reasons": []},
+    "DR-6": {"status": "APPROVED", "reasons": []},
+    "DR-7": {"status": "REJECTED", "reasons": ["BANNED_FIELD"]}
+  }
+}

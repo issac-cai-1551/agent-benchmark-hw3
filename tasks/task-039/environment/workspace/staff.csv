@@ -1,0 +1,7 @@
+staff_id,role,icu_certified,max_shifts
+D01,attending,true,3
+D02,attending,true,3
+D03,resident,true,2
+D04,resident,false,3
+D05,resident,false,3
+D06,attending,true,2

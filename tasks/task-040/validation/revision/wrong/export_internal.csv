@@ -1,0 +1,13 @@
+user_id,region,age,spend,age_bucket
+U01,north,25,120,20-29
+U02,north,34,200,30-39
+U03,north,42,180,40-49
+U04,north,29,100,20-29
+U05,south,31,150,30-39
+U06,south,45,300,40-49
+U07,south,27,90,20-29
+U08,south,53,210,50-59
+U09,west,38,160,30-39
+U10,west,24,140,20-29
+U11,west,49,240,40-49
+U12,west,33,100,30-39

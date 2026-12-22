@@ -1,0 +1,30 @@
+{
+  "id": "task-041",
+  "author": "vLouisv",
+  "reviewer": "",
+  "category": "D6",
+  "capability": "实现并演进微服务 API 网关路由与限流裁决引擎，处理显式拒绝、租户特例、路径精确度、优先级数值及区域与全局限流封顶冲突",
+  "source": "原创合成微服务网关路由策略与代码评测数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 60
+    },
+    "revision": {
+      "max_steps": 50
+    }
+  },
+  "secondary_categories": [
+    "D5",
+    "D3"
+  ],
+  "domain": "api_gateway_routing",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "需同时交付可被自动化单测直接导入校验的 Python 路由裁决引擎、路由决策表与冲突审计报告；修订阶段叠加 VIP 限流豁免、区域封禁与全局封顶下调，要求代码实现与静态产物三方严格一致。"
+}

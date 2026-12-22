@@ -1,0 +1,29 @@
+{
+  "id": "task-038",
+  "author": "vLouisv",
+  "reviewer": "",
+  "category": "D6",
+  "capability": "在多环境 CI/CD 发布配置变更中处理硬上限、生产冻结锁、安全热修复例外与环境级覆写优先级冲突",
+  "source": "原创合成多环境发布配置数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 35
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "ci_cd_release",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "覆盖 3 环境×4 服务共 12 个发布目标，需同时协调硬上限、生产冻结锁及安全热修复仅放行 feature_flags 的例外规则，并同步配置 JSON、发布清单 CSV 与变更审计 JSON。"
+}

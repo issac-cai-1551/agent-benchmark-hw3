@@ -1,0 +1,33 @@
+{
+  "id": "task-049",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "撤销临时封场后保留新商户与已确认安排，按原位数、搬运成本、编号序列依次优化",
+  "source": "原创合成校园市集商户、设备及物流报价，允许小组用于课程评测、复现及提交，无个人或第三方数据。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [
+    "D6",
+    "D5"
+  ],
+  "domain": "market_scheduling",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "以首版为原位，结合设施、报价、锁定与一对一分配约束，在多个最优排位间依次决胜，核对排位与摘要。"
+}

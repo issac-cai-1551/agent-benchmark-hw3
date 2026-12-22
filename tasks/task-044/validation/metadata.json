@@ -1,0 +1,30 @@
+{
+  "id": "task-044",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "按通知批次撤销联报名额置换，保留正常退票、新报名和改场，并按 ID 区分同名观众",
+  "source": "原创合成校园观影会数据。姓名和报名 ID 均为虚构，允许小组用于课程评测、提交和复现。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [],
+  "domain": "film_screening",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 0,
+    "impact_scope": 1,
+    "constraint_complexity": 0,
+    "state_management": 2,
+    "artifact_consistency": 0
+  },
+  "difficulty_note": "通知直接指明保留和撤销的批次，涉及多人但规则独立。需选择性恢复历史成员和场次，只维护一份签到表。"
+}

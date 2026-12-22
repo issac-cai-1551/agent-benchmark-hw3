@@ -1,0 +1,3 @@
+{"stage": "initial", "exit_code": 0, "stdout": "{\"feasible\": 2754, \"max_restored\": 8, \"min_cost\": 0, \"tied\": 1, \"errors\": []}\n", "stderr": ""}
+{"stage": "revision", "exit_code": 0, "stdout": "{\"feasible\": 12, \"max_restored\": 3, \"min_cost\": 23, \"tied\": 1, \"errors\": []}\n", "stderr": ""}
+{"stage": "rollback", "exit_code": 0, "stdout": "{\"feasible\": 106, \"max_restored\": 5, \"min_cost\": 15, \"tied\": 2, \"errors\": []}\n", "stderr": ""}

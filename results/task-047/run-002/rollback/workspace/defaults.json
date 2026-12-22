@@ -1,0 +1,5 @@
+{
+  "slot_minutes": 30,
+  "reminders": true,
+  "max_active": 3
+}

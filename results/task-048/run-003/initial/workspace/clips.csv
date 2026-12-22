@@ -1,0 +1,5 @@
+instance_id,asset_id,duration_sec
+A,studio_take,60
+B,guest_profile,30
+C,studio_take,50
+D,field_notes,40

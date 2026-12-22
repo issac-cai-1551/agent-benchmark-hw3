@@ -1,0 +1,10 @@
+txn_id,account_id,kind,delta,ref_id
+S01,U01,service,20,
+S02,U03,service,50,
+S03,U02,service,12,
+S04,U05,service,30,
+S05,U04,service,9,
+S06,U08,service,38,
+S08,U06,service,25,
+S09,U02,service,10,
+S11,U08,service,12,

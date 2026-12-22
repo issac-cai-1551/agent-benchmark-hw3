@@ -1,0 +1,11 @@
+record_id,user_id,event_id,channel,submitted_at,status,meal
+R16,U02,B,online,2026-11-07T00:02:00Z,approved,vegan
+R14,U06,B,offline,2026-11-06T13:45:00Z,approved,vegan
+R04,U02,A,offline,2026-11-06T09:30:00Z,approved,regular
+R21,U08,C,online,2026-11-06T12:59:00Z,approved,regular
+R09,U05,A,online,2026-11-06T14:10:00Z,approved,none
+R02,U01,A,offline,2026-11-06T10:00:00Z,approved,vegan
+R07,U04,A,offline,2026-11-06T12:00:00Z,approved,vegan
+R06,U03,A,online,2026-11-06T08:45:00Z,approved,regular
+R11,U01,B,online,2026-11-06T16:25:00Z,approved,none
+R23,U08,A,offline,2026-11-06T13:01:01Z,approved,vegan

@@ -1,0 +1,10 @@
+{
+  "root": "workspace",
+  "files": {
+    "chapters.json": "b3c3ce6ca98a5d986180b9a9209165227f3068c22420a013663028d4b795fce2",
+    "clips.csv": "67e0abcb98349ad08ea99409d3f1f2ddb149770e4f822f12cfd91b8a96898a13",
+    "markers.csv": "bbaa73a77cb2d382cfc6a77dcdce516dd3ab5304c86de25891ec82a7e2770739",
+    "timeline.csv": "8fbfac561f36972a796bb12ec58dc5423af764ad376962a165ddc7e56ca2dd86"
+  },
+  "missing": []
+}

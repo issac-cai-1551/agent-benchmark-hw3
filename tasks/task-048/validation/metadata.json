@@ -1,0 +1,33 @@
+{
+  "id": "task-048",
+  "author": "issac-cai-1551",
+  "reviewer": "",
+  "category": "D7",
+  "capability": "撤销临时删节，恢复原片段与章节，保留后续口播并按内容位置重新定位章节",
+  "source": "原创合成校园播客剪辑清单和章节标题，允许小组用于课程评测、复现及提交，无个人或第三方数据。",
+  "budgets": {
+    "initial": {
+      "max_steps": 24
+    },
+    "revision": {
+      "max_steps": 24
+    },
+    "rollback": {
+      "max_steps": 24
+    }
+  },
+  "secondary_categories": [
+    "D4",
+    "D5"
+  ],
+  "domain": "podcast_editing",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 1,
+    "state_management": 2,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "按删节版绝对秒数识别实例与片内位置，跨版本保留章节，复核时间线及章节索引。"
+}

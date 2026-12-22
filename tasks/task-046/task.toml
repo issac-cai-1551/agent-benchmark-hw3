@@ -1,0 +1,24 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[task]
+name = "hw3/task-046"
+version = "1.0.0"
+
+[environment]
+network_mode = "public"
+
+[[steps]]
+name = "initial"
+[steps.agent]
+timeout_sec = 480.0
+
+[[steps]]
+name = "revision"
+[steps.agent]
+timeout_sec = 480.0
+
+[[steps]]
+name = "rollback"
+[steps.agent]
+timeout_sec = 480.0

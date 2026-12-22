@@ -1,0 +1,8 @@
+{
+  "root": "workspace",
+  "files": {
+    "bookings.csv": "fe278a2de9f33d89399e85d15d43717c3328b054383e66af5ec985f128b40071",
+    "checkin.csv": "3b3ca2402cfec281fbca1d5d5193dda66f94c253d1a20ff7e80b4c25cd8338d6"
+  },
+  "missing": []
+}

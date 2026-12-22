@@ -1,0 +1,67 @@
+{
+  "redacted.csv": [
+    [
+      "person",
+      "email",
+      "phone"
+    ],
+    [
+      "u1",
+      "a***@example.com",
+      "***1001"
+    ],
+    [
+      "u2",
+      "PREMIUM",
+      "***1002"
+    ],
+    [
+      "u3",
+      "PREMIUM",
+      "***1003"
+    ],
+    [
+      "u4",
+      "d***@example.com",
+      "***1004"
+    ]
+  ],
+  "rules.md": "5bd3c27f3879c46aa09d19276a7bc5b55851153b90a3763d33d11d50a99af0f4",
+  "users.csv": [
+    [
+      "person",
+      "email",
+      "phone",
+      "tier",
+      "active"
+    ],
+    [
+      "u1",
+      "alice@example.com",
+      "13800001001",
+      "normal",
+      "yes"
+    ],
+    [
+      "u2",
+      "bob@example.com",
+      "13800001002",
+      "premium",
+      "yes"
+    ],
+    [
+      "u3",
+      "carol@example.com",
+      "13800001003",
+      "premium",
+      "no"
+    ],
+    [
+      "u4",
+      "dave@example.com",
+      "13800001004",
+      "normal",
+      "yes"
+    ]
+  ]
+}

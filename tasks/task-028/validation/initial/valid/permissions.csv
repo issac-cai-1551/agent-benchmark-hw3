@@ -1,0 +1,7 @@
+user,module,decision
+alice,finance,allow
+alice,sales,allow
+bob,finance,deny
+bob,sales,none
+carol,finance,allow
+carol,sales,allow

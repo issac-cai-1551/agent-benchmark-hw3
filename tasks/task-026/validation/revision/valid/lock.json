@@ -1,0 +1,1 @@
+{"meta": {"python_requires": ">=3.10"}, "packages": {"flask": "3.0.0", "numpy": "2.1.0", "pandas": "2.1.4"}}

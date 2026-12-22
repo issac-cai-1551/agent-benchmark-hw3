@@ -1,0 +1,16 @@
+{
+  "config.json": {
+    "request_timeout": 30,
+    "retry_count": 2,
+    "backoff_sec": 3
+  },
+  "effective.json": {
+    "queue": {
+      "enabled": true,
+      "max_wait": 66000
+    },
+    "request_timeout_ms": 60000,
+    "total_retry_window": 6000
+  },
+  "policy.md": "32e37a306bfb7508bd00e41e7f7131b0ea8d3934348c308feef1d75f1fecb974"
+}

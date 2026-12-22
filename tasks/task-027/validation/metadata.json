@@ -1,0 +1,28 @@
+{
+  "id": "task-027",
+  "author": "d4-author",
+  "reviewer": "",
+  "category": "D4",
+  "capability": "时区变更的跨天边界推断",
+  "source": "原创合成数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 40
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "log_pipeline",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 2
+  }
+}

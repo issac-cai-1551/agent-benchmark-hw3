@@ -1,0 +1,28 @@
+{
+  "id": "task-025",
+  "author": "d4-author",
+  "reviewer": "",
+  "category": "D4",
+  "capability": "报表口径的未计数统计推断",
+  "source": "原创合成数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 40
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "analytics_reporting",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 1,
+    "state_management": 1,
+    "artifact_consistency": 2
+  }
+}

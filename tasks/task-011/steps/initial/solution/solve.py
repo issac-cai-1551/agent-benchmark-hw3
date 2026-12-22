@@ -5,11 +5,13 @@ from pathlib import Path
 def replay(events):
     revised = False
     t = 0
+    done = {''}
     waiting = events.copy()
     while waiting:
-        t = max(t, min((x[1] for x in waiting)))
-        job = min((x for x in waiting if x[1] <= t), key=lambda x: (0, x[1], x[0]))
+        t = max(t, min((x[1] for x in waiting if x[4] in done)))
+        job = min((x for x in waiting if x[1] <= t and x[4] in done), key=lambda x: (0, x[1], x[0]))
         waiting.remove(job)
+        done.add(job[0])
         t += job[2]
         yield (job[0], t)
 events = json.loads(Path('events.json').read_text(encoding='utf-8-sig'))

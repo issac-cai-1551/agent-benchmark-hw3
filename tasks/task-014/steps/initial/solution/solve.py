@@ -26,3 +26,28 @@ with open('ledger.csv', 'w', newline='', encoding='utf8') as f:
             writer.writerow([batch, seq, value, state])
             close[batch] = str(state)
 Path('close.json').write_text(json.dumps(close, indent=2) + '\n', encoding='utf8')
+revised = False
+refunds = {'A': [[2, 1], [2, 3], [3, 9], [3, 10]], 'B': [[2, 1], [2, 8], [3, 9], [3, 12]]}
+report = {}
+for batch, entries in events.items():
+    monthly = [[0, 0] for _ in range(3)]
+    for entry, (amount, _) in zip(entries, replay(entries)):
+        monthly[(entry[0] - 1) // 30][0] += amount
+    active = dict(enumerate(entries, 1))
+    credits = []
+
+    def total():
+        return sum((x for x, _ in replay(list(active.values()))))
+    for month, seq in refunds[batch]:
+        before = total()
+        del active[seq]
+        credit = before - total()
+        credits.append(credit)
+        monthly[month - 1][1] += credit
+    balance = 0
+    rows = []
+    for gross, credit in monthly:
+        balance += gross - credit
+        rows.append([gross, credit, gross - credit, balance])
+    report[batch] = dict(refunds=credits, months=rows)
+Path('settlement.json').write_text(json.dumps(report, indent=2), encoding='utf8')

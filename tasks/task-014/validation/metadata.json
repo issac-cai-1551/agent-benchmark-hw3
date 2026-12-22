@@ -17,12 +17,12 @@
     "D5"
   ],
   "domain": "云计费",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "difficulty_scores": {
-    "requirement_reasoning": 0,
-    "impact_scope": 1,
-    "constraint_complexity": 1,
-    "state_management": 1,
-    "artifact_consistency": 1
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 2
   }
 }

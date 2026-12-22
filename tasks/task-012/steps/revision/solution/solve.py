@@ -23,3 +23,14 @@ with open('ledger.csv', 'w', newline='', encoding='utf8') as f:
             writer.writerow([batch, seq, value, state])
             close[batch] = str(state)
 Path('close.json').write_text(json.dumps(close, indent=2) + '\n', encoding='utf8')
+revised = True
+report = {}
+for batch, entries in events.items():
+    parts = []
+    for seq, (volume, size) in enumerate(replay(entries), 1):
+        if len(parts) < volume:
+            parts.append([seq, seq, size])
+        else:
+            parts[-1][1:] = [seq, size]
+    report[batch] = parts
+Path('archive.json').write_text(json.dumps(report, indent=2), encoding='utf8')

@@ -19,9 +19,9 @@
   "domain": "调度",
   "difficulty": "medium",
   "difficulty_scores": {
-    "requirement_reasoning": 0,
+    "requirement_reasoning": 1,
     "impact_scope": 1,
-    "constraint_complexity": 1,
+    "constraint_complexity": 2,
     "state_management": 1,
     "artifact_consistency": 1
   }

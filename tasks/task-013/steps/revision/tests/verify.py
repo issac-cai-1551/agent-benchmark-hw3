@@ -13,11 +13,11 @@ def unique(pairs):
 def check():
     expected = json.loads(Path(__file__).with_name('expected.json').read_text(encoding='utf8'))
     try:
-        for name in ['events.json', 'ledger.csv', 'close.json']:
+        for name in ['events.json', 'ledger.csv', 'close.json', 'migration.json']:
             p = Path(name)
             if p.is_symlink() or not p.is_file() or p.stat().st_size > 1000000:
                 return 'missing or invalid ' + name
-        for name in ['events','close']:
+        for name in ['events','close','migration']:
             data = json.loads(Path(name+'.json').read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
             if json.dumps(data, sort_keys=True) != json.dumps(expected[name], sort_keys=True):
                 return name + ' content mismatch'

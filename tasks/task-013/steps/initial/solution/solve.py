@@ -5,7 +5,7 @@ from pathlib import Path
 def replay(events):
     revised = False
     winners = {}
-    for i, (name, email, t) in enumerate(events, 1):
+    for i, (name, email, t, order) in enumerate(events, 1):
         key = name
         if key not in winners or (revised and (t, i) > winners[key]):
             winners[key] = (t, i)
@@ -20,3 +20,18 @@ with open('ledger.csv', 'w', newline='', encoding='utf8') as f:
             writer.writerow([batch, seq, value, state])
             close[batch] = str(state)
 Path('close.json').write_text(json.dumps(close, indent=2) + '\n', encoding='utf8')
+revised = False
+report = {}
+for batch, entries in events.items():
+    histories = {}
+    groups = {}
+    for seq, ((name, email, t, order), (winner, _)) in enumerate(zip(entries, replay(entries)), 1):
+        key = name
+        histories[order] = []
+        groups.setdefault(key, []).append(order)
+        for oid in groups[key]:
+            history = histories[oid]
+            if not history or history[-1][1] != winner:
+                history.append([seq, winner])
+    report[batch] = histories
+Path('migration.json').write_text(json.dumps(report, indent=2), encoding='utf8')

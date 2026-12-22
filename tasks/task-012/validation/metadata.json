@@ -23,6 +23,6 @@
     "impact_scope": 1,
     "constraint_complexity": 1,
     "state_management": 1,
-    "artifact_consistency": 1
+    "artifact_consistency": 2
   }
 }

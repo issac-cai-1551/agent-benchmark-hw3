@@ -1,0 +1,13 @@
+user_id,region,age,spend,email,raw_phone,ssn_last4
+U01,north,25,120,alice@acme.com,13800000001,1101
+U02,north,34,200,bob@beta.org,13800000002,1102
+U03,north,42,180,carol@acme.com,13800000003,1103
+U04,north,29,100,dave@gamma.io,13800000004,1104
+U05,south,31,150,eve@beta.org,13800000005,2201
+U06,south,45,300,frank@acme.com,13800000006,2202
+U07,south,27,90,grace@delta.net,13800000007,2203
+U08,south,53,210,heidi@gamma.io,13800000008,2204
+U09,west,38,160,ivan@acme.com,13800000009,3301
+U10,west,24,140,judy@beta.org,13800000010,3302
+U11,west,49,240,mallory@delta.net,13800000011,3303
+U12,west,33,100,nia@gamma.io,13800000012,3304

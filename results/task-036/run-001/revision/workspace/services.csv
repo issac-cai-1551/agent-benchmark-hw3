@@ -1,0 +1,7 @@
+svc_id,tier,frozen,owner
+web-gateway,public,false,platform
+api-billing,public,true,finance
+auth-core,internal,false,security
+analytics-db,internal,false,data
+partner-webhook,public,false,integrations
+metrics-ui,public,false,sre

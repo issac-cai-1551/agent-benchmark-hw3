@@ -1,0 +1,13 @@
+env,service,replicas,timeout_ms,feature_flags,frozen
+dev,checkout,3,3000,idempotency_v2;metrics_v1,false
+dev,search,3,4500,fuzzy_match;metrics_v1,false
+dev,inventory,2,6000,metrics_v1,false
+dev,notifier,1,4000,async_retry;metrics_v1,false
+staging,checkout,3,3000,idempotency_v2;metrics_v1,false
+staging,search,3,4500,fuzzy_match;metrics_v1,false
+staging,inventory,3,6000,metrics_v1,false
+staging,notifier,2,4000,async_retry;batch_mode;metrics_v1,false
+prod,checkout,4,2500,csrf_strict;idempotency_v2;metrics_v1;strict_audit,true
+prod,search,5,4500,fuzzy_match;metrics_v1,false
+prod,inventory,2,2000,metrics_v1,false
+prod,notifier,2,4000,async_retry;metrics_v1,false

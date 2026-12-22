@@ -1,0 +1,9 @@
+user_id,region,spend,email_masked
+U01,north,120,***@acme.com
+U03,north,180,***@acme.com
+U04,north,100,***@gamma.io
+U05,south,150,***@beta.org
+U07,south,90,***@delta.net
+U08,south,210,***@gamma.io
+U09,west,160,***@acme.com
+U12,west,100,***@gamma.io

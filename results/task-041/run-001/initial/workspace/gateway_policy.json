@@ -1,0 +1,22 @@
+{
+  "precedence_order": [
+    "EXPLICIT_DENY",
+    "TENANT_OVERRIDE",
+    "PATH_SPECIFICITY",
+    "RULE_PRIORITY_NUM"
+  ],
+  "global_max_rpm": 1000,
+  "region_caps": {
+    "ap": 300,
+    "eu": 500
+  },
+  "exempt_tenants": [],
+  "vip_max_rpm": 1000,
+  "default_fallback": {
+    "action": "DENY",
+    "backend": "none",
+    "effective_rate_limit": 0,
+    "matched_rule": "DEFAULT_DENY",
+    "cap_applied": "NONE"
+  }
+}

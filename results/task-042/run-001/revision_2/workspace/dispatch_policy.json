@@ -1,0 +1,25 @@
+{
+  "priority_order": [
+    "COLD_CHAIN_SAFETY",
+    "LOCKED_DISPATCH_PROTECTION",
+    "ROUTE_CAPACITY_AND_CLOSURE",
+    "ORDER_PRIORITY",
+    "DEFAULT_SCHEDULE"
+  ],
+  "order_tier_rank": {
+    "STRATEGIC": 0,
+    "EMERGENCY": 1,
+    "STANDARD": 2
+  },
+  "route_selection": {
+    "primary": "lowest_cost_per_unit",
+    "tie_breaker": "route_id_ascending"
+  },
+  "rules": {
+    "COLD_CHAIN_SAFETY": "temp_class=COLD 的订单只能分配到 cold_capable=true 的线路，任何应急或战略指令均不得豁免。",
+    "LOCKED_DISPATCH_PROTECTION": "状态为 LOADED 的锁定订单不得被抢占或迁移，除非其原在线路变为 CLOSED。",
+    "ROUTE_CAPACITY_AND_CLOSURE": "禁止使用 status=CLOSED 的线路，且每条线路已用运力不得超过 capacity_units。",
+    "ORDER_PRIORITY": "未锁定订单按 (priority_tier 优先级, order_id 升序) 顺序依次分配最优可用线路；战略/紧急订单可优先占用未锁定运力。",
+    "DEFAULT_SCHEDULE": "无法满足全部硬约束的订单标为 UNFULFILLED。"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "REQ-1": {
+    "status": "REJECTED",
+    "reasons": [
+      "MAX_SHIFTS_EXCEEDED"
+    ]
+  },
+  "REQ-2": {
+    "status": "REJECTED",
+    "reasons": [
+      "QUAL_MISMATCH"
+    ]
+  },
+  "REQ-3": {
+    "status": "APPROVED",
+    "reasons": []
+  },
+  "REQ-4": {
+    "status": "REJECTED",
+    "reasons": [
+      "CONSECUTIVE_NIGHT"
+    ]
+  },
+  "REQ-5": {
+    "status": "REJECTED",
+    "reasons": [
+      "SINGLE_SHIFT_PER_DAY"
+    ]
+  },
+  "REQ-6": {
+    "status": "REJECTED",
+    "reasons": [
+      "MIN_COVERAGE"
+    ]
+  },
+  "REQ-7": {
+    "status": "APPROVED",
+    "reasons": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "task-042",
+  "task_version": "1.0.0",
+  "run_id": "run-001",
+  "runner": "mini-docker",
+  "status": "PASS",
+  "reward": 1,
+  "primary": true,
+  "task_commit": "f4c6ef308fd236eab7ea093720ca0f8b63441abf",
+  "duration_sec": 126.875,
+  "input_tokens": 167131,
+  "output_tokens": 25446,
+  "trace_path": "trace.jsonl",
+  "score_path": "verifier.txt",
+  "stages": [
+    {
+      "name": "initial",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "initial/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 4,
+      "duration_sec": 26.875
+    },
+    {
+      "name": "revision_1",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "revision_1/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 4,
+      "duration_sec": 54.782
+    },
+    {
+      "name": "revision_2",
+      "status": "PASS",
+      "reward": 1,
+      "snapshot_path": "revision_2/snapshot.json",
+      "exit_status": "Submitted",
+      "calls": 3,
+      "duration_sec": 45.218
+    }
+  ]
+}

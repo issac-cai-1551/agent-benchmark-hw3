@@ -1,0 +1,12 @@
+{
+  "internal_compliance": {
+    "fields": ["user_id", "region", "age", "spend"]
+  },
+  "marketing": {
+    "fields": ["user_id", "region", "spend"]
+  },
+  "external_partner": {
+    "group_by": "region",
+    "fields": ["region", "user_count", "total_spend"]
+  }
+}

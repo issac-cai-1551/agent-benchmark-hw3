@@ -1,0 +1,2 @@
+initial 0 {"sources_intact": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}
+revision 0 {"sources_intact": true, "effective_configs": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}

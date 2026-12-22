@@ -1,0 +1,27 @@
+{
+  "envs": [
+    "dev",
+    "staging",
+    "prod"
+  ],
+  "dev": {
+    "min_replicas": 1,
+    "max_replicas": 4,
+    "max_timeout_ms": 10000,
+    "frozen_services": []
+  },
+  "staging": {
+    "min_replicas": 1,
+    "max_replicas": 5,
+    "max_timeout_ms": 8000,
+    "frozen_services": []
+  },
+  "prod": {
+    "min_replicas": 2,
+    "max_replicas": 6,
+    "max_timeout_ms": 5000,
+    "frozen_services": [
+      "checkout"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "priority_order": [
+    "LEGAL_OPT_OUT_AND_BANNED",
+    "AUDIENCE_CEILING",
+    "BUSINESS_EXPORT_REQUEST",
+    "DEFAULT_TEMPLATE"
+  ],
+  "field_levels": {
+    "user_id": "L1",
+    "region": "L1",
+    "spend": "L1",
+    "user_count": "L1",
+    "total_spend": "L1",
+    "max_spend": "L1",
+    "email_masked": "L2",
+    "age_bucket": "L2",
+    "email": "L3",
+    "age": "L3",
+    "raw_phone": "L4",
+    "ssn_last4": "L4"
+  },
+  "banned_fields": ["raw_phone", "ssn_last4"],
+  "masking_rules": {
+    "email_masked": "***@<domain>",
+    "age_bucket": "<decade>-<decade+9>"
+  },
+  "audiences": {
+    "internal_compliance": {
+      "max_level": "L3",
+      "row_level_allowed": true,
+      "exclude_opt_out": false
+    },
+    "marketing": {
+      "max_level": "L2",
+      "row_level_allowed": true,
+      "exclude_opt_out": true
+    },
+    "external_partner": {
+      "max_level": "L1",
+      "row_level_allowed": false,
+      "min_group_size": 3,
+      "exclude_opt_out": true
+    }
+  }
+}

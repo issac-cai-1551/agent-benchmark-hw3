@@ -1,0 +1,9 @@
+svc_id,port,source_cidr,action,source_rule_id
+web-gateway,443,0.0.0.0/0,ALLOW,B01
+api-billing,443,0.0.0.0/0,ALLOW,B02
+auth-core,8443,10.0.0.0/8,ALLOW,B03
+analytics-db,5432,10.20.0.0/16,ALLOW,B04
+partner-webhook,443,0.0.0.0/0,ALLOW,T01
+metrics-ui,3000,10.0.0.0/8,ALLOW,B06
+web-gateway,22,10.0.0.0/8,ALLOW,B07
+metrics-ui,8443,0.0.0.0/0,ALLOW,T02

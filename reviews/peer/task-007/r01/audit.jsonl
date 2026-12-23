@@ -1,0 +1,15 @@
+{"task":"task-007","case":"check","rc":0,"output":["task-007 hard 9/10","initial reference OK","initial valid OK","initial wrong OK","initial empty OK","revision reference OK","revision valid OK","revision wrong OK","revision empty OK"],"stderr":""}
+{"task":"task-007","case":"check-result","rc":0,"output":["runs 1 {'PASS': 1} primary 1","initial->final {'PASS->PASS': 1}","hard PASS 1/1","dd891c182662 {'PASS': 1} PASS 1/1 = 100.0%"],"stderr":""}
+{"task":"task-007","stage":"initial","case":"record","python":"3.12.16","lines":[1,12],"calls":5,"seconds":13.765,"first_input":1170,"budget":{"max_steps":50,"timeout_sec":900.0},"files":3,"hashes_match":true,"independent_match":true,"original":"initial 0 PASS"}
+{"task":"task-007","stage":"initial","case":"snapshot","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-007","stage":"initial","case":"equivalent","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-007","stage":"initial","case":"quoted_newline","expected":1,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-007","stage":"initial","case":"changed_input","expected":1,"rc":1,"output":"FAIL input modified orders.json","stderr":""}
+{"task":"task-007","stage":"initial","case":"missing_input","expected":1,"rc":2,"output":"VERIFIER_ERROR FileNotFoundError: [Errno 2] No such file or directory: '<copy>/orders.json'","stderr":""}
+{"task":"task-007","stage":"revision","case":"record","python":"3.12.16","lines":[13,22],"calls":4,"seconds":20.503,"first_input":4852,"budget":{"max_steps":40,"timeout_sec":600.0},"files":5,"hashes_match":true,"independent_match":true,"original":"revision 0 PASS"}
+{"task":"task-007","stage":"revision","case":"snapshot","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-007","stage":"revision","case":"equivalent","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-007","stage":"revision","case":"quoted_newline","expected":1,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-007","stage":"revision","case":"changed_input","expected":1,"rc":1,"output":"FAIL input modified orders.json","stderr":""}
+{"task":"task-007","stage":"revision","case":"missing_input","expected":1,"rc":2,"output":"VERIFIER_ERROR FileNotFoundError: [Errno 2] No such file or directory: '<copy>/orders.json'","stderr":""}
+{"task":"task-007","stage":"revision","case":"single_rule","expected":1,"rc":1,"output":"FAIL notices.json content mismatch","stderr":""}

@@ -1,0 +1,15 @@
+{"task":"task-003","case":"check","rc":0,"output":["task-003 medium 6/10","initial reference OK","initial valid OK","initial wrong OK","initial empty OK","revision reference OK","revision valid OK","revision wrong OK","revision empty OK"],"stderr":""}
+{"task":"task-003","case":"check-result","rc":0,"output":["runs 1 {'PASS': 1} primary 1","initial->final {'PASS->PASS': 1}","medium PASS 1/1","dd891c182662 {'PASS': 1} PASS 1/1 = 100.0%"],"stderr":""}
+{"task":"task-003","stage":"initial","case":"record","python":"3.12.16","lines":[1,10],"calls":4,"seconds":13.608,"first_input":1129,"budget":{"max_steps":40,"timeout_sec":900.0},"files":3,"hashes_match":true,"independent_match":true,"original":"initial 0 PASS"}
+{"task":"task-003","stage":"initial","case":"snapshot","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-003","stage":"initial","case":"equivalent","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-003","stage":"initial","case":"quoted_newline","expected":1,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-003","stage":"initial","case":"changed_input","expected":1,"rc":1,"output":"FAIL input modified shifts.json","stderr":""}
+{"task":"task-003","stage":"initial","case":"missing_input","expected":1,"rc":2,"output":"VERIFIER_ERROR FileNotFoundError: [Errno 2] No such file or directory: '<copy>/shifts.json'","stderr":""}
+{"task":"task-003","stage":"revision","case":"record","python":"3.12.16","lines":[11,20],"calls":4,"seconds":44.085,"first_input":5376,"budget":{"max_steps":35,"timeout_sec":600.0},"files":4,"hashes_match":true,"independent_match":true,"original":"revision 0 PASS"}
+{"task":"task-003","stage":"revision","case":"snapshot","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-003","stage":"revision","case":"equivalent","expected":0,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-003","stage":"revision","case":"quoted_newline","expected":1,"rc":0,"output":"PASS","stderr":""}
+{"task":"task-003","stage":"revision","case":"changed_input","expected":1,"rc":1,"output":"FAIL input modified shifts.json","stderr":""}
+{"task":"task-003","stage":"revision","case":"missing_input","expected":1,"rc":2,"output":"VERIFIER_ERROR FileNotFoundError: [Errno 2] No such file or directory: '<copy>/shifts.json'","stderr":""}
+{"task":"task-003","stage":"revision","case":"single_rule","expected":1,"rc":1,"output":"FAIL hours.json content mismatch","stderr":""}

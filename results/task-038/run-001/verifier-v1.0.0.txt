@@ -1,0 +1,2 @@
+initial 0 {"sources_intact": true, "effective_deployments.json": true, "release_manifest.csv": true}
+revision 0 {"sources_intact": true, "effective_deployments.json": true, "release_manifest.csv": true, "change_audit.json": true}

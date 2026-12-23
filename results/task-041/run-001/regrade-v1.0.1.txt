@@ -1,0 +1,19 @@
+task_id: task-041
+run_id: run-001
+timestamp_utc: 2026-12-23T13:05:24Z
+mode: offline_snapshot
+execution_task_version: 1.0.0
+execution_task_commit: f4c6ef308fd236eab7ea093720ca0f8b63441abf
+scoring_task_version: 1.0.1
+scoring_task_commit: 386fdbc26288c2d67663dcd51e29012cd933a89e
+new_model_calls: 0
+docker_image: python:3.12-slim-bookworm
+docker_flags: --rm --network=none --cap-drop=ALL --read-only --tmpfs /tmp -e PYTHONDONTWRITEBYTECODE=1
+python_command: python3 -I /tests/verify.py
+
+[initial] snapshot_files_verified=6 rc=0 stderr=''
+[initial] cmd=C:\Program Files\Docker\Docker\resources\bin\docker.exe run --rm --network=none --cap-drop=ALL --read-only --tmpfs /tmp -v D:\courses\智能推理\agent-benchmark-hw3\results\task-041\run-001\initial\workspace:/workspace:ro -v D:\courses\智能推理\agent-benchmark-hw3\tasks\task-041\steps\initial\tests:/tests:ro -w /workspace -e PYTHONDONTWRITEBYTECODE=1 python:3.12-slim-bookworm python3 -I /tests/verify.py
+[initial] stdout={"sources_intact": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}
+[revision] snapshot_files_verified=8 rc=0 stderr=''
+[revision] cmd=C:\Program Files\Docker\Docker\resources\bin\docker.exe run --rm --network=none --cap-drop=ALL --read-only --tmpfs /tmp -v D:\courses\智能推理\agent-benchmark-hw3\results\task-041\run-001\revision\workspace:/workspace:ro -v D:\courses\智能推理\agent-benchmark-hw3\tasks\task-041\steps\revision\tests:/tests:ro -w /workspace -e PYTHONDONTWRITEBYTECODE=1 python:3.12-slim-bookworm python3 -I /tests/verify.py
+[revision] stdout={"sources_intact": true, "effective_configs": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}

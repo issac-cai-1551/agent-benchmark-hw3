@@ -1,0 +1,9 @@
+id,name,plan,state
+M01,张伟,regular,ACTIVEX
+M02,王芳,student,ACTIVE
+M03,李强,student,ACTIVE
+M04,刘洋,regular,EXPIRED
+M05,陈杰,student,EXPIRED
+M06,杨静,student,ACTIVE
+M07,周涛,regular,ACTIVE
+M08,吴敏,student,ACTIVE

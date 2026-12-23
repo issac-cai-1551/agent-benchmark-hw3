@@ -1,0 +1,27 @@
+{
+  "id": "task-002",
+  "author": "241880114_崔恒铭",
+  "reviewer": "",
+  "category": "D1",
+  "capability": "借阅到期统计与新增每人上限后的状态同步",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 30
+    },
+    "revision": {
+      "max_steps": 25
+    }
+  },
+  "secondary_categories": [],
+  "domain": "library",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 0,
+    "state_management": 0,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "D1 新增约束适应，五维合计 3 分，easy。"
+}

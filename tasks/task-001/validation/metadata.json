@@ -1,0 +1,27 @@
+{
+  "id": "task-001",
+  "author": "241880114_崔恒铭",
+  "reviewer": "",
+  "category": "D1",
+  "capability": "库存可用量汇总与新增安全库存缺口一致性",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 30
+    },
+    "revision": {
+      "max_steps": 25
+    }
+  },
+  "secondary_categories": [],
+  "domain": "inventory",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 0,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 0,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "D1 新增约束适应，五维合计 3 分，easy。"
+}

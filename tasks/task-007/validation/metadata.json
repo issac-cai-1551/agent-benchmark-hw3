@@ -1,0 +1,29 @@
+{
+  "id": "task-007",
+  "author": "241880114_崔恒铭",
+  "reviewer": "",
+  "category": "D1",
+  "capability": "订单履约、部分退款、库存与客户通知的跨产物一致性",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 40
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "orders",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 1,
+    "state_management": 2,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "D1 新增约束适应，五维合计 9 分，hard。"
+}

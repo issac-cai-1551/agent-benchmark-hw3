@@ -13,24 +13,26 @@ def compute(wd):
     data = json.loads((wd / "loans.json").read_text(encoding="utf-8"))
     period = data["period_days"]
     by_borrower = {}
-    for ln in data["loans"]:
-        by_borrower.setdefault(ln["borrower"], []).append(ln)
-    over = {}
-    for b, lns in by_borrower.items():
-        ordered = sorted(lns, key=lambda x: (x["loan_date"], x["book"]))
-        for ln in ordered[3:]:
-            over.setdefault(b, set()).add(ln["book"])
+    for idx, ln in enumerate(data["loans"]):
+        by_borrower.setdefault(ln["borrower"], []).append(idx)
+    over_ids = set()
+    over_counts = {}
+    for b, idxs in by_borrower.items():
+        ordered = sorted(idxs, key=lambda i: (data["loans"][i]["loan_date"], data["loans"][i]["book"]))
+        for i in ordered[3:]:
+            over_ids.add(i)
+        if len(ordered) > 3:
+            over_counts[b] = str(len(ordered) - 3)
     rows, counts = [], {}
-    for ln in data["loans"]:
+    for idx, ln in enumerate(data["loans"]):
         due = date.fromisoformat(ln["loan_date"]) + timedelta(days=period[ln["book"]])
-        status = "OVER_LIMIT" if ln["book"] in over.get(ln["borrower"], set()) else "ACTIVE"
+        status = "OVER_LIMIT" if idx in over_ids else "ACTIVE"
         rows.append([ln["borrower"], ln["book"], due.isoformat(), status])
         counts[ln["borrower"]] = counts.get(ln["borrower"], 0) + 1
     rows.sort(key=lambda r: (r[0], r[1]))
     stats = {k: str(v) for k, v in counts.items()}
-    over_json = {b: str(len(s)) for b, s in over.items()}
     return {"due.csv": ("csv", ["borrower", "book", "due_date", "status"], rows),
-            "stats.json": ("json", stats), "over_limit.json": ("json", over_json)}
+            "stats.json": ("json", stats), "over_limit.json": ("json", over_counts)}
 
 
 def main():

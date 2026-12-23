@@ -1,6 +1,6 @@
 id,author,reviewer,category,version,status,review_commit,issue,revision,retest_run
 task-001,241880114_崔恒铭,,D1,1.0.0,reserved,,题目已交，本地校验通过，待补基线,,
-task-002,241880114_崔恒铭,,D1,1.0.0,reserved,,题目已交，本地校验通过，待补基线,,
+task-002,241880114_崔恒铭,,D1,1.0.1,reserved,,v1.0.0验收器按书名集合误判同名首条记录，v1.0.1改为逐条标记并复测,,
 task-003,241880114_崔恒铭,,D1,1.0.0,reserved,,题目已交，本地校验通过，待补基线,,
 task-004,241880114_崔恒铭,,D1,1.0.0,reserved,,题目已交，本地校验通过，待补基线,,
 task-005,241880114_崔恒铭,,D1,1.0.0,reserved,,题目已交，本地校验通过，待补基线,,

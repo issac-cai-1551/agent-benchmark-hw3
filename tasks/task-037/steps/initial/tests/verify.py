@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,6 +9,23 @@ def unique(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("duplicate keys")
     return dict(pairs)
+
+
+def strict_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(strict_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+EXPECTED_SOURCE_SHA256 = {
+    "products.csv": "f9cc5b44850bb1c0181a78c68aa33da28dba225d62b5e6ff8d190702d147d22f",
+    "promos.csv": "4325f93e8fddadd22e40d025a01ea87df0417a354a2305f1a190f477937db99b",
+    "pricing_policy.json": "9022ee727faa11cfd1e7b0aaa05e1be1846e455777a9981bf1d0fa044adbad20",
+}
 
 
 EXPECTED_PRODUCTS = [
@@ -58,16 +76,14 @@ def read_csv(path):
 
 def check_sources():
     try:
-        prod = Path("products.csv")
-        prom = Path("promos.csv")
-        pol = Path("pricing_policy.json")
-        if any(p.is_symlink() or not p.is_file() for p in (prod, prom, pol)):
-            return False
-        if read_csv(prod) != EXPECTED_PRODUCTS or read_csv(prom) != EXPECTED_PROMOS:
-            return False
-        policy = json.loads(pol.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        return policy.get("priority_order") == ["MAP_FLOOR", "NON_STACKABLE", "BEST_PRICE", "BASE_PRICE"]
-    except (OSError, ValueError, csv.Error):
+        for name, expected_sha in EXPECTED_SOURCE_SHA256.items():
+            p = Path(name)
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > 1_000_000:
+                return False
+            if hashlib.sha256(p.read_bytes()).hexdigest() != expected_sha:
+                return False
+        return True
+    except OSError:
         return False
 
 
@@ -98,10 +114,7 @@ def check_audit():
         return False
     try:
         data = json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        return (
-            data == EXPECTED_AUDIT
-            and all(type(v["final_price"]) is int for v in data.values())
-        )
+        return strict_equal(data, EXPECTED_AUDIT)
     except (OSError, ValueError, RecursionError):
         return False
 

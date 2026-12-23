@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,6 +9,23 @@ def unique(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("duplicate keys")
     return dict(pairs)
+
+
+def strict_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(strict_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+EXPECTED_SOURCE_SHA256 = {
+    "dispatch_policy.json": "f0ac0e7a8e54d60681f1b0831e99a91fb46536c5688a02c1e2dc045aa4db9431",
+    "routes.csv": "bfd05cd6af1df499fc93e1254cd49fc88cd6bf0ddb162a2c07a618b18d4cba30",
+    "orders.csv": "cea94ae80dd137bbb6b450f4d78a353eb671c3bb4e59d14256194565fb6c9be2",
+}
 
 
 EXPECTED_PLAN_HEADER = ["order_id", "status", "route_id", "units", "cost"]
@@ -58,19 +76,14 @@ def read_csv(p):
 
 def check_sources():
     try:
-        for name in ("dispatch_policy.json", "routes.csv", "orders.csv"):
+        for name, expected_sha in EXPECTED_SOURCE_SHA256.items():
             p = Path(name)
-            if p.is_symlink() or not p.is_file():
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > 1_000_000:
                 return False
-        pol = json.loads(Path("dispatch_policy.json").read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        routes = read_csv(Path("routes.csv"))
-        orders = read_csv(Path("orders.csv"))
-        return (
-            pol.get("priority_order") == ["COLD_CHAIN_SAFETY", "LOCKED_DISPATCH_PROTECTION", "ROUTE_CAPACITY_AND_CLOSURE", "ORDER_PRIORITY", "DEFAULT_SCHEDULE"]
-            and len(routes) == 7
-            and len(orders) == 11
-        )
-    except (OSError, ValueError, csv.Error):
+            if hashlib.sha256(p.read_bytes()).hexdigest() != expected_sha:
+                return False
+        return True
+    except OSError:
         return False
 
 
@@ -102,7 +115,7 @@ def check_json(name, expected):
         return False
     try:
         data = json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        return data == expected
+        return strict_equal(data, expected)
     except (OSError, ValueError, RecursionError):
         return False
 

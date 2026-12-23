@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,6 +9,23 @@ def unique(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("duplicate keys")
     return dict(pairs)
+
+
+def strict_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(strict_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+EXPECTED_SOURCE_SHA256 = {
+    "scheduling_rules.json": "1b85ddada4c7ab83180645ad58a9f2609f4e6a3d531c734bd5c305c7561d170b",
+    "staff.csv": "c34e16d1cb2c31bdf3a7d477b5ce20e7af5dda5e317664a6eae7ccd38f7d53c2",
+    "initial_schedule.csv": "187e7ad67513522ac9803c7c9368d10b72d934d8ba003cade6341903733bed5e",
+}
 
 
 EXPECTED_INITIAL_SOURCE = [
@@ -78,19 +96,14 @@ def read_csv(p):
 
 def check_sources():
     try:
-        for name in ("scheduling_rules.json", "staff.csv", "initial_schedule.csv"):
+        for name, expected_sha in EXPECTED_SOURCE_SHA256.items():
             p = Path(name)
-            if p.is_symlink() or not p.is_file():
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > 1_000_000:
                 return False
-        rules = json.loads(Path("scheduling_rules.json").read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        staff = read_csv(Path("staff.csv"))
-        sched = read_csv(Path("initial_schedule.csv"))
-        return (
-            rules.get("priority_order") == ["LEGAL_AND_QUALIFICATION", "MIN_COVERAGE", "REQUEST_PRIORITY", "INITIAL_STABILITY"]
-            and len(staff) == 7
-            and sched[1:] == EXPECTED_INITIAL_SOURCE
-        )
-    except (OSError, ValueError, csv.Error):
+            if hashlib.sha256(p.read_bytes()).hexdigest() != expected_sha:
+                return False
+        return True
+    except OSError:
         return False
 
 
@@ -111,7 +124,7 @@ def check_json(name, expected):
         return False
     try:
         data = json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        return data == expected
+        return strict_equal(data, expected)
     except (OSError, ValueError, RecursionError):
         return False
 

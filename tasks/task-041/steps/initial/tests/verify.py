@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import importlib.util
 import json
 from collections import Counter
@@ -9,6 +10,23 @@ def unique(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("duplicate keys")
     return dict(pairs)
+
+
+def strict_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(strict_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+EXPECTED_SOURCE_SHA256 = {
+    "gateway_policy.json": "9832230a804c2f655ec7a27a7b96ab745ba6a37e7c2b52582029aa787ba1e59e",
+    "routes.json": "7bf0feb5bb085c24d44287a4df25629881f54f6f98af9cc1afd277a61e0604a1",
+    "sample_requests.json": "434bb9ce54fd56f8c747701baff7e2cdad2e11cadcc369b1fd5f04eeecf73a20",
+}
 
 
 EXPECTED_HEADER = ["req_id", "action", "backend", "effective_rate_limit", "matched_rule", "cap_applied"]
@@ -41,21 +59,14 @@ EXPECTED_CONFLICTS = {
 
 def check_sources():
     try:
-        for name in ("gateway_policy.json", "routes.json", "sample_requests.json"):
+        for name, expected_sha in EXPECTED_SOURCE_SHA256.items():
             p = Path(name)
-            if p.is_symlink() or not p.is_file():
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > 1_000_000:
                 return False
-            json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        pol = json.loads(Path("gateway_policy.json").read_text(encoding="utf-8-sig"))
-        routes = json.loads(Path("routes.json").read_text(encoding="utf-8-sig"))
-        reqs = json.loads(Path("sample_requests.json").read_text(encoding="utf-8-sig"))
-        return (
-            pol.get("global_max_rpm") == 1000
-            and pol.get("exempt_tenants") == []
-            and len(routes) == 10
-            and len(reqs) == 15
-        )
-    except (OSError, ValueError, RecursionError):
+            if hashlib.sha256(p.read_bytes()).hexdigest() != expected_sha:
+                return False
+        return True
+    except OSError:
         return False
 
 
@@ -76,6 +87,7 @@ def check_engine():
             if (
                 out["action"] != exp[1]
                 or out["backend"] != exp[2]
+                or type(out["effective_rate_limit"]) is not int
                 or str(out["effective_rate_limit"]) != exp[3]
                 or out["matched_rule"] != exp[4]
                 or out["cap_applied"] != exp[5]
@@ -120,7 +132,7 @@ def check_conflicts():
         return False
     try:
         data = json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        return data == EXPECTED_CONFLICTS
+        return strict_equal(data, EXPECTED_CONFLICTS)
     except (OSError, ValueError, RecursionError):
         return False
 

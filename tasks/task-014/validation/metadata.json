@@ -1,0 +1,28 @@
+{
+  "id": "task-014",
+  "author": "张祎卓",
+  "reviewer": "",
+  "category": "D2",
+  "capability": "云账单规则替换与历史明细、期末状态同步",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 30
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "云计费",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 2,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 2,
+    "artifact_consistency": 2
+  }
+}

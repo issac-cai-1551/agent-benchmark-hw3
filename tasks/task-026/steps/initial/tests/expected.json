@@ -1,11 +1,12 @@
 {
-  "compat.md": "bcf3d91f49ead1084cef5e7ea1146e813f6eac8f52f8c66e59aeefb499220ac5",
+  "compat.md": "fde55ef4fd5c4dcc9f4117ccb57d79b6402873898e04d5d3cbc03369c1d97b77",
   "lock.json": {
-    "meta": {},
-    "packages": {
-      "flask": "3.0.0",
-      "numpy": "1.26.4",
-      "pandas": "2.0.3"
+    "__allow_empty_meta__": {
+      "packages": {
+        "flask": "3.0.0",
+        "numpy": "1.26.4",
+        "pandas": "2.0.3"
+      }
     }
   },
   "requirements.txt": "50e4b2489e70c3edbfa083c73b6c33d0394a87966bc2db85403d24eb024134b8"

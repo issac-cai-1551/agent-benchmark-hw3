@@ -1,0 +1,4 @@
+role,module,access
+analyst,finance,allow
+analyst,sales,allow
+guest,finance,deny

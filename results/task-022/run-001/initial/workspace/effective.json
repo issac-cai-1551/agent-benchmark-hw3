@@ -1,0 +1,7 @@
+{
+  "request_timeout": 30,
+  "retry_count": 2,
+  "backoff_sec": 3,
+  "request_timeout_ms": 30000,
+  "total_retry_window": 6000
+}

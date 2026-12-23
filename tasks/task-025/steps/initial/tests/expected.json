@@ -27,33 +27,7 @@
     ]
   ],
   "metric.md": "56aaf480528949213c31394a63bbee7e5b08965f2ba89ab457bbe5d01d2b5d5a",
-  "sales.csv": [
-    [
-      "date",
-      "channel",
-      "amount"
-    ],
-    [
-      "2024-01-01",
-      "web",
-      "100"
-    ],
-    [
-      "2024-01-01",
-      "store",
-      "200"
-    ],
-    [
-      "2024-01-02",
-      "",
-      "150"
-    ],
-    [
-      "2024-01-03",
-      "web",
-      "300"
-    ]
-  ],
+  "sales.csv": "f17dd6a4ef21ba98cb68611a8c15c58f083d23f3a6d1627f3d4eb4261d244186",
   "summary.json": {
     "uncounted": 1
   }

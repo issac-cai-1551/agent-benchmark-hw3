@@ -1,21 +1,5 @@
 {
-  "events.csv": [
-    [
-      "id",
-      "utc_time",
-      "value"
-    ],
-    [
-      "e1",
-      "2024-01-05T08:00:00Z",
-      "10"
-    ],
-    [
-      "e2",
-      "2024-01-05T15:30:00Z",
-      "20"
-    ]
-  ],
+  "events.csv": "c1b3a6dc7fac49ec4db6887387613696ecc88f59871d68e14647f5cde03f9ccd",
   "local.csv": [
     [
       "id",

@@ -1,0 +1,29 @@
+{
+  "id": "task-037",
+  "author": "vLouisv",
+  "reviewer": "",
+  "category": "D6",
+  "capability": "在叠加促销与活动冲突时依据最低限价（MAP）及不可叠加约束计算最优合规价格并同步审计记录",
+  "source": "原创合成电商定价与促销规则数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 40
+    },
+    "revision": {
+      "max_steps": 30
+    }
+  },
+  "secondary_categories": [
+    "D3"
+  ],
+  "domain": "pricing_promotion",
+  "difficulty": "easy",
+  "difficulty_scores": {
+    "requirement_reasoning": 0,
+    "impact_scope": 1,
+    "constraint_complexity": 1,
+    "state_management": 0,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "基线阶段规则明确（0/1/1/0/1 合计 3 分）；修订阶段新增大促规则与不可叠加、品牌最低限价冲突，需筛选合规最优子集并同步价格表与审计记录。"
+}

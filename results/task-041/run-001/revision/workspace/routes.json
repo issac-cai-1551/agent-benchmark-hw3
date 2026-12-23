@@ -1,0 +1,122 @@
+[
+  {
+    "rule_id": "R01",
+    "tenant": "*",
+    "region": "*",
+    "method": "GET",
+    "path": "/v1/health",
+    "match_type": "exact",
+    "priority": 100,
+    "action": "ALLOW",
+    "backend": "health-svc",
+    "rate_limit": 2000
+  },
+  {
+    "rule_id": "R02",
+    "tenant": "*",
+    "region": "ap",
+    "method": "*",
+    "path": "/v1/admin",
+    "match_type": "prefix",
+    "priority": 50,
+    "action": "DENY",
+    "backend": "none",
+    "rate_limit": 0
+  },
+  {
+    "rule_id": "R03",
+    "tenant": "acme",
+    "region": "*",
+    "method": "*",
+    "path": "/v1/admin",
+    "match_type": "prefix",
+    "priority": 10,
+    "action": "ALLOW",
+    "backend": "admin-vip",
+    "rate_limit": 600
+  },
+  {
+    "rule_id": "R04",
+    "tenant": "*",
+    "region": "*",
+    "method": "POST",
+    "path": "/v1/orders",
+    "match_type": "prefix",
+    "priority": 20,
+    "action": "ALLOW",
+    "backend": "orders-v1",
+    "rate_limit": 400
+  },
+  {
+    "rule_id": "R05",
+    "tenant": "*",
+    "region": "*",
+    "method": "POST",
+    "path": "/v1/orders/bulk",
+    "match_type": "exact",
+    "priority": 80,
+    "action": "ALLOW",
+    "backend": "orders-bulk",
+    "rate_limit": 150
+  },
+  {
+    "rule_id": "R06",
+    "tenant": "beta",
+    "region": "*",
+    "method": "POST",
+    "path": "/v1/orders",
+    "match_type": "prefix",
+    "priority": 90,
+    "action": "ALLOW",
+    "backend": "orders-beta",
+    "rate_limit": 450
+  },
+  {
+    "rule_id": "R07",
+    "tenant": "*",
+    "region": "eu",
+    "method": "GET",
+    "path": "/v1/catalog",
+    "match_type": "prefix",
+    "priority": 40,
+    "action": "ALLOW",
+    "backend": "catalog-eu",
+    "rate_limit": 800
+  },
+  {
+    "rule_id": "R08",
+    "tenant": "*",
+    "region": "*",
+    "method": "GET",
+    "path": "/v1/catalog/items",
+    "match_type": "prefix",
+    "priority": 30,
+    "action": "ALLOW",
+    "backend": "catalog-items",
+    "rate_limit": 1200
+  },
+  {
+    "rule_id": "R09",
+    "tenant": "gamma",
+    "region": "ap",
+    "method": "GET",
+    "path": "/v1/catalog",
+    "match_type": "prefix",
+    "priority": 30,
+    "action": "ALLOW",
+    "backend": "catalog-gamma",
+    "rate_limit": 300
+  },
+  {
+    "rule_id": "R10",
+    "tenant": "*",
+    "region": "*",
+    "method": "*",
+    "path": "/v1/export",
+    "match_type": "prefix",
+    "priority": 50,
+    "action": "ALLOW",
+    "backend": "export-std",
+    "rate_limit": 250
+  }
+]

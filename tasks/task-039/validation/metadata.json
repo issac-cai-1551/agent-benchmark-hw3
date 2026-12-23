@@ -1,0 +1,30 @@
+{
+  "id": "task-039",
+  "author": "vLouisv",
+  "reviewer": "",
+  "category": "D6",
+  "capability": "在医疗排班调班与人力冲突中按资质、工时合规与请求优先级顺序串行裁决并同步排班、工时和交接表",
+  "source": "原创合成医院排班与合规数据",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 35
+    }
+  },
+  "secondary_categories": [
+    "D3",
+    "D5"
+  ],
+  "domain": "hospital_scheduling",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 1,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "需按 P1 > P2 > P3 顺序（而非表序）基于实时排班状态串行裁决，高优先级申请会消耗医生工时配额导致早先提交的低优先级申请被拒绝，同时同步更新三类交付物。"
+}

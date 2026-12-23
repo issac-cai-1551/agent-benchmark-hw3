@@ -1,0 +1,26 @@
+{
+  "priority_order": [
+    "P0_SECURITY_REDLINE",
+    "EMERGENCY_TICKET",
+    "DEFAULT_POLICY"
+  ],
+  "p0_redlines": [
+    {
+      "id": "P0_NO_PUBLIC_DB_OR_SSH",
+      "blocked_public_ports": [22, 3306, 5432, 6379],
+      "public_cidr": "0.0.0.0/0",
+      "description": "任何服务均禁止向 0.0.0.0/0 开放高危端口（22, 3306, 5432, 6379）。"
+    },
+    {
+      "id": "P0_INTERNAL_TIER_NO_PUBLIC",
+      "restricted_tier": "internal",
+      "public_cidr": "0.0.0.0/0",
+      "description": "tier=internal 的服务禁止对 0.0.0.0/0 开放任何端口。"
+    },
+    {
+      "id": "P0_FROZEN_SERVICE",
+      "applies_to": "post_baseline_changes",
+      "description": "frozen=true 的服务处于变更冻结期，任何后续变更工单均不得新增或修改其防火墙规则（原有合法基线规则保留）。"
+    }
+  ]
+}

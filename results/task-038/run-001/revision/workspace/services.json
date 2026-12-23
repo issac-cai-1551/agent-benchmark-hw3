@@ -1,0 +1,52 @@
+{
+  "checkout": {
+    "replicas": 3,
+    "timeout_ms": 3000,
+    "feature_flags": [
+      "idempotency_v2"
+    ],
+    "env_overrides": {
+      "prod": {
+        "replicas": 4,
+        "timeout_ms": 2500,
+        "feature_flags": [
+          "strict_audit"
+        ]
+      }
+    }
+  },
+  "search": {
+    "replicas": 2,
+    "timeout_ms": 1500,
+    "feature_flags": [
+      "fuzzy_match"
+    ],
+    "env_overrides": {
+      "prod": {
+        "replicas": 4
+      }
+    }
+  },
+  "inventory": {
+    "replicas": 2,
+    "timeout_ms": 2000,
+    "feature_flags": [],
+    "env_overrides": {
+      "staging": {
+        "replicas": 3
+      }
+    }
+  },
+  "notifier": {
+    "replicas": 1,
+    "timeout_ms": 4000,
+    "feature_flags": [
+      "async_retry"
+    ],
+    "env_overrides": {
+      "prod": {
+        "replicas": 2
+      }
+    }
+  }
+}

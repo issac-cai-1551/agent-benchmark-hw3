@@ -1,0 +1,16 @@
+{
+  "priority_order": [
+    "MAP_FLOOR",
+    "NON_STACKABLE",
+    "BEST_PRICE",
+    "BASE_PRICE"
+  ],
+  "discount_formula": "final_price = list_price * (100 - sum_of_discount_pct) // 100",
+  "tie_breaker": "lexicographically_smallest_sorted_promo_ids",
+  "rules": {
+    "MAP_FLOOR": "任何促销组合折后价必须大于或等于商品的 map_price；折后价低于 map_price 的方案无效（不得截断为 map_price）。",
+    "NON_STACKABLE": "stackable=false 的促销仅可单独使用，不得与任何其他促销叠加；只有全部 stackable=true 的促销才可组合。",
+    "BEST_PRICE": "在所有适用该商品且满足 MAP_FLOOR 与 NON_STACKABLE 的非空促销子集中，选择 final_price 最低的方案；若价格相同，按升序排序后的促销 ID 列表字典序最小者优先。",
+    "BASE_PRICE": "若没有任何有效非空促销子集，则不应用促销，final_price 等于 list_price。"
+  }
+}

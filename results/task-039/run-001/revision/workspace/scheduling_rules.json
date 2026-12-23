@@ -1,0 +1,23 @@
+{
+  "priority_order": [
+    "LEGAL_AND_QUALIFICATION",
+    "MIN_COVERAGE",
+    "REQUEST_PRIORITY",
+    "INITIAL_STABILITY"
+  ],
+  "days_order": ["Mon", "Tue", "Wed"],
+  "units": ["ICU", "WARD"],
+  "shift_types": ["DAY", "NIGHT"],
+  "constraints": {
+    "QUAL_MISMATCH": "unit=ICU 的班次只能由 icu_certified=true 的医生承担。",
+    "MAX_SHIFTS_EXCEEDED": "每位医生总班次数不得超过其 max_shifts。",
+    "SINGLE_SHIFT_PER_DAY": "同一医生在同一天（Mon/Tue/Wed）最多只能承担 1 个班次。",
+    "CONSECUTIVE_NIGHT": "同一医生不得在相邻两天连续承担 NIGHT 班次（Mon NIGHT 与 Tue NIGHT，或 Tue NIGHT 与 Wed NIGHT）。",
+    "MIN_COVERAGE": "每个 (day, shift_type, unit) 槽位必须恰好安排 1 名医生，不得空缺或取消。"
+  },
+  "request_processing": {
+    "order": ["P1", "P2", "P3"],
+    "tie_breaker": "submitted_order_ascending",
+    "mode": "sequential_stateful"
+  }
+}

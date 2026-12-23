@@ -1,0 +1,25 @@
+{
+  "priority_order": [
+    "HARD_CAP",
+    "FREEZE_LOCK",
+    "ENV_OVERRIDE",
+    "ALL_ENV_CHANGE",
+    "SERVICE_DEFAULT",
+    "GLOBAL_DEFAULT"
+  ],
+  "security_hotfix_exception": {
+    "change_type": "SECURITY_HOTFIX",
+    "overrides": "FREEZE_LOCK",
+    "allowed_fields": [
+      "feature_flags_add"
+    ],
+    "forbidden_fields_when_frozen": [
+      "replicas",
+      "timeout_ms"
+    ],
+    "never_overrides": [
+      "HARD_CAP"
+    ],
+    "description": "当且仅当变更类型为 SECURITY_HOTFIX 且只包含 feature_flags_add 时，可越过 FREEZE_LOCK；不得修改冻结服务的 replicas 或 timeout_ms，且永不可突破 HARD_CAP。"
+  }
+}

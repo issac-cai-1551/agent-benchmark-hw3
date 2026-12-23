@@ -1,0 +1,8 @@
+sku,brand,category,list_price,map_price
+SKU-001,Acme,audio,1000,720
+SKU-002,Acme,audio,800,640
+SKU-003,Nova,audio,600,510
+SKU-004,Acme,wearable,500,450
+SKU-005,Zen,home,400,320
+SKU-006,Nova,wearable,900,850
+SKU-007,Zen,home,1000,650

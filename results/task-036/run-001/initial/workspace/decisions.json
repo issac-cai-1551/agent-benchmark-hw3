@@ -1,0 +1,36 @@
+{
+  "B01": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B02": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B03": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B04": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B05": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B06": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B07": {
+    "status": "APPLIED",
+    "violated_policies": []
+  },
+  "B08": {
+    "status": "REJECTED",
+    "violated_policies": [
+      "P0_NO_PUBLIC_DB_OR_SSH"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "handover.csv": "3b4e2d4f83575245a64c08769498bff1b664e17f7bbbf09f0c6fa6ce38c22d2d",
+  "hours_summary.json": "134e4ab5516eccf8ae04de3d45e500041eace5542c2c07d5ee121eaea8ddb17a",
+  "initial_schedule.csv": "187e7ad67513522ac9803c7c9368d10b72d934d8ba003cade6341903733bed5e",
+  "request_decisions.json": "d25b37686297ec9a46e2a369f8aec51cd86e2937d5f85ced403884cc196d538f",
+  "roster.csv": "c268b3eb7d9fe6fe18f51e6c0402dc5294a12631075891840379aabf4b56511f",
+  "scheduling_rules.json": "1b85ddada4c7ab83180645ad58a9f2609f4e6a3d531c734bd5c305c7561d170b",
+  "staff.csv": "c34e16d1cb2c31bdf3a7d477b5ce20e7af5dda5e317664a6eae7ccd38f7d53c2"
+}

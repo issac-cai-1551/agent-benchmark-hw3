@@ -1,0 +1,9 @@
+{
+  "SKU-001": { "final_price": 720, "applied_promos": ["P01", "P02", "P06"], "blocked_promos": ["P05"] },
+  "SKU-002": { "final_price": 640, "applied_promos": ["P01", "P02"], "blocked_promos": ["P05"] },
+  "SKU-003": { "final_price": 510, "applied_promos": ["P06"], "blocked_promos": ["P05"] },
+  "SKU-004": { "final_price": 450, "applied_promos": ["P02"], "blocked_promos": ["P05"] },
+  "SKU-005": { "final_price": 340, "applied_promos": ["P03"], "blocked_promos": ["P05", "P07"] },
+  "SKU-006": { "final_price": 900, "applied_promos": [], "blocked_promos": ["P04", "P05"] },
+  "SKU-007": { "final_price": 700, "applied_promos": ["P05"], "blocked_promos": [] }
+}

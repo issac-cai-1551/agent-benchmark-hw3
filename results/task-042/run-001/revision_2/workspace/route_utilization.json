@@ -1,0 +1,48 @@
+{
+  "R1": {
+    "used_units": 10,
+    "remaining_units": 0,
+    "orders": [
+      "O02",
+      "O03"
+    ]
+  },
+  "R2": {
+    "used_units": 5,
+    "remaining_units": 0,
+    "orders": [
+      "O10",
+      "O11"
+    ]
+  },
+  "R3": {
+    "used_units": 9,
+    "remaining_units": 3,
+    "orders": [
+      "O05",
+      "O12"
+    ]
+  },
+  "R4": {
+    "used_units": 4,
+    "remaining_units": 2,
+    "orders": [
+      "O06"
+    ]
+  },
+  "R5": {
+    "used_units": 7,
+    "remaining_units": 1,
+    "orders": [
+      "O08",
+      "O14"
+    ]
+  },
+  "R6": {
+    "used_units": 5,
+    "remaining_units": 1,
+    "orders": [
+      "O09"
+    ]
+  }
+}

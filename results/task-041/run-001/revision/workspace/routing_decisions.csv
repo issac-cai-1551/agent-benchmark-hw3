@@ -1,0 +1,16 @@
+req_id,action,backend,effective_rate_limit,matched_rule,cap_applied
+Q01,ALLOW,health-svc,400,R01,VIP_CAP
+Q02,DENY,none,0,R02,NONE
+Q03,ALLOW,admin-vip,400,R03,VIP_CAP
+Q04,ALLOW,orders-create-v2,200,R14,GLOBAL_CAP
+Q05,ALLOW,orders-bulk,150,R05,NONE
+Q06,ALLOW,orders-beta,200,R06,GLOBAL_CAP
+Q07,ALLOW,catalog-eu,200,R07,GLOBAL_CAP
+Q08,ALLOW,catalog-items,200,R08,GLOBAL_CAP
+Q09,ALLOW,catalog-items,200,R08,GLOBAL_CAP
+Q10,ALLOW,catalog-gamma,150,R09,REGION_CAP
+Q11,DENY,none,0,R11,NONE
+Q12,ALLOW,export-std,150,R10,REGION_CAP
+Q13,DENY,none,0,DEFAULT_DENY,NONE
+Q14,DENY,none,0,R02,NONE
+Q15,ALLOW,export-vip,150,R12,REGION_CAP

@@ -1,0 +1,7 @@
+{
+  "replicas": 2,
+  "timeout_ms": 2000,
+  "feature_flags": [
+    "metrics_v1"
+  ]
+}

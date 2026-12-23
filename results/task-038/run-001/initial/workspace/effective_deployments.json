@@ -1,0 +1,114 @@
+{
+  "dev": {
+    "checkout": {
+      "replicas": 3,
+      "timeout_ms": 3000,
+      "feature_flags": [
+        "idempotency_v2",
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "search": {
+      "replicas": 2,
+      "timeout_ms": 1500,
+      "feature_flags": [
+        "fuzzy_match",
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "inventory": {
+      "replicas": 2,
+      "timeout_ms": 2000,
+      "feature_flags": [
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "notifier": {
+      "replicas": 1,
+      "timeout_ms": 4000,
+      "feature_flags": [
+        "async_retry",
+        "metrics_v1"
+      ],
+      "frozen": false
+    }
+  },
+  "staging": {
+    "checkout": {
+      "replicas": 3,
+      "timeout_ms": 3000,
+      "feature_flags": [
+        "idempotency_v2",
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "search": {
+      "replicas": 2,
+      "timeout_ms": 1500,
+      "feature_flags": [
+        "fuzzy_match",
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "inventory": {
+      "replicas": 3,
+      "timeout_ms": 2000,
+      "feature_flags": [
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "notifier": {
+      "replicas": 1,
+      "timeout_ms": 4000,
+      "feature_flags": [
+        "async_retry",
+        "metrics_v1"
+      ],
+      "frozen": false
+    }
+  },
+  "prod": {
+    "checkout": {
+      "replicas": 4,
+      "timeout_ms": 2500,
+      "feature_flags": [
+        "idempotency_v2",
+        "metrics_v1",
+        "strict_audit"
+      ],
+      "frozen": true
+    },
+    "search": {
+      "replicas": 4,
+      "timeout_ms": 1500,
+      "feature_flags": [
+        "fuzzy_match",
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "inventory": {
+      "replicas": 2,
+      "timeout_ms": 2000,
+      "feature_flags": [
+        "metrics_v1"
+      ],
+      "frozen": false
+    },
+    "notifier": {
+      "replicas": 2,
+      "timeout_ms": 4000,
+      "feature_flags": [
+        "async_retry",
+        "metrics_v1"
+      ],
+      "frozen": false
+    }
+  }
+}

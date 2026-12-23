@@ -1,0 +1,6 @@
+{
+  "M1_COLD_WAIVER": {
+    "status": "REJECTED",
+    "violated_policy": "COLD_CHAIN_SAFETY"
+  }
+}

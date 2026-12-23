@@ -1,0 +1,5 @@
+promo_id,scope_type,scope_value,discount_pct,stackable
+P01,category,audio,10,true
+P02,brand,Acme,10,true
+P03,sku,SKU-005,15,false
+P04,sku,SKU-006,10,true

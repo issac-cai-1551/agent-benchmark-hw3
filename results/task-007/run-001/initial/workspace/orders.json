@@ -1,0 +1,87 @@
+{
+  "stock": {
+    "SKU-A": 100,
+    "SKU-B": 50,
+    "SKU-C": 20
+  },
+  "orders": [
+    {
+      "order_id": "O01",
+      "customer": "C1",
+      "sku": "SKU-A",
+      "qty": 5,
+      "unit_price_cents": 2000,
+      "shipped": true
+    },
+    {
+      "order_id": "O02",
+      "customer": "C1",
+      "sku": "SKU-B",
+      "qty": 3,
+      "unit_price_cents": 5000,
+      "shipped": true
+    },
+    {
+      "order_id": "O03",
+      "customer": "C2",
+      "sku": "SKU-A",
+      "qty": 10,
+      "unit_price_cents": 2000,
+      "shipped": true
+    },
+    {
+      "order_id": "O04",
+      "customer": "C2",
+      "sku": "SKU-C",
+      "qty": 2,
+      "unit_price_cents": 9000,
+      "shipped": false
+    },
+    {
+      "order_id": "O05",
+      "customer": "C3",
+      "sku": "SKU-B",
+      "qty": 4,
+      "unit_price_cents": 5000,
+      "shipped": true
+    },
+    {
+      "order_id": "O06",
+      "customer": "C3",
+      "sku": "SKU-C",
+      "qty": 1,
+      "unit_price_cents": 9000,
+      "shipped": true
+    },
+    {
+      "order_id": "O07",
+      "customer": "C4",
+      "sku": "SKU-A",
+      "qty": 7,
+      "unit_price_cents": 2000,
+      "shipped": false
+    },
+    {
+      "order_id": "O08",
+      "customer": "C4",
+      "sku": "SKU-B",
+      "qty": 6,
+      "unit_price_cents": 5000,
+      "shipped": true
+    }
+  ],
+  "returns": [
+    {
+      "order_id": "O02",
+      "returned_qty": 1
+    },
+    {
+      "order_id": "O03",
+      "returned_qty": 4
+    },
+    {
+      "order_id": "O06",
+      "returned_qty": 1
+    }
+  ]
+}

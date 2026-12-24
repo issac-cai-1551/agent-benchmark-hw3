@@ -1,7 +1,9 @@
 import csv
 import hashlib
+import io
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 INPUT_SHA = {"loans.json": "5987ba470a0cc4fc492eaa6c0d92ba27c4cf2f9cebfc7801717caaa7d3caeb35"}
@@ -44,6 +46,10 @@ def main():
             errors.append(f"missing input {fname}")
         elif hashlib.sha256(p.read_bytes()).hexdigest() != sha:
             errors.append(f"input modified {fname}")
+    if errors:
+        for e in errors:
+            print("FAIL", e)
+        return 1
     expected = compute(wd)
     for fname, spec in expected.items():
         p = wd / fname
@@ -59,9 +65,15 @@ def main():
             errors.append(f"{fname} is not utf-8")
             continue
         if spec[0] == "csv":
-            rows = list(csv.reader(text.splitlines()))
+            rows = list(csv.reader(io.StringIO(text, newline="")))
             if not rows or rows[0] != spec[1]:
                 errors.append(f"{fname} header mismatch")
+            elif fname == "due.csv":
+                keys = [(r[0], r[1]) if len(r) >= 2 else ("", "") for r in rows[1:]]
+                if keys != sorted(keys):
+                    errors.append(f"{fname} sort order mismatch")
+                elif Counter(tuple(r) for r in rows[1:]) != Counter(tuple(r) for r in spec[2]):
+                    errors.append(f"{fname} content mismatch")
             elif rows[1:] != spec[2]:
                 errors.append(f"{fname} content mismatch")
         else:

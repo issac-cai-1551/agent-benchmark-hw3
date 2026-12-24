@@ -1,5 +1,6 @@
 import csv
 import hashlib
+import io
 import json
 import sys
 from pathlib import Path
@@ -30,6 +31,10 @@ def main():
             errors.append(f"missing input {fname}")
         elif hashlib.sha256(p.read_bytes()).hexdigest() != sha:
             errors.append(f"input modified {fname}")
+    if errors:
+        for e in errors:
+            print("FAIL", e)
+        return 1
     expected = compute(wd)
     for fname, spec in expected.items():
         p = wd / fname
@@ -45,7 +50,7 @@ def main():
             errors.append(f"{fname} is not utf-8")
             continue
         if spec[0] == "csv":
-            rows = list(csv.reader(text.splitlines()))
+            rows = list(csv.reader(io.StringIO(text, newline="")))
             if not rows or rows[0] != spec[1]:
                 errors.append(f"{fname} header mismatch")
             elif rows[1:] != spec[2]:

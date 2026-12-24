@@ -1,0 +1,22 @@
+task-041 hard 9/10
+initial reference OK
+initial valid OK
+initial wrong OK
+initial empty OK
+revision reference OK
+revision valid OK
+revision wrong OK
+revision empty OK
+runs 1 {'PASS': 1} primary 1
+initial->final {'PASS->PASS': 1}
+hard PASS 1/1
+dd891c182662 {'PASS': 1} PASS 1/1 = 100.0%
+task-041 regressions: PASS
+precedence_order 1 {"sources_intact": true, "effective_configs": false, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}
+default_fallback 1 {"sources_intact": true, "effective_configs": false, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}
+{"task": "task-041", "stage": "initial", "mode": "replay", "rc": 0, "checks": {"sources_intact": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}, "stderr": "", "files": 6, "lines": [1, 20], "calls": 9, "seconds": 71.157, "budget": {"max_steps": 60, "timeout_sec": 1200.0}, "original": "PASS"}
+{"task": "task-041", "stage": "initial", "mode": "source_deleted", "rc": 1, "checks": {"sources_intact": false, "gateway_engine.py": false, "routing_decisions.csv": true, "conflict_report.json": true}, "stderr": "", "files": 6, "lines": [1, 20], "calls": 9, "seconds": 71.157, "budget": {"max_steps": 60, "timeout_sec": 1200.0}, "original": "PASS"}
+{"task": "task-041", "stage": "revision", "mode": "replay", "rc": 0, "checks": {"sources_intact": true, "effective_configs": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}, "stderr": "", "files": 8, "lines": [21, 30], "calls": 4, "seconds": 58.516, "budget": {"max_steps": 50, "timeout_sec": 900.0}, "original": "PASS"}
+{"task": "task-041", "stage": "revision", "mode": "equivalent", "rc": 0, "checks": {"sources_intact": true, "effective_configs": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}, "stderr": "", "files": 8, "lines": [21, 30], "calls": 4, "seconds": 58.516, "budget": {"max_steps": 50, "timeout_sec": 900.0}, "original": "PASS"}
+{"task": "task-041", "stage": "revision", "mode": "wrong_decision", "rc": 1, "checks": {"sources_intact": true, "effective_configs": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": false}, "stderr": "", "files": 8, "lines": [21, 30], "calls": 4, "seconds": 58.516, "budget": {"max_steps": 50, "timeout_sec": 900.0}, "original": "PASS"}
+{"task": "task-041", "stage": "revision", "mode": "source_deleted", "rc": 1, "checks": {"sources_intact": false, "effective_configs": true, "gateway_engine.py": true, "routing_decisions.csv": true, "conflict_report.json": true}, "stderr": "", "files": 8, "lines": [21, 30], "calls": 4, "seconds": 58.516, "budget": {"max_steps": 50, "timeout_sec": 900.0}, "original": "PASS"}

@@ -34,13 +34,13 @@ task-032,lcdmiku,lmy,D5,1.1.0,approved,e609da7f50e06218980a8d568d4f70d3248004f4,
 task-033,lcdmiku,lmy,D5,3.0.2,approved,e609da7f50e06218980a8d568d4f70d3248004f4,断点续传与重复通知,见 reviews/D5-302.md,run-004
 task-034,lcdmiku,lmy,D5,3.0.2,approved,e609da7f50e06218980a8d568d4f70d3248004f4,跨期补单与退款冲销,见 reviews/D5-302.md,run-005
 task-035,lcdmiku,lmy,D5,3.0.1,approved,e609da7f50e06218980a8d568d4f70d3248004f4,运行时权限与增量恢复,见 reviews/D5-302.md,run-004
-task-036,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-036-1 输入漏检,,
-task-037,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-037-1 输入漏检,,
-task-038,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-038-1 输入漏检 / P1-038-2 类型漏检,,
-task-039,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-039-1 输入漏检 / P1-039-2 类型漏检,,
-task-040,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-040-1 输入漏检,,
-task-041,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-041-1 输入漏检,,
-task-042,vLouisv,lcdmiku (Codex),D6,1.0.0,changes_requested,9bf443c6bd15649dfbe9ffb4237860a384a374f3,P1-042-1 输入漏检 / P1-042-2 类型漏检,,
+task-036,vLouisv,lcdmiku (Codex),D6,1.0.1,approved,a897f91a0f52e0eab84333246db71e966794f351,R01 P1 已关闭,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
+task-037,vLouisv,lcdmiku (Codex),D6,1.0.1,approved,a897f91a0f52e0eab84333246db71e966794f351,R01 P1 已关闭,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
+task-038,vLouisv,lcdmiku (Codex),D6,1.0.1,approved,a897f91a0f52e0eab84333246db71e966794f351,R01 P1 已关闭,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
+task-039,vLouisv,lcdmiku (Codex),D6,1.0.1,approved,a897f91a0f52e0eab84333246db71e966794f351,R01 P1 已关闭,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
+task-040,vLouisv,lcdmiku (Codex),D6,1.0.1,approved,a897f91a0f52e0eab84333246db71e966794f351,R01 P1 已关闭,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
+task-041,vLouisv,lcdmiku (Codex),D6,1.0.1,changes_requested,a897f91a0f52e0eab84333246db71e966794f351,P1-041-2 生效策略保留字段漏检,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
+task-042,vLouisv,lcdmiku (Codex),D6,1.0.1,approved,a897f91a0f52e0eab84333246db71e966794f351,R01 P1 已关闭,386fdbc26288c2d67663dcd51e29012cd933a89e,run-001/regrade-v1.0.1.txt
 task-043,issac-cai-1551,vLouisv,D7,1.0.0,approved,76b0fe435da6a698708ac387e9e981d646a91734,P2-043-1 供应商分组披露,,
 task-044,issac-cai-1551,vLouisv,D7,1.0.0,approved,76b0fe435da6a698708ac387e9e981d646a91734,P2-044-1 供应商分组披露,,
 task-045,issac-cai-1551,vLouisv,D7,1.0.0,approved,76b0fe435da6a698708ac387e9e981d646a91734,P2-045-1 供应商分组披露,,

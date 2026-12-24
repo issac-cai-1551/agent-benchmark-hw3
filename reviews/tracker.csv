@@ -1,32 +1,32 @@
 id,author,reviewer,category,version,status,review_commit,issue,revision,retest_run
-task-001,241880114_崔恒铭,,D1,1.0.1,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-002,241880114_崔恒铭,,D1,1.0.2,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-003,241880114_崔恒铭,,D1,1.0.1,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-004,241880114_崔恒铭,,D1,1.0.1,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-005,241880114_崔恒铭,,D1,1.0.1,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-006,241880114_崔恒铭,,D1,1.0.1,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-007,241880114_崔恒铭,,D1,1.0.1,reviewing,,R01 P1(A/B; 002另含C)已修复并回归，run-002复测通过待R02,542f951,run-002
-task-008,张祎卓,,D2,1.0.0,tested,,,,
-task-009,张祎卓,,D2,1.0.0,tested,,,,
-task-010,张祎卓,,D2,1.0.0,tested,,,,
-task-011,张祎卓,,D2,1.1.0,tested,,初次失败后通过，两阶段 ledger.csv 相同，待互审核对,,
-task-012,张祎卓,,D2,1.1.0,tested,,,,
-task-013,张祎卓,,D2,1.1.0,tested,,,,
-task-014,张祎卓,,D2,1.1.0,tested,,,,
-task-015,adam,,D3,1.0.0,tested,,,,
-task-016,adam,,D3,1.0.0,tested,,,,
-task-017,adam,,D3,1.0.0,tested,,,,
-task-018,adam,,D3,1.0.0,tested,,,,
-task-019,adam,,D3,1.0.0,tested,,,,
-task-020,adam,,D3,1.0.0,tested,,,,
-task-021,adam,,D3,1.0.0,tested,,,,
-task-022,lmy,,D4,1.0.0,reserved,,已交题，待补基线,,
-task-023,,,D4,1.0.0,reserved,,已交题，待补基线及作者署名,,
-task-024,,,D4,1.0.0,reserved,,已交题，待补基线及作者署名,,
-task-025,,,D4,1.0.0,reserved,,已交题，待补基线及作者署名,,
-task-026,,,D4,1.0.0,reserved,,已交题，待补基线及作者署名,,
-task-027,,,D4,1.0.0,reserved,,已交题，待补基线及作者署名,,
-task-028,lmy,,D4,1.0.0,reserved,,已交题，待补基线,,
+task-001,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.1,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-002,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.2,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-003,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.1,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-004,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.1,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-005,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.1,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-006,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.1,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-007,241880114_崔恒铭,issac-cai-1551 (Codex),D1,1.0.1,reviewing,5397793f80ab7b75831cccd547d9322deea47617,R01 P1 已提交修订和回归，待 R02,542f951,run-002
+task-008,张祎卓,CHM20060410,D2,1.0.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-008-1,,
+task-009,张祎卓,CHM20060410,D2,1.0.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-009-1,,
+task-010,张祎卓,CHM20060410,D2,1.0.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-010-1,,
+task-011,张祎卓,CHM20060410,D2,1.1.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-011-1，两阶段账本相同，不推断主动纠错,,
+task-012,张祎卓,CHM20060410,D2,1.1.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-012-1,,
+task-013,张祎卓,CHM20060410,D2,1.1.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-013-1,,
+task-014,张祎卓,CHM20060410,D2,1.1.0,approved,e9c7303bca0b7ab69c699c8823c1c9cfa4da4826,P2-014-1,,
+task-015,adam,zyz135,D3,1.0.0,approved,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,,,
+task-016,adam,zyz135,D3,1.0.0,approved,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,,,
+task-017,adam,zyz135,D3,1.0.0,approved,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,,,
+task-018,adam,zyz135,D3,1.0.0,changes_requested,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,D3-018-01 / D3-018-02,,
+task-019,adam,zyz135,D3,1.0.0,approved,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,,,
+task-020,adam,zyz135,D3,1.0.0,changes_requested,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,D3-020-01,,
+task-021,adam,zyz135,D3,1.0.0,approved,f4bb7dda800107a08d426ebb2638d2d4302ec9fa,,,
+task-022,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-022-01 已交修订，待 R02 核对未取到的 task_commit f473ada，额外原配置字段导致 FAIL，题面未明示排除,5a44223,
+task-023,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-023-01 已交修订，待 R02 核对未取到的 task_commit f473ada，快照清单未含生成脚本,5a44223,
+task-024,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-024-01 已交修订，待 R02 核对未取到的 task_commit f473ada,5a44223,
+task-025,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-025-01 已交修订，待 R02 核对未取到的 task_commit f473ada，快照清单未含生成脚本,5a44223,
+task-026,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-026-01 已交修订，待 R02 核对未取到的 task_commit f473ada,5a44223,
+task-027,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-027-01 已交修订，待 R02 核对未取到的 task_commit f473ada,5a44223,
+task-028,lmy,Adam-adic,D4,1.0.1,reviewing,4edc4200b0351e4f516b4694bf09fd94e4bbe048,D4-028-01 已交修订，待 R02 核对未取到的 task_commit f473ada,5a44223,
 task-029,lcdmiku,,D5,1.0.0,frozen,,,,
 task-030,lcdmiku,,D5,1.1.0,frozen,,健康检查误判,v1.1.0，见 reviews/D5.md,run-002
 task-031,lcdmiku,,D5,1.1.0,frozen,,修订提示过细,v1.1.0，见 reviews/D5.md,run-002

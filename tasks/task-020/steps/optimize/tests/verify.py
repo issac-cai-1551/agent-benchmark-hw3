@@ -8,6 +8,20 @@ from tempfile import TemporaryDirectory
 CASES = json.loads(r"""
 [
   [
+    "input order breaks tie before unassigned",
+    {
+      "warehouses": [{"id": "A", "stock": {"s": 1}}],
+      "orders": [
+        {"id": "z", "home": "A", "alternates": [], "items": {"s": 1}, "value": 3},
+        {"id": "a", "home": "A", "alternates": [], "items": {"s": 1}, "value": 3}
+      ]
+    },
+    {
+      "assignments": [{"id": "z", "warehouse": "A"}, {"id": "a", "warehouse": null}],
+      "stock": {"A": {"s": 0}}
+    }
+  ],
+  [
     "greedy trap",
     {
       "warehouses": [

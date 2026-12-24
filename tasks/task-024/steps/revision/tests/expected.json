@@ -1,5 +1,14 @@
 {
-  "client.py": "5d0917ec8d7ec77431206156306e5e1f912acb532c86050a753e79384af3accb",
+  "client.py": {
+    "__py_dict__": {
+      "var": "ERROR_MAP",
+      "value": {
+        "4001": "BadRequest",
+        "5001": "ServerError",
+        "4002": "InvalidParameter"
+      }
+    }
+  },
   "conventions.md": "330e5e9e19923ea452f84f2e2b9d2798fbf655ab84ebaac675f8ffb8673d23fe",
   "errors.csv": [
     [

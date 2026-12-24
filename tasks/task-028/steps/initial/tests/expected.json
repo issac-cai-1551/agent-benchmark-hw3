@@ -43,44 +43,6 @@
     ]
   ],
   "policy.md": "62f12d136a328ae603481cc6ed96a156d45e6b7f1c5fa7ba6bd2ba10de25ea52",
-  "roles.csv": [
-    [
-      "role",
-      "module",
-      "access"
-    ],
-    [
-      "analyst",
-      "finance",
-      "allow"
-    ],
-    [
-      "analyst",
-      "sales",
-      "allow"
-    ],
-    [
-      "guest",
-      "finance",
-      "deny"
-    ]
-  ],
-  "users.csv": [
-    [
-      "user",
-      "role"
-    ],
-    [
-      "alice",
-      "analyst"
-    ],
-    [
-      "bob",
-      "guest"
-    ],
-    [
-      "carol",
-      "analyst"
-    ]
-  ]
+  "roles.csv": "424d1098ff0165e5f424356362ff3c7420c934ba55ac59993e407948b5526919",
+  "users.csv": "c5a34c7e6e08d019fa7b1e2a146fa08ac0cec450da46aba05d34604d4b422857"
 }

@@ -1,0 +1,5 @@
+person,email,phone,tier,active
+u1,alice@example.com,13800001001,normal,yes
+u2,bob@example.com,13800001002,premium,yes
+u3,carol@example.com,13800001003,premium,no
+u4,dave@example.com,13800001004,normal,yes

@@ -1,0 +1,2 @@
+initial 1 {"config.json": true, "effective.json": false, "policy.md": true}
+revision 1 {"config.json": true, "effective.json": false, "policy.md": true}

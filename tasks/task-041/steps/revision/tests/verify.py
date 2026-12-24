@@ -28,11 +28,24 @@ EXPECTED_SOURCE_SHA256 = {
     "sample_requests.json": "434bb9ce54fd56f8c747701baff7e2cdad2e11cadcc369b1fd5f04eeecf73a20",
 }
 
-EXPECTED_EFFECTIVE_POLICY_FIELDS = {
+EXPECTED_EFFECTIVE_POLICY = {
+    "precedence_order": [
+        "EXPLICIT_DENY",
+        "TENANT_OVERRIDE",
+        "PATH_SPECIFICITY",
+        "RULE_PRIORITY_NUM",
+    ],
     "global_max_rpm": 200,
+    "region_caps": {"ap": 150, "eu": 500},
     "exempt_tenants": ["acme"],
     "vip_max_rpm": 400,
-    "region_caps": {"ap": 150, "eu": 500},
+    "default_fallback": {
+        "action": "DENY",
+        "backend": "none",
+        "effective_rate_limit": 0,
+        "matched_rule": "DEFAULT_DENY",
+        "cap_applied": "NONE",
+    },
 }
 
 EXPECTED_EFFECTIVE_ROUTES = {
@@ -107,10 +120,7 @@ def check_effective():
         routes = json.loads(er.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
         if not isinstance(pol, dict) or not isinstance(routes, list):
             return False
-        if not all(
-            k in pol and strict_equal(pol[k], v)
-            for k, v in EXPECTED_EFFECTIVE_POLICY_FIELDS.items()
-        ):
+        if not strict_equal(pol, EXPECTED_EFFECTIVE_POLICY):
             return False
         if len(routes) != len(EXPECTED_EFFECTIVE_ROUTES):
             return False

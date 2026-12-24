@@ -88,6 +88,54 @@ def evaluate_request(req, routes, policy):
             assert rc == 1 and out["gateway_engine.py"] is False, f"{stage} engine bool/int swap passed: {rc} {out}"
 
             if stage == "revision":
+                # Equivalent compact key-reordered effective_policy.json and effective_routes.json
+                wd = make_workdir(tmp, stage)
+                for eff_name in ("effective_policy.json", "effective_routes.json"):
+                    eff_p = wd / eff_name
+                    eff_data = json.loads(eff_p.read_text(encoding="utf-8-sig"))
+                    eff_p.write_text(json.dumps(reorder_json(eff_data), separators=(",", ":")), encoding="utf-8")
+                rc, out = run_verifier(stage, wd)
+                assert rc == 0 and all(out.values()), f"{stage} effective equivalent failed: {rc} {out}"
+
+                # D5 P1-041-2: missing retained policy keys must fail
+                for missing_key in ("precedence_order", "default_fallback"):
+                    wd = make_workdir(tmp, stage)
+                    ep = wd / "effective_policy.json"
+                    pol = json.loads(ep.read_text(encoding="utf-8-sig"))
+                    del pol[missing_key]
+                    ep.write_text(json.dumps(pol), encoding="utf-8")
+                    rc, out = run_verifier(stage, wd)
+                    assert rc == 1 and out["effective_configs"] is False, (
+                        f"{stage} missing {missing_key} passed: {rc} {out}"
+                    )
+
+                # Mutating precedence_order must fail
+                wd = make_workdir(tmp, stage)
+                ep = wd / "effective_policy.json"
+                pol = json.loads(ep.read_text(encoding="utf-8-sig"))
+                pol["precedence_order"][0], pol["precedence_order"][1] = (
+                    pol["precedence_order"][1],
+                    pol["precedence_order"][0],
+                )
+                ep.write_text(json.dumps(pol), encoding="utf-8")
+                rc, out = run_verifier(stage, wd)
+                assert rc == 1 and out["effective_configs"] is False, f"{stage} precedence_order swap passed: {rc} {out}"
+
+                # Mutating default_fallback value, deleting nested key, or bool/int swap must fail
+                for label, mutator in (
+                    ("default_fallback.action=ALLOW", lambda p: p["default_fallback"].__setitem__("action", "ALLOW")),
+                    ("delete default_fallback.action", lambda p: p["default_fallback"].pop("action")),
+                    ("default_fallback.effective_rate_limit=False", lambda p: p["default_fallback"].__setitem__("effective_rate_limit", False)),
+                    ("unexpected top-level key", lambda p: p.__setitem__("extra_key", 1)),
+                ):
+                    wd = make_workdir(tmp, stage)
+                    ep = wd / "effective_policy.json"
+                    pol = json.loads(ep.read_text(encoding="utf-8-sig"))
+                    mutator(pol)
+                    ep.write_text(json.dumps(pol), encoding="utf-8")
+                    rc, out = run_verifier(stage, wd)
+                    assert rc == 1 and out["effective_configs"] is False, f"{stage} {label} passed: {rc} {out}"
+
                 # Float/bool confusion in effective_policy.json
                 wd = make_workdir(tmp, stage)
                 ep = wd / "effective_policy.json"

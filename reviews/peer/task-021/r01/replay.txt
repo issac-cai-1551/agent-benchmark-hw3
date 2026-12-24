@@ -1,0 +1,8 @@
+run-001 initial PASS 0 0 priority is input order: OK
+empty: OK
+
+run-001 revision PASS 0 0 strict pause blocks an urgent notification at it
+run-001 recovery PASS 0 0 joint capacity, cooldown and paused history: OK
+
+valid 0 0 joint capacity, cooldown and paused
+wrong 1 0 joint capacity, cooldown and paused history: expected {'schedule': [{'id': 'd', 'slot': 0}, {'id': 'a', 'slot': None}, {'id': 'c',

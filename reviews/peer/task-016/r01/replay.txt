@@ -1,0 +1,15 @@
+run-001 initial PASS 0 0 ordinary threshold: OK
+empty batch: OK
+
+run-001 revision ENV_ERROR 0 0 ordinary threshold: OK
+empty batch: OK
+approval
+run-002 initial PASS 0 0 ordinary threshold: OK
+empty batch: OK
+
+run-002 revision PASS 0 0 ordinary threshold: OK
+empty batch: OK
+approval
+valid 0 0 ordinary threshold: OK
+empty batch:
+wrong 1 0 approval scope: expected [{'id': 'exact', 'requires_review': False}, {'id': 'one-cent-over', 'requires_review': True}, {'id': 'rai

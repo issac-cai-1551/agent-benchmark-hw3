@@ -1,0 +1,9 @@
+run-001 initial PASS 0 0 standard fees: OK
+empty bookings: OK
+
+run-001 revision PASS 0 0 standard fees: OK
+empty bookings: OK
+scoped clos
+valid 0 0 standard fees: OK
+empty bookings: O
+wrong 1 0 scoped closure exceptions: expected [{'id': 'during', 'fee_yuan': 0}, {'id': 'elsewhere', 'fee_yuan': 30}, {'id': 'before', 'fee_y

@@ -1,0 +1,12 @@
+run-001 initial PASS 0 0 regular batches: OK
+empty batch: OK
+
+run-001 revision PASS 0 0 regular batches: OK
+empty batch: OK
+holiday scop
+run-001 suspension PASS 0 0 regular batches: OK
+empty batch: OK
+holiday scop
+valid 0 0 regular batches: OK
+empty batch: OK
+wrong 1 0 paid and unpaid twins: expected [{'id': 'unpaid-twin', 'settlement_on': '2026-12-25'}, {'id': 'lead', 'settlement_on': '2026-12-23

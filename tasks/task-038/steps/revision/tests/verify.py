@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,6 +9,24 @@ def unique(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("duplicate keys")
     return dict(pairs)
+
+
+def strict_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(strict_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+EXPECTED_SOURCE_SHA256 = {
+    "precedence_policy.json": "28fb29125f9134f47023de52a51fa110ef8ba6829c5db73aadf51b73a4040a84",
+    "global_defaults.json": "5b89ab4e139e5e5e62a7bc4dc1423cc14f4c33279e121d0876947da6fd157b85",
+    "services.json": "1ebaa40c0f6bfccb8016cfd4531b0d9cf2d5701e47645c7ca86f6be795dc8bbc",
+    "env_constraints.json": "d532e309b03edd1a3ea133ebfe8cdb70d643e06a64004330feb42261451d02d9",
+}
 
 
 EXPECTED_DEPLOYMENTS = {
@@ -68,23 +87,14 @@ EXPECTED_AUDIT = {
 
 def check_sources():
     try:
-        for name in ("precedence_policy.json", "global_defaults.json", "services.json", "env_constraints.json"):
+        for name, expected_sha in EXPECTED_SOURCE_SHA256.items():
             p = Path(name)
-            if p.is_symlink() or not p.is_file():
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > 1_000_000:
                 return False
-            json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        pol = json.loads(Path("precedence_policy.json").read_text(encoding="utf-8-sig"))
-        g = json.loads(Path("global_defaults.json").read_text(encoding="utf-8-sig"))
-        svcs = json.loads(Path("services.json").read_text(encoding="utf-8-sig"))
-        cons = json.loads(Path("env_constraints.json").read_text(encoding="utf-8-sig"))
-        return (
-            pol.get("priority_order") == ["HARD_CAP", "FREEZE_LOCK", "ENV_OVERRIDE", "ALL_ENV_CHANGE", "SERVICE_DEFAULT", "GLOBAL_DEFAULT"]
-            and g.get("replicas") == 2 and g.get("timeout_ms") == 2000
-            and set(svcs.keys()) == {"checkout", "search", "inventory", "notifier"}
-            and cons.get("prod", {}).get("max_timeout_ms") == 5000
-            and cons.get("prod", {}).get("frozen_services") == ["checkout"]
-        )
-    except (OSError, ValueError, RecursionError):
+            if hashlib.sha256(p.read_bytes()).hexdigest() != expected_sha:
+                return False
+        return True
+    except OSError:
         return False
 
 
@@ -94,7 +104,7 @@ def check_json(name, expected):
         return False
     try:
         data = json.loads(p.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        return data == expected
+        return strict_equal(data, expected)
     except (OSError, ValueError, RecursionError):
         return False
 

@@ -1,12 +1,12 @@
 {
   "task_id": "task-038",
-  "task_version": "1.0.0",
+  "task_version": "1.0.1",
   "run_id": "run-001",
   "runner": "mini-docker",
   "status": "PASS",
   "reward": 1,
   "primary": true,
-  "task_commit": "f4c6ef308fd236eab7ea093720ca0f8b63441abf",
+  "task_commit": "386fdbc26288c2d67663dcd51e29012cd933a89e",
   "duration_sec": 102.266,
   "input_tokens": 104318,
   "output_tokens": 18772,
@@ -31,5 +31,15 @@
       "calls": 5,
       "duration_sec": 85.281
     }
-  ]
+  ],
+  "regrade": {
+    "mode": "offline_snapshot",
+    "original_result": "result-v1.0.0.json",
+    "previous_result": "result-v1.0.0.json",
+    "original_verifier": "verifier-v1.0.0.txt",
+    "execution_task_version": "1.0.0",
+    "execution_task_commit": "f4c6ef308fd236eab7ea093720ca0f8b63441abf",
+    "evidence": "regrade-v1.0.1.txt",
+    "new_model_calls": 0
+  }
 }

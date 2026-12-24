@@ -1,0 +1,3 @@
+initial 0 {"sources_intact": true, "dispatch_plan.csv": true, "route_utilization.json": true, "exceptions.csv": true}
+revision_1 0 {"sources_intact": true, "dispatch_plan.csv": true, "route_utilization.json": true, "exceptions.csv": true, "policy_overrides.json": true}
+revision_2 0 {"sources_intact": true, "dispatch_plan.csv": true, "route_utilization.json": true, "exceptions.csv": true, "policy_overrides.json": true}

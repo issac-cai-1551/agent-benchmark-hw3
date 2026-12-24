@@ -1,0 +1,2 @@
+initial 0 {"sources_intact": true, "firewall_rules.csv": true, "decisions.json": true}
+revision 0 {"sources_intact": true, "firewall_rules.csv": true, "decisions.json": true}

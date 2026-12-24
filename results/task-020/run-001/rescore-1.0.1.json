@@ -1,0 +1,28 @@
+{
+  "execution_version": "1.0.0",
+  "scoring_version": "1.0.1",
+  "method": "Replayed original run-001 snapshots without model calls",
+  "stages": [
+    {
+      "stage": "initial",
+      "verify_sha256": "a1eaef4c98f6aed10f43ae4ca053921c6916e4d696b830059db78400760cafc6",
+      "exit_code": 0,
+      "stdout": "no split: OK\n",
+      "stderr": ""
+    },
+    {
+      "stage": "revision",
+      "verify_sha256": "2c324df5b3ccd6d050b5406267b552963ee99f872d47d01ca89835f9bf413ebe",
+      "exit_code": 0,
+      "stdout": "scope and preferred home: OK\n",
+      "stderr": ""
+    },
+    {
+      "stage": "optimize",
+      "verify_sha256": "bb889d76f7f647cb1b53cc80944520f35c7e304fb49647f748158e1b956e8a33",
+      "exit_code": 0,
+      "stdout": "input order breaks tie before unassigned: OK\ngreedy trap: OK\nlocked capacity and partial rejection: OK\nzero value still counts: OK\ncross-warehouse tie follows home: OK\n",
+      "stderr": ""
+    }
+  ]
+}

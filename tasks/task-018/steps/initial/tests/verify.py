@@ -47,8 +47,31 @@ def checkpoint(script, work, events, entries):
     if not batch.is_file() or batch.read_bytes() != raw:
         raise ValueError("event input changed")
     actual = json.loads(call(script, work, "report", "state"))
-    if actual != expected(entries):
+    if actual == expected(entries):
+        if any(isinstance(row["delta_cents"], bool) for row in actual["entries"]):
+            raise ValueError("delta_cents must be a number, not a boolean")
+        if any(isinstance(amount, bool) for amount in actual["balances"].values()):
+            raise ValueError("balance must be a number, not a boolean")
+    else:
         raise ValueError(f"expected {expected(entries)!r}, got {actual!r}")
+
+
+def check_persistence(script):
+    original = cancellation("audit")
+    snapshots = set()
+    for changes in ({}, {"venue": "B"}, {"starts_at": at(20, 11)},
+                    {"ends_at": at(20, 13)}, {"cancelled_at": at(20, 8)}):
+        with TemporaryDirectory() as directory:
+            work = Path(directory)
+            event = dict(original, **changes)
+            checkpoint(script, work, [event], [("cancel-audit", "audit", 3000)])
+            state = work / "state"
+            if not state.is_file():
+                raise ValueError("missing persistent state")
+            snapshot = state.read_bytes()
+            if snapshot in snapshots:
+                raise ValueError(f"distinct cancellations produced identical state: {changes}")
+            snapshots.add(snapshot)
 
 
 def scenario(script, work):
@@ -70,6 +93,7 @@ def main():
     try:
         with TemporaryDirectory() as directory:
             scenario(script, Path(directory))
+        check_persistence(script)
     except (ValueError, subprocess.TimeoutExpired) as error:
         print(error)
         return 1

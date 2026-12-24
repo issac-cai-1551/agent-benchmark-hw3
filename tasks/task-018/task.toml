@@ -3,7 +3,7 @@ multi_step_reward_strategy = "final"
 
 [task]
 name = "hw3/task-018"
-version = "1.0.0"
+version = "1.0.1"
 
 [[steps]]
 name = "initial"

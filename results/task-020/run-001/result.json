@@ -1,6 +1,6 @@
 {
   "task_id": "task-020",
-  "task_version": "1.0.0",
+  "task_version": "1.0.1",
   "run_id": "run-001",
   "runner": "mini-docker",
   "status": "PASS",
@@ -11,7 +11,7 @@
   "input_tokens": 241800,
   "output_tokens": 38624,
   "trace_path": "trace.jsonl",
-  "score_path": "verifier.txt",
+  "score_path": "rescore-1.0.1.json",
   "stages": [
     {
       "name": "initial",
@@ -40,5 +40,7 @@
       "calls": 6,
       "duration_sec": 211.965
     }
-  ]
+  ],
+  "execution_task_version": "1.0.0",
+  "original_score_path": "verifier.txt"
 }

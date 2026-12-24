@@ -1,0 +1,49 @@
+run-001 initial PASS 0 0 no split: OK
+
+run-001 revision PASS 0 0 scope and preferred home: OK
+
+run-001 optimize PASS 0 0 greedy trap: OK
+locked capacity and partial reje
+valid 0 0 greedy trap: OK
+locked capacity and
+valid probe {"assignments": [{"id": "z", "warehouse": "A"}, {"id": "a", "warehouse": null}], "stock": {"A": {"s": 0}}}
+
+valid workspace {
+  "assignments": [
+    {
+      "id": "z",
+      "warehouse": "A"
+    },
+    {
+      "id": "a",
+      "warehouse": null
+    }
+  ],
+  "stock": {
+    "A": {
+      "s": 0
+    }
+  }
+}
+
+wrong 0 0 greedy trap: OK
+locked capacity and
+wrong probe {"assignments": [{"id": "z", "warehouse": null}, {"id": "a", "warehouse": "A"}], "stock": {"A": {"s": 0}}}
+
+wrong workspace {
+  "assignments": [
+    {
+      "id": "z",
+      "warehouse": "A"
+    },
+    {
+      "id": "a",
+      "warehouse": null
+    }
+  ],
+  "stock": {
+    "A": {
+      "s": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+run-001 initial PASS 0 0 All billing checkpoints passed
+
+run-001 revision PASS 0 0 All billing checkpoints passed
+
+run-001 reconcile PASS 0 0 All billing checkpoints passed
+
+valid 0 0 All billing checkpoints passed
+wrong 1 0 expected {'entries': [{'event_id': 'cancel-z-main', 'booking_id': 'z-main', 'delta_cents': 3000}, {'event_id': 'cancel-a-edge', 'b
+boolean (0, 'All billing checkpoints passed\n', '')
+zero 0 {"entries": [{"event_id": "e", "booking_id": "b", "delta_cents": false}], "balances": {"b": 0}}
+
+zero 1 {"entries": [{"event_id": "e", "booking_id": "b", "delta_cents": 0}], "balances": {"b": 0}}
+
+drop raw initial 0
+drop raw revision 0
+drop raw reconcile 1

@@ -1,0 +1,144 @@
+{
+  "shift_hours": {
+    "A": 8,
+    "B": 4,
+    "C": 6
+  },
+  "assignments": [
+    {
+      "employee": "E1",
+      "date": "2026-03-01",
+      "shift": "A"
+    },
+    {
+      "employee": "E1",
+      "date": "2026-03-02",
+      "shift": "B"
+    },
+    {
+      "employee": "E1",
+      "date": "2026-03-03",
+      "shift": "A"
+    },
+    {
+      "employee": "E1",
+      "date": "2026-03-04",
+      "shift": "B"
+    },
+    {
+      "employee": "E1",
+      "date": "2026-03-05",
+      "shift": "A"
+    },
+    {
+      "employee": "E1",
+      "date": "2026-03-06",
+      "shift": "B"
+    },
+    {
+      "employee": "E1",
+      "date": "2026-03-07",
+      "shift": "A"
+    },
+    {
+      "employee": "E2",
+      "date": "2026-03-01",
+      "shift": "C"
+    },
+    {
+      "employee": "E2",
+      "date": "2026-03-02",
+      "shift": "C"
+    },
+    {
+      "employee": "E2",
+      "date": "2026-03-03",
+      "shift": "C"
+    },
+    {
+      "employee": "E2",
+      "date": "2026-03-04",
+      "shift": "C"
+    },
+    {
+      "employee": "E2",
+      "date": "2026-03-05",
+      "shift": "C"
+    },
+    {
+      "employee": "E3",
+      "date": "2026-03-01",
+      "shift": "B"
+    },
+    {
+      "employee": "E3",
+      "date": "2026-03-03",
+      "shift": "B"
+    },
+    {
+      "employee": "E3",
+      "date": "2026-03-05",
+      "shift": "B"
+    },
+    {
+      "employee": "E3",
+      "date": "2026-03-07",
+      "shift": "B"
+    },
+    {
+      "employee": "E4",
+      "date": "2026-03-01",
+      "shift": "A"
+    },
+    {
+      "employee": "E4",
+      "date": "2026-03-02",
+      "shift": "A"
+    },
+    {
+      "employee": "E4",
+      "date": "2026-03-03",
+      "shift": "A"
+    },
+    {
+      "employee": "E4",
+      "date": "2026-03-04",
+      "shift": "A"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-02",
+      "shift": "A"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-03",
+      "shift": "B"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-04",
+      "shift": "A"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-05",
+      "shift": "B"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-06",
+      "shift": "A"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-07",
+      "shift": "B"
+    },
+    {
+      "employee": "E5",
+      "date": "2026-03-08",
+      "shift": "A"
+    }
+  ]
+}

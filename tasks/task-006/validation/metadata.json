@@ -1,0 +1,29 @@
+{
+  "id": "task-006",
+  "author": "241880114_崔恒铭",
+  "reviewer": "",
+  "category": "D1",
+  "capability": "工资单、部门汇总与导出在社保和累进税新增约束下的一致性",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 50
+    },
+    "revision": {
+      "max_steps": 40
+    }
+  },
+  "secondary_categories": [
+    "D5"
+  ],
+  "domain": "payroll",
+  "difficulty": "hard",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 2,
+    "state_management": 1,
+    "artifact_consistency": 2
+  },
+  "difficulty_note": "D1 新增约束适应，五维合计 8 分，hard。"
+}

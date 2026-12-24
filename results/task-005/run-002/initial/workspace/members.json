@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-06-01",
+  "members": [
+    {
+      "id": "M01",
+      "name": "张伟",
+      "plan": "regular",
+      "expires": "2027-01-01",
+      "student_verified": false
+    },
+    {
+      "id": "M02",
+      "name": "王芳",
+      "plan": "student",
+      "expires": "2026-12-01",
+      "student_verified": true
+    },
+    {
+      "id": "M03",
+      "name": "李强",
+      "plan": "student",
+      "expires": "2026-09-01",
+      "student_verified": false
+    },
+    {
+      "id": "M04",
+      "name": "刘洋",
+      "plan": "regular",
+      "expires": "2026-01-15",
+      "student_verified": false
+    },
+    {
+      "id": "M05",
+      "name": "陈杰",
+      "plan": "student",
+      "expires": "2025-12-01",
+      "student_verified": false
+    },
+    {
+      "id": "M06",
+      "name": "杨静",
+      "plan": "student",
+      "expires": "2027-03-01",
+      "student_verified": false
+    },
+    {
+      "id": "M07",
+      "name": "周涛",
+      "plan": "regular",
+      "expires": "2026-06-01",
+      "student_verified": false
+    },
+    {
+      "id": "M08",
+      "name": "吴敏",
+      "plan": "student",
+      "expires": "2026-06-02",
+      "student_verified": true
+    }
+  ]
+}

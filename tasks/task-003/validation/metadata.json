@@ -1,0 +1,27 @@
+{
+  "id": "task-003",
+  "author": "241880114_崔恒铭",
+  "reviewer": "",
+  "category": "D1",
+  "capability": "排班工时汇总与新增连续工作天数上限的级联调整",
+  "source": "原创合成数据与题面，允许课程评测、组内共享及复现",
+  "budgets": {
+    "initial": {
+      "max_steps": 40
+    },
+    "revision": {
+      "max_steps": 35
+    }
+  },
+  "secondary_categories": [],
+  "domain": "scheduling",
+  "difficulty": "medium",
+  "difficulty_scores": {
+    "requirement_reasoning": 1,
+    "impact_scope": 2,
+    "constraint_complexity": 1,
+    "state_management": 1,
+    "artifact_consistency": 1
+  },
+  "difficulty_note": "D1 新增约束适应，五维合计 6 分，medium。"
+}

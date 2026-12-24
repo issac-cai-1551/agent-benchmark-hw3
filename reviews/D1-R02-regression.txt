@@ -1,0 +1,111 @@
+
+== task-001 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL summary.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input stock.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified stock.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+
+== task-001 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL lowstock.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input stock.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified stock.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+-- task-001 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+== task-002 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL due.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input loans.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified loans.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+C tie_swap U01/BK2: rc=0 expect=0 OK out='PASS' err=''
+C status_flip: skipped in initial (no status column)
+
+== task-002 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL due.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input loans.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified loans.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+C tie_swap U01/BK2: rc=0 expect=0 OK out='PASS' err=''
+C status_flip: rc=1 expect=1 OK out='FAIL due.csv content mismatch' err=''
+-- task-002 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+== task-003 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL roster.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input shifts.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified shifts.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+
+== task-003 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL removed.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input shifts.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified shifts.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+-- task-003 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+== task-004 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL approved.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input expenses.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified expenses.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+
+== task-004 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL approved.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input expenses.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified expenses.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+-- task-004 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+== task-005 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL registry.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input members.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified members.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+
+== task-005 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL registry.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input members.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified members.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+-- task-005 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+== task-006 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL payslips.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input payroll.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified payroll.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+
+== task-006 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL payslips.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input payroll.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified payroll.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+-- task-006 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+== task-007 initial
+A quoted_newline: rc=1 expect=1 OK out='FAIL fulfilment.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input orders.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified orders.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+
+== task-007 revision
+A quoted_newline: rc=1 expect=1 OK out='FAIL fulfilment.csv content mismatch' err=''
+B missing_input: rc=1 expect=1 OK out='FAIL missing input orders.json' err=''
+B modified_input: rc=1 expect=1 OK out='FAIL input modified orders.json' err=''
+legal quoted/CRLF/compact: rc=0 expect=0 OK out='PASS' err=''
+-- task-007 run-001 snapshot regrade (new verifier)
+snapshot initial: rc=0 expect=0 OK out='PASS' err=''
+snapshot revision: rc=0 expect=0 OK out='PASS' err=''
+
+TOTAL MISMATCHES: 0

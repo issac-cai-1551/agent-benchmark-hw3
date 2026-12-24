@@ -1,0 +1,80 @@
+{
+  "period_days": {
+    "BK1": 14,
+    "BK2": 30,
+    "BK3": 7,
+    "BK4": 21
+  },
+  "loans": [
+    {
+      "borrower": "U01",
+      "book": "BK1",
+      "loan_date": "2026-01-05"
+    },
+    {
+      "borrower": "U01",
+      "book": "BK2",
+      "loan_date": "2026-01-03"
+    },
+    {
+      "borrower": "U01",
+      "book": "BK3",
+      "loan_date": "2026-01-10"
+    },
+    {
+      "borrower": "U01",
+      "book": "BK4",
+      "loan_date": "2026-01-02"
+    },
+    {
+      "borrower": "U01",
+      "book": "BK2",
+      "loan_date": "2026-01-20"
+    },
+    {
+      "borrower": "U02",
+      "book": "BK1",
+      "loan_date": "2026-02-01"
+    },
+    {
+      "borrower": "U02",
+      "book": "BK3",
+      "loan_date": "2026-02-03"
+    },
+    {
+      "borrower": "U02",
+      "book": "BK4",
+      "loan_date": "2026-02-02"
+    },
+    {
+      "borrower": "U03",
+      "book": "BK2",
+      "loan_date": "2026-03-01"
+    },
+    {
+      "borrower": "U03",
+      "book": "BK1",
+      "loan_date": "2026-03-05"
+    },
+    {
+      "borrower": "U04",
+      "book": "BK3",
+      "loan_date": "2026-03-02"
+    },
+    {
+      "borrower": "U04",
+      "book": "BK1",
+      "loan_date": "2026-03-01"
+    },
+    {
+      "borrower": "U04",
+      "book": "BK2",
+      "loan_date": "2026-03-04"
+    },
+    {
+      "borrower": "U04",
+      "book": "BK4",
+      "loan_date": "2026-03-03"
+    }
+  ]
+}

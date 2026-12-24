@@ -1,0 +1,61 @@
+{
+  "tax_free_threshold_cents": 500000,
+  "employees": [
+    {
+      "id": "P01",
+      "name": "赵磊",
+      "dept": "eng",
+      "base_cents": 200000,
+      "overtime_hours": 0,
+      "hourly_rate_cents": 10000
+    },
+    {
+      "id": "P02",
+      "name": "钱雪",
+      "dept": "eng",
+      "base_cents": 600000,
+      "overtime_hours": 10,
+      "hourly_rate_cents": 10000
+    },
+    {
+      "id": "P03",
+      "name": "孙航",
+      "dept": "eng",
+      "base_cents": 1200000,
+      "overtime_hours": 8,
+      "hourly_rate_cents": 10000
+    },
+    {
+      "id": "P04",
+      "name": "周琳",
+      "dept": "ops",
+      "base_cents": 2000000,
+      "overtime_hours": 0,
+      "hourly_rate_cents": 10000
+    },
+    {
+      "id": "P05",
+      "name": "郑凯",
+      "dept": "ops",
+      "base_cents": 450000,
+      "overtime_hours": 6,
+      "hourly_rate_cents": 10000
+    },
+    {
+      "id": "P06",
+      "name": "冯悦",
+      "dept": "sales",
+      "base_cents": 900000,
+      "overtime_hours": 12,
+      "hourly_rate_cents": 10000
+    },
+    {
+      "id": "P07",
+      "name": "蒋帆",
+      "dept": "sales",
+      "base_cents": 750000,
+      "overtime_hours": 4,
+      "hourly_rate_cents": 10000
+    }
+  ]
+}
